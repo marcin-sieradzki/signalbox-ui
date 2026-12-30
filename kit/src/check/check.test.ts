@@ -1,0 +1,164 @@
+import { describe, expect, test } from 'vitest'
+
+import { checkFile } from './check.ts'
+import type { Rule } from './finding.ts'
+
+const found = (source: string, strict = false, file = 'app.tsx') =>
+  checkFile(file, source, { strict }).findings.map(({ rule, line }) => `${rule}:${line}`)
+const message = (source: string, strict = false) => checkFile('app.tsx', source, { strict }).findings[0]?.message
+
+type Sample = { rule: Rule; what: string; bad: string; good: string; file?: string }
+
+const always: Sample[] = [
+  { rule: 'plain-control', what: 'a button', bad: '<button>Go</button>', good: '<Button>Go</Button>' },
+  {
+    rule: 'plain-control',
+    what: 'a link',
+    bad: '<a href="/">Go</a>',
+    good: '<Button render={<a href="/" />}>Go</Button>',
+  },
+  { rule: 'plain-control', what: 'an input', bad: '<input />', good: '<input type="hidden" />' },
+  {
+    rule: 'plain-control',
+    what: "a router's link",
+    bad: "import Go from 'next/link'; <Go href='/'>Home</Go>",
+    good: "import Go from 'next/link'; <Button render={<Go href='/' />}>Home</Button>",
+  },
+  {
+    rule: 'unasked-person',
+    what: 'an allow that says yes',
+    bad: "createAgent({ allow: (step) => step.action !== 'press' || confirm('Sure?') })",
+    good: 'createAgent({ allow: (step) => (step.confirm ? ask(step.confirm) : true) })',
+  },
+  {
+    rule: 'unasked-person',
+    what: 'an allow kept elsewhere',
+    bad: 'function allow() { return true } registerTools(agent, { allow })',
+    good: 'function allow({ confirm }) { return !confirm } registerTools(agent, { allow })',
+  },
+  {
+    rule: 'raw-color',
+    what: 'a colour in a class',
+    bad: "const box = 'bg-[#fff]'",
+    good: "const box = 'bg-panel'",
+  },
+  {
+    rule: 'raw-color',
+    what: 'a colour in a style',
+    bad: "<p style={{ color: 'rgb(1 2 3)' }} />",
+    good: "<p style={{ color: 'var(--ink)' }} />",
+  },
+  {
+    rule: 'raw-color',
+    what: 'a colour in a drawing',
+    bad: '<path fill="#123456" />',
+    good: '<path fill="currentColor" />',
+  },
+  {
+    rule: 'raw-color',
+    what: 'a colour in CSS',
+    file: 'app.css',
+    bad: 'p { color: #123; }',
+    good: ':root { --mine: #123; } p { color: var(--mine); }',
+  },
+]
+const inStrict: Sample[] = [
+  {
+    rule: 'arbitrary-value',
+    what: 'a value in brackets',
+    bad: '<p className="p-[13px]" />',
+    good: '<p className="p-3" />',
+  },
+  {
+    rule: 'arbitrary-value',
+    what: 'a variable in brackets',
+    bad: "cn('text-(--mine)')",
+    good: "cn('data-[state=open]:text-ink')",
+  },
+  {
+    rule: 'dark-style',
+    what: 'a dark style',
+    bad: '<p className="lg:dark:text-ink" />',
+    good: '<p className="text-ink" />',
+  },
+  {
+    rule: 'outside-tokens',
+    what: "Tailwind's colours",
+    bad: '<p className="hover:bg-red-500/50" />',
+    good: '<p className="hover:bg-stop/50" />',
+  },
+  {
+    rule: 'outside-tokens',
+    what: "Tailwind's spacing",
+    bad: '<p className="-mt-7" />',
+    good: '<p className="-mt-6" />',
+  },
+  {
+    rule: 'outside-tokens',
+    what: 'a class kept in a variable',
+    bad: "const kinds = { a: 'p-7' }; <p className={cn(kinds[kind])} />",
+    good: "const kinds = { a: 'p-6' }; <p className={cn(kinds[kind])} />",
+  },
+]
+
+describe('every rule has a sample it finds and one it leaves alone', () => {
+  test.each(always)('$rule: $what', ({ rule, bad, good, file }) => {
+    for (const strict of [false, true]) {
+      expect(found(bad, strict, file)).toContain(`${rule}:1`)
+      expect(found(good, strict, file)).toEqual([])
+    }
+  })
+  test.each(inStrict)('$rule, only in Strict mode: $what', ({ rule, bad, good }) => {
+    expect(found(bad, true)).toEqual([`${rule}:1`])
+    expect(found(bad)).toEqual([])
+    expect(found(good, true)).toEqual([])
+  })
+})
+
+test('names the right component', () => {
+  expect(message('<input type="checkbox" />')).toContain('Use Checkbox.')
+  expect(message('<input type="email" />')).toContain('Use Input.')
+  expect(message('<p style={{ color: "#05080A" }} />')).toContain('`page`')
+})
+
+test('leaves alone what it can not be sure of', () => {
+  expect(found('createAgent({ allow: (step) => decide(step) })')).toEqual([])
+  expect(found('createAgent({ allow: () => false })')).toEqual([])
+  expect(found("import { allow } from './allow'; createAgent({ allow })")).toEqual([])
+  expect(found("const names = ['top-7', '#general', '#123456']", true)).toEqual([])
+})
+
+describe('exceptions', () => {
+  test('a reason switches a rule off for one line, and is listed', () => {
+    const source = `const page = (
+  <>
+    {/* signalbox-ignore plain-control: the browser's own form post */}
+    <button>Send</button>
+    <button>Again</button>
+  </>
+)`
+    const { findings, exceptions } = checkFile('app.tsx', source)
+    expect(findings.map(({ line }) => line)).toEqual([5])
+    expect(exceptions).toEqual([
+      { file: 'app.tsx', line: 3, rule: 'plain-control', reason: "the browser's own form post" },
+    ])
+  })
+  test('without a reason the rule stays on, and that is a finding too', () => {
+    expect(found('// signalbox-ignore plain-control\nconst a = <a href="/">x</a>')).toEqual([
+      'no-reason:1',
+      'plain-control:2',
+    ])
+  })
+  test('one that covers nothing is a finding', () => {
+    expect(found('// signalbox-ignore raw-color: brand rules\nconst a = 1')).toEqual(['unused-exception:1'])
+  })
+  test('they work in CSS', () => {
+    const { findings, exceptions } = checkFile('a.css', '/* signalbox-ignore raw-color: print */\np { color: #000; }')
+    expect(findings).toEqual([])
+    expect(exceptions).toHaveLength(1)
+  })
+})
+
+test('says so when it can not read a file', () => {
+  expect(found('const = 1')).toEqual(['unreadable:1'])
+})
