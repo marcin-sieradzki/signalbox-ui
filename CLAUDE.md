@@ -7,7 +7,7 @@ A public React design system on Vercel's UI SDK, where people and agents work th
 - A component is finished when it has all five: source, usage rules, a tested example, a docs page and a misuse check. `registry/button` is the pattern to follow, once it exists.
 - Every control an agent could use is a UI SDK component with a unique accessible name; plain `<button>`, `<a>` and `<input>` are invisible to the agent bridge.
 - Styling: Tailwind 4 on our tokens, classes combined with `tailwind-merge`, in both themes. Status is never shown by colour alone. Motion glides and settles, never bounces, and has a reduced-motion version (0005).
-- Tests cut in at the seams in `docs/testing-seams.md`; no test calls a model. Eval runs and Playwright journeys run on Marcin's computer.
+- Tests cut in at the seams in `docs/testing-seams.md`; no test calls a language model. Changing what a Run may do: change its TLA-ts model first and check it, then the code (ADR 0010). Eval runs and Playwright journeys run on Marcin's computer.
 - Use the words in `GLOSSARY.md` in code, issues and docs.
 - Writing or changing React code: follow the `vercel-react-best-practices` skill (in home-repo); an ADR here wins where they differ.
 - The build skills (`to-spec`, `to-tickets`, `implement-spec`, `tdd`, `code-review`) live in home-repo; sessions start there with this repo at `repos/signalbox-ui`.
