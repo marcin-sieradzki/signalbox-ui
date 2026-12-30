@@ -14,7 +14,10 @@
     "types": ["node", "vite/client"],
     "paths": {
       "@/lib/signalbox": ["./registry/base/signalbox.ts"],
-      "@/components/ui/button": ["./registry/button/button.tsx"]
+      "@/lib/signalbox-layout": ["./registry/base/layout.ts"],
+      "@/components/ui/button": ["./registry/button/button.tsx"],
+      "@/components/ui/grid": ["./registry/grid/grid.tsx"],
+      "@/components/ui/stack": ["./registry/stack/stack.tsx"]
     }
   },
   "include": ["registry", "kit", "vitest.config.ts"],

@@ -63,6 +63,8 @@ const always: Sample[] = [
   },
 ]
 const inStrict: Sample[] = [
+  { rule: 'layout-div', what: 'a row', bad: '<div className="lg:flex" />', good: '<Stack direction="across" />' },
+  { rule: 'layout-div', what: 'columns', bad: '<div className={cn("grid", x)} />', good: '<div className="border" />' },
   {
     rule: 'arbitrary-value',
     what: 'a value in brackets',

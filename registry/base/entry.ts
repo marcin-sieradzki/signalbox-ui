@@ -28,7 +28,10 @@ export default {
     'clsx',
     'tailwind-merge',
   ],
-  files: [{ path: 'signalbox.ts', type: 'registry:lib', target: '@lib/signalbox.ts' }],
+  files: [
+    { path: 'signalbox.ts', type: 'registry:lib', target: '@lib/signalbox.ts' },
+    { path: 'layout.ts', type: 'registry:lib', target: '@lib/signalbox-layout.ts' },
+  ],
   cssVars: { theme: { ...shared }, light: theme('light'), dark: theme('dark') },
   css: {
     // Inside Tailwind's base layer, so every class wins over it wherever the CLI puts the import.

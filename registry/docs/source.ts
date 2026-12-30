@@ -57,9 +57,11 @@ export function readSource(tsconfig: string, files: string[]) {
           const value = checker.getTypeOfSymbolAtLocation(prop, source)
           const tag = prop.getJsDocTags(checker).find(({ name }) => name === 'default')
           const written = prop.declarations?.find((node) => node.getSourceFile() === source)
+          // As it stands in our own code: written out in full, `ReactNode` is ten types long.
+          const inOurCode = prop.declarations?.find((node) => !node.getSourceFile().isDeclarationFile)
           const type =
-            written && ts.isPropertySignature(written) && written.type
-              ? written.type.getText()
+            inOurCode && ts.isPropertySignature(inOurCode) && inOurCode.type
+              ? inOurCode.type.getText()
               : checker.typeToString(
                   required ? value : checker.getNonNullableType(value),
                   source,
