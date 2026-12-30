@@ -6,6 +6,15 @@ import { Popover as UiSdkPopover, PopoverContent, PopoverTrigger, type PopoverOp
 
 import { cn } from '@/lib/signalbox'
 
+/** What Popover and Menu share. */
+export const popoverLook = cn(
+  'w-full max-w-xs overflow-y-auto rounded-panel border border-line bg-panel shadow-panel',
+  'font-text text-sm text-ink outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
+  'transition-all duration-200 ease-settle motion-reduce:transition-none',
+  'data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0',
+  'data-[side=bottom]:data-starting-style:-translate-y-2 data-[side=top]:data-starting-style:translate-y-2',
+)
+
 export type PopoverProps = Pick<PopoverOptions, 'open' | 'defaultOpen' | 'dismissible' | 'onDismissAttempt'> & {
   /** The button that opens it. */
   trigger: ReactElement
@@ -43,14 +52,7 @@ export function Popover({
         align={align}
         sideOffset={8}
         collisionPadding={16}
-        className={cn(
-          'w-full max-w-xs overflow-y-auto rounded-panel border border-line bg-panel p-4 shadow-panel',
-          'font-text text-sm text-ink outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
-          'transition-all duration-200 ease-settle motion-reduce:transition-none',
-          'data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0',
-          'data-[side=bottom]:data-starting-style:-translate-y-2 data-[side=top]:data-starting-style:translate-y-2',
-          className,
-        )}
+        className={cn(popoverLook, 'p-4', className)}
         style={{ maxHeight: 'var(--available-height)' }}
       >
         {children}

@@ -67,6 +67,8 @@ const install = (app: string) =>
         'drawer',
         'popover',
         'tooltip',
+        'menu',
+        'command',
       ].map((name) => `${url}/r/${name}.json`),
       '--yes',
     ],
