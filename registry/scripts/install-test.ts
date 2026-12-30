@@ -16,6 +16,9 @@ import { build, preview } from 'vite'
 
 import { colors } from '../base/tokens.ts'
 
+const kit = JSON.parse(await readFile(join(import.meta.dirname, '../../kit/package.json'), 'utf8')) as {
+  version: string
+}
 const run = promisify(execFile)
 const root = resolve(import.meta.dirname, '../..')
 const temp = await mkdtemp(join(tmpdir(), 'signalbox-install-'))
@@ -131,7 +134,8 @@ async function emptyApp() {
 
   assert.equal(
     await readFile(join(app, 'src/components/ui/button.rules.md'), 'utf8'),
-    await readFile(join(root, 'registry/button/rules.md'), 'utf8'),
+    // The MCP server compares the version on the last line with its own.
+    `${await readFile(join(root, 'registry/button/rules.md'), 'utf8')}\n<!-- Signalbox UI ${kit.version} -->\n`,
   )
 
   const { dependencies } = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'))
