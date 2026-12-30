@@ -166,6 +166,15 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
       const inRender = parents.some((parent) => attributeName(parent) === 'render')
       const use = inRender ? undefined : betterThan(node.name.name, node, links)
       if (use) report(lineOf(node), 'plain-control', `An agent can't find a plain \`<${node.name.name}>\`. Use ${use}.`)
+      if (strict && node.name.name === 'div') {
+        const use = layoutOf(node)
+        if (use)
+          report(
+            lineOf(node),
+            'layout-div',
+            `This \`<div>\` lays things out. Use ${use}, and \`render\` for another element.`,
+          )
+      }
     }
 
     const attribute = attributeName(node)
@@ -195,6 +204,18 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
       }
     }
   })
+}
+
+/** The component that lays things out the way this `<div>` does. */
+function layoutOf(node: Node & { type: 'JSXOpeningElement' }) {
+  const names: string[] = []
+  for (const attribute of node.attributes) {
+    if (attributeName(attribute) !== 'className') continue
+    walk(attribute, (part) => names.push(...texts(part).flatMap(({ text }) => text.split(/\s+/))))
+  }
+  const last = names.map((name) => name.split(':').at(-1))
+  if (last.some((name) => name === 'grid' || name === 'inline-grid')) return 'Grid'
+  if (last.some((name) => name === 'flex' || name === 'inline-flex')) return 'Stack'
 }
 
 function betterThan(tag: string, node: Node & { type: 'JSXOpeningElement' }, links: Set<string>) {

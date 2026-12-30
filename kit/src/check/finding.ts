@@ -5,6 +5,7 @@ export const rules = {
   'arbitrary-value': 'A value made up in a class. Strict mode.',
   'dark-style': 'A `dark:` style, though a token already holds its dark value. Strict mode.',
   'outside-tokens': "A Tailwind value that isn't one of our tokens. Strict mode.",
+  'layout-div': 'A `<div>` that lays things out. Strict mode.',
   'no-reason': 'A rule switched off without saying why.',
   'unused-exception': 'A rule switched off where it finds nothing.',
   unreadable: "A file that can't be parsed.",

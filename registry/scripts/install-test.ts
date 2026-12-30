@@ -1,5 +1,5 @@
 // Installs the built registry with the shadcn CLI, the way a person would, and looks at the result:
-// in an empty app Button has to type-check and look right, and in an app that already uses Tailwind
+// in an empty app the components have to type-check and look right, and in an app that already uses Tailwind
 // and shadcn nothing on its page may change. Needs npm's registry, and nothing else on the network.
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
@@ -43,11 +43,20 @@ async function start(name: string) {
 }
 
 const install = (app: string) =>
-  run('node', [join(root, 'node_modules/shadcn/dist/index.js'), 'add', `${url}/r/button.json`, '--yes'], {
-    cwd: app,
-    // Vite sets NODE_ENV to production while it builds, and npm would then leave out what tests need.
-    env: { ...process.env, NODE_ENV: 'development', REGISTRY_URL: `${url}/shadcn` },
-  })
+  run(
+    'node',
+    [
+      join(root, 'node_modules/shadcn/dist/index.js'),
+      'add',
+      ...['button', 'stack', 'grid'].map((name) => `${url}/r/${name}.json`),
+      '--yes',
+    ],
+    {
+      cwd: app,
+      // Vite sets NODE_ENV to production while it builds, and npm would then leave out what tests need.
+      env: { ...process.env, NODE_ENV: 'development', REGISTRY_URL: `${url}/shadcn` },
+    },
+  )
 
 const typeCheck = (app: string) => run('node', [join(app, 'node_modules/typescript/bin/tsc'), '-p', app])
 
