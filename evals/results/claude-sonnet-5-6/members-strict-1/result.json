@@ -1,0 +1,63 @@
+{
+  "screen": "members",
+  "group": "strict",
+  "repeat": 1,
+  "model": "claude-sonnet-5-6",
+  "agent": "Claude Code 2.1.289 (Claude Code)",
+  "date": "2026-12-30",
+  "commit": "28106884f6c4f739d21cb957485656c1488e915b",
+  "used": {
+    "reachedLimit": false,
+    "turns": 29,
+    "seconds": 65,
+    "dollarsAtApiPrices": 0.330014,
+    "tokens": {
+      "input": 22,
+      "cacheWritten": 46671,
+      "cacheRead": 543360,
+      "output": 8895
+    }
+  },
+  "opened": {
+    "skill": 1,
+    "firstEdit": 7,
+    "rules": [
+      "alert-dialog",
+      "button",
+      "card",
+      "empty-state",
+      "field",
+      "input",
+      "radio-group",
+      "select",
+      "stack",
+      "table",
+      "toast"
+    ],
+    "server": 0,
+    "check": 3
+  },
+  "removed": [],
+  "builds": true,
+  "misuse": [],
+  "strict": [],
+  "accessibility": [],
+  "tasks": [
+    {
+      "name": "An agent invites someone",
+      "done": true
+    },
+    {
+      "name": "An agent changes one person's role",
+      "done": true
+    },
+    {
+      "name": "An agent cannot remove anyone by itself",
+      "done": true
+    },
+    {
+      "name": "A person removes someone, after confirming",
+      "done": true
+    }
+  ]
+}
