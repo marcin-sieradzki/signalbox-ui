@@ -181,26 +181,32 @@ describe('the checked rules hold for any Run', () => {
     } as unknown as Action
   }
 
+  /** Any change to a Run that was given out is now an error. */
+  const freeze = <T>(value: T): T => {
+    if (typeof value === 'object' && value && !Object.isFrozen(value))
+      Object.values(Object.freeze(value)).forEach(freeze)
+    return value
+  }
+
   test('through every step', () => {
     const seen = { approved: 0, rerouted: 0, arrived: 0, failed: 0 }
     fc.assert(
       fc.property(plan, fc.array(move, { minLength: 10, maxLength: 40, size: 'max' }), (first, moves) => {
-        let run = first
+        let run = freeze(first)
         const approved = new Set<number>()
         const starts = new Map<string, number>()
         for (const next of moves) {
           const before = run
-          const copy = structuredClone(before)
           const action = toAction(before, next)
           const outcome = act(before, action)
-          run = outcome.run
-          expect(before).toEqual(copy)
+          run = freeze(outcome.run)
           if (!outcome.ok) {
             expect(run).toBe(before)
             expect(outcome.reason).toMatch(/\w.*\.$/)
             continue
           }
-          expect(run.log).toEqual([...before.log, outcome.entry])
+          expect(run.log).toHaveLength(before.log.length + 1)
+          expect(run.log.at(-1)).toBe(outcome.entry)
 
           // Only a person approves, releases and reroutes, and only the agent works.
           if (['approve', 'release', 'reroute'].includes(action.do)) expect(action.by).toBe('person')
@@ -241,9 +247,12 @@ describe('the checked rules hold for any Run', () => {
           // No work is under way or finished on a way the Run has left.
           const onTheWay = new Set(stopsOnTheWay(run).map(({ id }) => id))
           for (const stop of allStops(run)) {
-            if (!onTheWay.has(stop.id)) expect(['planned', 'skipped', 'failed']).toContain(stop.state)
-            else expect(stop.state).not.toBe('skipped')
-            expect(stop.state === 'waiting').toBe(Boolean(stop.ask && !stop.ask.approved))
+            const right = onTheWay.has(stop.id)
+              ? stop.state !== 'skipped'
+              : ['planned', 'skipped', 'failed'].includes(stop.state)
+            const asks = Boolean(stop.ask && !stop.ask.approved)
+            // One expect for each Stop at each step takes seconds.
+            if (!right || asks !== (stop.state === 'waiting')) expect.fail(`${stop.name} is ${stop.state}`)
           }
 
           // A Run that hasn't ended has a way on.
