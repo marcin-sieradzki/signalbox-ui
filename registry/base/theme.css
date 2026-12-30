@@ -84,6 +84,7 @@
   --color-strong: var(--strong);
   --color-strong-hover: var(--strong-hover);
   --color-on-strong: var(--on-strong);
+  --color-rail: var(--rail);
   --color-stop: var(--stop);
   --color-clear: var(--clear);
 }
@@ -104,6 +105,7 @@
   --strong: #0D1315;
   --strong-hover: #2B3538;
   --on-strong: #E6EBE7;
+  --rail: #A3AEA8;
   --stop: #9C1C14;
   --clear: #005E38;
 }
@@ -124,6 +126,7 @@
   --strong: #E9F0EE;
   --strong-hover: #FFFFFF;
   --on-strong: #05080A;
+  --rail: #263238;
   --stop: #FF7A6B;
   --clear: #4BE39A;
 }

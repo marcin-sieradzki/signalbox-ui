@@ -17,7 +17,11 @@
       "@/lib/signalbox-layout": ["./registry/base/layout.ts"],
       "@/components/ui/button": ["./registry/button/button.tsx"],
       "@/components/ui/grid": ["./registry/grid/grid.tsx"],
-      "@/components/ui/stack": ["./registry/stack/stack.tsx"]
+      "@/lib/signalbox-run": ["./registry/run/run.ts"],
+      "@/components/ui/log": ["./registry/log/log.tsx"],
+      "@/components/ui/stack": ["./registry/stack/stack.tsx"],
+      "@/components/ui/stop": ["./registry/stop/stop.tsx"],
+      "@/components/ui/track": ["./registry/track/track.tsx"]
     }
   },
   "include": ["registry", "kit", "vitest.config.ts"],

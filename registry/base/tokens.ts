@@ -21,6 +21,8 @@ export const colors = {
   strong: { light: '#0D1315', dark: '#E9F0EE' },
   'strong-hover': { light: '#2B3538', dark: '#FFFFFF' },
   'on-strong': { light: '#E6EBE7', dark: '#05080A' },
+  /** Track the Train hasn't reached. Decoration: the same fact is in words. */
+  rail: { light: '#A3AEA8', dark: '#263238' },
   /** A Stop that needs a person, and errors. */
   stop: { light: '#9C1C14', dark: '#FF7A6B' },
   /** A way that is clear, and success. */
