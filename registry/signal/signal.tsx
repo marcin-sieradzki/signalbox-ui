@@ -1,16 +1,17 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
 import { cn } from '@/lib/signalbox'
-import { currentStop, runState, type Run } from '@/lib/signalbox-run'
+import { currentParting, currentStop, runState, whyNotReroute, type Run } from '@/lib/signalbox-run'
 
 /** What was pressed, ready for `act` once it has a time. It names the Ask or the Hold that was on screen. */
 export type SignalPress =
   | { by: 'person'; do: 'approve'; ask: number }
   | { by: 'person'; do: 'release'; hold: number }
+  | { by: 'person'; do: 'reroute'; to: string }
   | { by: 'person' | 'agent'; do: 'hold' }
 
 export type SignalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className' | 'children' | 'onPress'> & {
@@ -25,16 +26,21 @@ export type SignalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className
   className?: string
 }
 
-/** Where a person lets a Run go on or stops it: Approve, Hold and Release. */
+/** Where a person lets a Run go on, stops it or sends it another way. */
 export function Signal({ run, onPress, className, ...props }: SignalProps) {
   const [refused, setRefused] = useState<string>()
   const { state, word, title, note } = says(run)
   const stop = currentStop(run)
+  // One that failed is closed for good. The others stay in sight, and say why once it is too late.
+  const ways = waysFrom(run)
+  const tooLate = ways.find((way) => way.why)?.why
   const over = state === 'arrived' || state === 'failed'
+  const buttons = !over || ways.length > 0
+  const reason = useId()
   const box = useRef<HTMLDivElement>(null)
   const inside = useRef(false)
 
-  // The buttons go when the Run ends. A person who was on one stays here, not at the top of the page.
+  // Approve and Hold go when the Run ends. A person who was on one stays here, not at the top of the page.
   useLayoutEffect(() => {
     if (over && inside.current && !box.current?.contains(document.activeElement)) box.current?.focus()
   }, [over])
@@ -66,8 +72,9 @@ export function Signal({ run, onPress, className, ...props }: SignalProps) {
       )}
       {...props}
     >
-      <Stack direction={{ base: 'down', sm: 'across' }} gap={{ base: 4, sm: 6 }} justify="between">
-        <Stack direction="across" gap={4} className="min-w-0">
+      {/* The buttons go under the question where there is no room beside it, however wide the screen is. */}
+      <Stack direction="across" gap={{ base: 4, sm: 6 }} justify="between" wrap>
+        <Stack direction="across" gap={4} className="min-w-0 flex-1 basis-56">
           <Lamps state={state} />
           <Stack gap={1} className="min-w-0">
             <p className={cn('font-bold', state === 'running' || state === 'arrived' ? 'text-clear' : 'text-stop')}>
@@ -77,39 +84,78 @@ export function Signal({ run, onPress, className, ...props }: SignalProps) {
             {note && <p className="text-ink-quiet">{note}</p>}
           </Stack>
         </Stack>
-        {!over && (
-          <Stack direction="across" gap={3} align="start" className="shrink-0">
-            <Button
-              kind="action"
-              aria-label={named('Approve')}
-              data-agent-confirm={ask && `Approves: ${ask.question}`}
-              disabled={!ask}
-              focusableWhenDisabled
-              onClick={() => ask && press({ by: 'person', do: 'approve', ask: ask.number })}
-            >
-              Approve
-            </Button>
-            {/* One button for both, so that it keeps its focus. */}
-            <Button
-              aria-label={named(hold ? 'Release' : 'Hold')}
-              data-agent-confirm={hold && `Lets ${run.name} go on`}
-              onClick={(event: MouseEvent, { source }) => {
-                if (!hold) return press({ by: source === 'agent' ? 'agent' : 'person', do: 'hold' })
-                // The second half of a double click on Hold.
-                if (event.detail > 1) return
-                return press({ by: 'person', do: 'release', hold: hold.number })
-              }}
-            >
-              {hold ? 'Release' : 'Hold'}
-            </Button>
+        {buttons && (
+          <Stack direction="across" gap={3} align="start" wrap>
+            {!over && (
+              <Button
+                key="approve"
+                kind="action"
+                aria-label={named('Approve')}
+                data-agent-confirm={ask && `Approves: ${ask.question}`}
+                disabled={!ask}
+                focusableWhenDisabled
+                onClick={() => ask && press({ by: 'person', do: 'approve', ask: ask.number })}
+              >
+                Approve
+              </Button>
+            )}
+            {!over && (
+              // One button for both, so that it keeps its focus.
+              <Button
+                key="hold"
+                aria-label={named(hold ? 'Release' : 'Hold')}
+                data-agent-confirm={hold && `Lets ${run.name} go on`}
+                onClick={(event: MouseEvent, { source }) => {
+                  if (!hold) return press({ by: source === 'agent' ? 'agent' : 'person', do: 'hold' })
+                  // The second half of a double click on Hold.
+                  if (event.detail > 1) return
+                  return press({ by: 'person', do: 'release', hold: hold.number })
+                }}
+              >
+                {hold ? 'Release' : 'Hold'}
+              </Button>
+            )}
+            {ways.map((way, index) => (
+              <Button
+                key={index}
+                kind={state === 'failed' && index === 0 ? 'action' : 'line'}
+                aria-label={`Reroute to ${way.name}, ${run.name}`}
+                aria-describedby={way.why ? reason : undefined}
+                data-agent-confirm={`Sends ${run.name} by ${way.name} instead`}
+                disabled={Boolean(way.why)}
+                focusableWhenDisabled
+                onClick={(event: MouseEvent) => {
+                  // The second half of a double click would send it back again.
+                  if (event.detail > 1) return
+                  return press({ by: 'person', do: 'reroute', to: way.id })
+                }}
+              >
+                Reroute to {way.name}
+              </Button>
+            ))}
           </Stack>
         )}
       </Stack>
+      {tooLate && (
+        <p id={reason} className="mt-3 text-ink-quiet">
+          The run can no longer change its way. {tooLate}
+        </p>
+      )}
       <p role="alert" className={cn(refused && 'mt-3 text-stop')}>
         {refused}
       </p>
     </div>
   )
+}
+
+/** The other ways at the parting the Run is at. */
+function waysFrom(run: Run) {
+  const parting = currentParting(run)
+  if (!parting) return []
+  const others = parting.branches.filter(
+    ({ id, stops }) => id !== parting.taken && !stops.some((stop) => stop.state === 'failed'),
+  )
+  return others.map(({ id, name }) => ({ id, name, why: whyNotReroute(run, id) }))
 }
 
 function says(run: Run) {

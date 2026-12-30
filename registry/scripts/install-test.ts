@@ -48,7 +48,7 @@ const install = (app: string) =>
     [
       join(root, 'node_modules/shadcn/dist/index.js'),
       'add',
-      ...['button', 'stack', 'grid', 'track', 'log', 'signal'].map((name) => `${url}/r/${name}.json`),
+      ...['button', 'stack', 'grid', 'board'].map((name) => `${url}/r/${name}.json`),
       '--yes',
     ],
     {

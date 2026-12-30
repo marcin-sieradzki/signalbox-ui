@@ -1,11 +1,11 @@
 # Signal
 
-Where a person lets a Run go on or stops it: Approve, Hold and Release.
+Where a person lets a Run go on, stops it or sends it another way.
 
 ## Use it for
 
 - A Run that needs a person before a Stop: something that spends, sends or deletes.
-- Letting a person stop an agent before its next Stop.
+- Letting a person stop an agent before its next Stop, or send it another way.
 
 ## Do
 

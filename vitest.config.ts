@@ -44,7 +44,8 @@ export default defineConfig({
             }),
             viewport: { width: 640, height: 480 },
             instances: [{ browser: 'chromium' }],
-            expect: { toMatchScreenshot: { comparatorOptions: { allowedMismatchedPixelRatio: 0.01 } } },
+            // One in a hundred let a grey line pass for a yellow one.
+            expect: { toMatchScreenshot: { comparatorOptions: { allowedMismatchedPixelRatio: 0.001 } } },
           },
         },
       },

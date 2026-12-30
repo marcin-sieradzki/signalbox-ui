@@ -8,7 +8,7 @@ import { Signal, type SignalPress } from '@/components/ui/signal'
 import { act, type Action, type Run } from '@/lib/signalbox-run'
 
 import { WithAnAgent } from './example'
-import { after, trip, waiting } from '../test/trip'
+import { after, failed, trip, waiting } from '../test/trip'
 
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 const approve = () => button('Approve Harbour Hotel, Team trip')
@@ -90,7 +90,35 @@ test('when the Run ends, focus stays at the Signal', async () => {
   await expect.element(page.getByRole('group', { name: 'Signal for Team trip' })).toHaveFocus()
 })
 
-test('an agent may hold, and can neither approve nor release', async () => {
+test('a Run can go another way and back until work starts, and then it says why not', async () => {
+  const { App, tell, now } = app(waiting)
+  await render(<App />)
+  await button('Reroute to Garden Hotel, Team trip').click()
+  await expect.element(page.getByText('Garden Hotel is next')).toBeVisible()
+  await expect.element(button('Reroute to Harbour Hotel, Team trip')).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  tell({ do: 'ask', stop: 'book-harbour', question: 'Book it?' })
+  await approve().click()
+  tell({ do: 'start', stop: 'book-harbour' })
+  const late = button('Reroute to Garden Hotel, Team trip')
+  await expect
+    .element(late)
+    .toHaveAccessibleDescription('The run can no longer change its way. Work on Harbour Hotel has already started.')
+  await late.click({ force: true })
+  expect(now().log.at(-1)?.what).toBe('Started Harbour Hotel')
+})
+
+test('a failed way can be left for the other, and not gone back to', async () => {
+  const { App, now } = app(failed)
+  await render(<App />)
+  await expect.element(page.getByText('Harbour Hotel failed')).toBeVisible()
+  await button('Reroute to Garden Hotel, Team trip').click()
+  await expect.element(page.getByText('Garden Hotel is next')).toBeVisible()
+  expect(now().log.at(-1)?.what).toBe('Changed to Garden Hotel')
+  await expect.element(page.getByRole('button', { name: /^Reroute/ })).not.toBeInTheDocument()
+})
+
+test('an agent may hold, and can neither approve, release nor reroute', async () => {
   const agent = createAgent()
   const [team, family] = [app(waiting), app(waiting, 'Family trip')]
   await render(
@@ -101,11 +129,12 @@ test('an agent may hold, and can neither approve nor release', async () => {
   )
   const press = (ref: string) => agent.act({ steps: [{ ref, action: 'press' }] })
   const labels = agent.snapshot().map(({ label }) => label)
-  expect(new Set(labels).size).toBe(4)
+  expect(new Set(labels).size).toBe(6)
 
   const refused = await press('Approve Harbour Hotel, Team trip')
   expect(refused.ok).toBe(false)
   expect(refused.error?.message).toMatch(/person/i)
+  expect((await press('Reroute to Garden Hotel, Team trip')).ok).toBe(false)
   expect(team.now()).toEqual(waiting)
 
   expect((await press('Hold Harbour Hotel, Family trip')).ok).toBe(true)
