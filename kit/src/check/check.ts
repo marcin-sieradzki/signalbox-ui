@@ -132,6 +132,7 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
   const links = new Set<string>()
   const needField = new Set<string>()
   const overPage = new Set<string>()
+  const composers = new Set<string>()
   const variables = new Map<string, Node>()
   walk(program, (node) => {
     if (node.type === 'ImportDeclaration' && routers.test(node.source.value)) {
@@ -148,6 +149,9 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
         const imported = 'imported' in rest && rest.imported.type === 'Identifier' ? rest.imported.name : ''
         if (/^(?:Dialog|AlertDialog|Drawer)$/.test(imported)) overPage.add(local.name)
       }
+    }
+    if (node.type === 'ImportDeclaration' && /\/ui\/composer$/.test(node.source.value)) {
+      for (const { local } of node.specifiers) composers.add(local.name)
     }
     if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier' && node.init) {
       variables.set(node.id.name, node.init)
@@ -191,6 +195,17 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
             lineOf(node),
             'nested-dialog',
             `This ${node.name.name} opens from inside a ${elementName(around)}. Close that one first, or put the question inside it.`,
+          )
+        }
+      }
+      if (composers.has(node.name.name)) {
+        const names = node.attributes.map(attributeName)
+        const isSpread = node.attributes.some(({ type }) => type === 'JSXSpreadAttribute')
+        if (names.includes('replying') && !names.includes('onStop') && !isSpread) {
+          report(
+            lineOf(node),
+            'no-stop',
+            'This Composer shows Stop while the agent replies. Set `onStop`, so it does something.',
           )
         }
       }
