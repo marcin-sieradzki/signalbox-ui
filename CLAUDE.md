@@ -1,0 +1,25 @@
+# Signalbox UI
+
+A public React design system on Vercel's UI SDK, where people and agents work the same controls: an agent's Run shows on a Track that a person can hold, approve or reroute. Installed through a shadcn registry. npm workspaces: `registry` (components, tokens, rules, examples: the source of truth), `site` (Next.js: landing page, docs, registry files), `kit` (the `signalbox-ui` npm package: `check` and `mcp`), `evals` (the before-and-after test). See `README.md`; the approved design is in `design/`.
+
+- Work is done when `npm run check` passes at the root (types, lint, format, contrast, rules, registry and unit tests in every workspace), once the workspaces exist.
+- Read the ADRs in `docs/adr/` before changing an area; the ones most often broken: an agent can never approve its own Stop (0004), UI SDK is pinned to one exact version and moves only between tickets (0002), props and examples in docs are generated, never typed by hand (0006), nothing copied from Tahoe UI or Fluid Functionalism (0005).
+- A component is finished when it has all five: source, usage rules, a tested example, a docs page and a misuse check. `registry/button` is the pattern to follow, once it exists.
+- Every control an agent could use is a UI SDK component with a unique accessible name; plain `<button>`, `<a>` and `<input>` are invisible to the agent bridge.
+- Styling: Tailwind 4 on our tokens, classes combined with `tailwind-merge`, in both themes. Status is never shown by colour alone. Motion glides and settles, never bounces, and has a reduced-motion version (0005).
+- Tests cut in at the seams in `docs/testing-seams.md`; no test calls a model. Eval runs and Playwright journeys run on Marcin's computer.
+- Use the words in `GLOSSARY.md` in code, issues and docs.
+- Writing or changing React code: follow the `vercel-react-best-practices` skill (in home-repo); an ADR here wins where they differ.
+- The build skills (`to-spec`, `to-tickets`, `implement-spec`, `tdd`, `code-review`) live in home-repo; sessions start there with this repo at `repos/signalbox-ui`.
+- Never merge a PR without Marcin's go-ahead: main deploys to production. Publishing to npm needs its own go-ahead.
+- Skills and this file: write them with the `writing-for-agents` skill (in home-repo).
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues in this repository, with sub-issues and native blocking. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.
