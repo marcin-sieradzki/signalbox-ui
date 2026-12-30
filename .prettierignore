@@ -5,3 +5,8 @@ model
 registry/base/theme.css
 *.md
 package-lock.json
+**/.next
+site/out
+site/public
+site/generated
+next-env.d.ts

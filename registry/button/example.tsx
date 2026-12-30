@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 
 /** The three kinds side by side, as in a Signal: one action, and the rest quieter. */
@@ -14,7 +16,11 @@ export function Kinds() {
 /** Return a Promise, and the button waits for it. A second press does nothing meanwhile. */
 export function Working() {
   return (
-    <Button kind="action" pendingAnnouncement="Booking the hotel" onClick={() => new Promise(() => {})}>
+    <Button
+      kind="action"
+      pendingAnnouncement="Booking the hotel"
+      onClick={() => new Promise((done) => setTimeout(done, 2000))}
+    >
       Book hotel
     </Button>
   )
@@ -32,4 +38,9 @@ export function Unavailable() {
       </span>
     </>
   )
+}
+
+/** A link that looks like a button is still a link, and an agent can follow it. */
+export function GoingSomewhere() {
+  return <Button render={<a href="#trips" />}>See all trips</Button>
 }

@@ -46,7 +46,10 @@ export const shared = {
  */
 export const allowed = {
   ...Object.fromEntries(
-    [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 11, 12, 16, 20, 24].map((n) => [`spacing-${n}`, `${n / 4}rem`]),
+    [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 9, 10, 11, 12, 14, 16, 20, 24, 44, 48, 56].map((n) => [
+      `spacing-${n}`,
+      `${n / 4}rem`,
+    ]),
   ),
   'text-xs': '0.75rem',
   'text-xs--line-height': 'calc(1 / 0.75)',
@@ -56,6 +59,19 @@ export const allowed = {
   'text-base--line-height': 'calc(1.5 / 1)',
   'text-lg': '1.125rem',
   'text-lg--line-height': 'calc(1.75 / 1.125)',
+  'text-xl': '1.25rem',
+  'text-xl--line-height': 'calc(1.75 / 1.25)',
+  'text-2xl': '1.5rem',
+  'text-2xl--line-height': 'calc(2 / 1.5)',
+  'text-4xl': '2.25rem',
+  'text-4xl--line-height': 'calc(2.5 / 2.25)',
+  'text-5xl': '3rem',
+  'text-5xl--line-height': '1',
+  'tracking-tight': '-0.025em',
+  'container-xl': '36rem',
+  'container-3xl': '48rem',
+  'breakpoint-sm': '40rem',
+  'breakpoint-lg': '64rem',
   'font-weight-medium': '500',
   'font-weight-semibold': '600',
   'font-weight-bold': '700',

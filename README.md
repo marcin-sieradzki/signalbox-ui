@@ -18,12 +18,14 @@ Install is through the shadcn CLI, so the styled source lands in your app and is
 
 ```sh
 npm install
-npm run check         # types, lint, format, contrast, registry build and browser tests
+npm run check         # types, lint, format, contrast, registry and docs build, browser tests
+npm run dev -w site   # the docs, after npm run build
 npm run test:install  # installs into an empty app and an existing one with the shadcn CLI
+npm run build:site && npm run test:site  # builds the docs and opens every page, on a phone and a computer
 npm run model         # checks the rules of a Run, see model/README.md
 ```
 
-A component is a folder in `registry/` with its source, an `entry.ts` that says what gets installed, and an `example.tsx`. Every example gets an axe check and a screenshot in both themes without more setup. Colours and other values live in `registry/base/tokens.ts`; run `npm run tokens` after changing it. After a change you meant to make to how something looks, run `npx vitest run --update` and look at the new pictures.
+A component is a folder in `registry/` with its source, an `entry.ts` that says what gets installed, a `rules.md` and an `example.tsx`. Every example gets an axe check and a screenshot in both themes without more setup, and the docs page, its Markdown and `llms.txt` are built from the rules, the types and the examples. Colours and other values live in `registry/base/tokens.ts`; run `npm run tokens` after changing it. After a change you meant to make to how something looks, run `npx vitest run --update` and look at the new pictures.
 
 ## Where things are
 

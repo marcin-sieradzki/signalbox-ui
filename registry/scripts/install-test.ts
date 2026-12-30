@@ -25,13 +25,13 @@ const server = createServer(async (request, response) => {
   // The CLI asks shadcn's own registry for the app's base colour. We hold no colours for it to add.
   const body = path.startsWith('/shadcn/colors/')
     ? '{"inlineColors":{"light":{},"dark":{}},"cssVars":{},"inlineColorsTemplate":"","cssVarsTemplate":""}'
-    : await readFile(join(temp, 'r', path), 'utf8').catch(() => null)
+    : await readFile(join(temp, 'served', path), 'utf8').catch(() => null)
   if (body === null) console.error(`The CLI asked for ${path}, which isn't there`)
   response.writeHead(body === null ? 404 : 200, { 'content-type': 'application/json' }).end(body)
 })
 await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
 const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-await run('node', [join(root, 'registry/scripts/build.ts'), '--url', url, '--out', join(temp, 'r')])
+await run('node', [join(root, 'registry/scripts/build.ts'), '--url', url, '--out', join(temp, 'served')])
 
 const browser = await chromium.launch()
 
@@ -43,7 +43,7 @@ async function start(name: string) {
 }
 
 const install = (app: string) =>
-  run('node', [join(root, 'node_modules/shadcn/dist/index.js'), 'add', `${url}/button.json`, '--yes'], {
+  run('node', [join(root, 'node_modules/shadcn/dist/index.js'), 'add', `${url}/r/button.json`, '--yes'], {
     cwd: app,
     // Vite sets NODE_ENV to production while it builds, and npm would then leave out what tests need.
     env: { ...process.env, NODE_ENV: 'development', REGISTRY_URL: `${url}/shadcn` },
@@ -85,6 +85,11 @@ async function emptyApp() {
   const app = await start('empty-app')
   await install(app)
   await typeCheck(app)
+
+  assert.equal(
+    await readFile(join(app, 'src/components/ui/button.rules.md'), 'utf8'),
+    await readFile(join(root, 'registry/button/rules.md'), 'utf8'),
+  )
 
   const { dependencies } = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'))
   assert.ok(!('motion' in dependencies), 'Button brought Motion with it')

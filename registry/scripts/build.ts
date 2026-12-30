@@ -1,30 +1,37 @@
-// Turns every registry/<name>/entry.ts into the file the shadcn CLI installs from.
-//   node scripts/build.ts [--url https://…/r] [--out folder]
+// Turns every registry/<name>/entry.ts into the file the shadcn CLI installs from (r/), and its rules,
+// types and examples into docs: data for the site, the same as Markdown, and llms.txt.
+//   node scripts/build.ts [--url https://…] [--out folder]
 import { glob, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 
 import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
+import { readDocs, toLlmsTxt, toMarkdown } from '../docs/docs.ts'
 import type { Entry } from './entry-type.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const { values } = parseArgs({
   options: {
-    url: { type: 'string', default: 'https://signalbox.marcinsieradzki.com/r' },
+    url: { type: 'string', default: 'https://signalbox.marcinsieradzki.com' },
     out: { type: 'string', default: join(root, 'dist') },
   },
 })
 
 const items = []
+const entries: Entry[] = []
 for (const path of (await Array.fromAsync(glob('*/entry.ts', { cwd: root }))).sort()) {
   const { default: entry } = (await import(join(root, path))) as { default: Entry }
-  const { needs = [], files, ...rest } = entry
+  entries.push(entry)
+  const { needs = [], group, ...rest } = entry
+  // The rules sit beside the component, so an app always has the ones for the version it installed.
+  const rules = { path: 'rules.md', type: 'registry:file', target: `@ui/${entry.name}.rules.md` } as const
+  const files = entry.type === 'registry:ui' ? [...entry.files, rules] : entry.files
   items.push(
     registryItemSchema.parse({
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
       ...rest,
-      registryDependencies: needs.map((name) => `${values.url}/${name}.json`),
+      registryDependencies: needs.map((name) => `${values.url}/r/${name}.json`),
       files: await Promise.all(
         files.map(async (file) => ({
           ...file,
@@ -46,10 +53,19 @@ const index = registrySchema.parse({
   })),
 })
 
-const write = (name: string, body: unknown) =>
-  writeFile(join(values.out, `${name}.json`), `${JSON.stringify(body, null, 2)}\n`)
+const docs = await readDocs(root, entries, values.url)
 
-await rm(values.out, { recursive: true, force: true })
-await mkdir(values.out, { recursive: true })
-await Promise.all([write('registry', index), ...items.map((item) => write(item.name, item))])
+const json = (body: unknown) => `${JSON.stringify(body, null, 2)}\n`
+const output: [path: string, content: string][] = [
+  ['r/registry.json', json(index)],
+  ...items.map((item): [string, string] => [`r/${item.name}.json`, json(item)]),
+  ['docs/docs.json', json(docs)],
+  ...docs.map((page): [string, string] => [`docs/${page.name}.md`, toMarkdown(page)]),
+  ['llms.txt', toLlmsTxt(docs, values.url)],
+]
+for (const folder of ['r', 'docs']) {
+  await rm(join(values.out, folder), { recursive: true, force: true })
+  await mkdir(join(values.out, folder), { recursive: true })
+}
+await Promise.all(output.map(([path, content]) => writeFile(join(values.out, path), content)))
 console.log(`Built ${items.map((item) => item.name).join(', ')}`)

@@ -6,6 +6,8 @@ export type Entry = {
   type: 'registry:base' | 'registry:ui' | 'registry:lib'
   title: string
   description: string
+  /** Where the docs list it. */
+  group?: string
   /** npm packages. UI SDK always with its exact version (ADR 0002). */
   dependencies?: string[]
   /** Other Entries, by name. */

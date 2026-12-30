@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import { Button as UiSdkButton, type ButtonProps as UiSdkButtonProps } from '@ui-sdk/react/button'
 
@@ -12,14 +12,18 @@ const kinds = {
   line: 'border-control bg-transparent text-ink hover:border-ink hover:bg-well',
 }
 
-export type ButtonProps = Omit<UiSdkButtonProps, 'className' | 'children' | 'render'> & {
+export type ButtonProps = Omit<UiSdkButtonProps, 'className' | 'children' | 'render' | 'style'> & {
   /**
    * How much the button stands out. `action` is the one thing a person should do on a screen,
    * `strong` is the main step inside a smaller part, and `line` is everything else.
    */
   kind?: 'action' | 'strong' | 'line'
+  /** Classes to add. One that sets the same thing as ours replaces it. */
   className?: string
+  /** What the button does, in a word or two. Agents find it by this name. */
   children: ReactNode
+  /** The element to render instead of a `<button>`, such as a link: `<a href="/trips" />`. */
+  render?: ReactElement
 }
 
 /** Runs an action. Return a Promise from `onClick` and it shows that it is working until the Promise settles. */

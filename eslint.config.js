@@ -9,11 +9,21 @@ import tseslint from 'typescript-eslint'
 const styles = join(import.meta.dirname, 'registry/base/theme.css')
 
 export default defineConfig(
-  globalIgnores(['**/dist', 'design', 'model', 'registry/test/*-app']),
+  globalIgnores([
+    '**/dist',
+    '**/.next',
+    'site/out',
+    'site/generated',
+    'site/next-env.d.ts',
+    'design',
+    'model',
+    'registry/test/*-app',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
     linterOptions: { reportUnusedDisableDirectives: 'error' },
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }] },
   },
   {
     files: ['**/*.tsx'],
@@ -22,7 +32,7 @@ export default defineConfig(
     rules: {
       ...reactHooks.configs.recommended.rules,
       // Only our own values (ADR 0011).
-      'better-tailwindcss/no-unknown-classes': ['error', { detectComponentClasses: false }],
+      'better-tailwindcss/no-unknown-classes': ['error', { ignore: ['^dark$'] }],
       'better-tailwindcss/no-conflicting-classes': 'error',
       'better-tailwindcss/no-restricted-classes': [
         'error',
