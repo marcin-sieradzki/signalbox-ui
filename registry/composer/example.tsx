@@ -19,7 +19,7 @@ export function WriteAndStop() {
         replying={replying}
         onStop={() => setReplying(false)}
       />
-      <p className="text-sm wrap-anywhere text-ink-quiet">{sent ? `Sent: ${sent}` : 'Nothing sent yet'}</p>
+      <p className="font-text text-sm wrap-anywhere text-ink-quiet">{sent ? `Sent: ${sent}` : 'Nothing sent yet'}</p>
     </Stack>
   )
 }
