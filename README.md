@@ -8,6 +8,7 @@ A React design system for apps where people and agents work the same controls. A
 
 - **The Track set:** Board, Track, Stop, Signal, Branch and Log.
 - **Core components:** 30 everyday pieces, from Button to Date Picker.
+- **Layout:** Stack and Grid, with fixed spacing choices.
 - **Chat:** message list, composer, tool call and reasoning view, sharing a Run with the Track.
 - **The agent kit:** usage rules and tested examples beside every component, a misuse check, a skill, an MCP server and a public before-and-after test.
 

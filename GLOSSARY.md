@@ -77,6 +77,13 @@ _Avoid_: Guidelines, spec
 **Misuse check**:
 The command that reads an app's code and fails on breaches of the rules that code can prove.
 
+**Exception**:
+A place where someone switched off one of our rules, with the reason beside it. Repeated ones suggest the system lacks something.
+_Avoid_: Override, ignore
+
+**Strict mode**:
+The setting that allows only our own values and layout components. Always on in this repository, and optional in an app that installs us.
+
 **Agent bridge**:
 UI SDK's `createAgent`: how an agent reads and works the controls on a live page.
 
