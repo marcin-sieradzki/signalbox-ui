@@ -72,7 +72,7 @@ export function MessageList({ label, messages, replying = false, className }: Me
                 className={cn(
                   'max-w-full wrap-anywhere',
                   typeof content === 'string' && 'whitespace-pre-line',
-                  from === 'person' ? 'ms-12 self-end rounded-control bg-well px-3.5 py-2.5' : 'me-12 self-start',
+                  from === 'person' ? 'ms-12 self-end rounded-control bg-well px-3.5 py-2.5' : 'self-start sm:me-12',
                   !first.has(id) &&
                     'transition-all duration-300 ease-settle motion-reduce:transition-none starting:translate-y-2 starting:opacity-0',
                 )}
