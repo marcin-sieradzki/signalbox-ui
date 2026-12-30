@@ -1,5 +1,6 @@
 export const rules = {
   'plain-control': 'A control or link that an agent can not find.',
+  'no-label': 'A form control without a name.',
   'unasked-person': 'An `allow` that lets an agent approve for a person.',
   'raw-color': 'A colour written out where a token belongs.',
   'arbitrary-value': 'A value made up in a class. Strict mode.',
