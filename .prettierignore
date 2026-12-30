@@ -10,3 +10,4 @@ site/out
 site/public
 site/generated
 next-env.d.ts
+evals/results

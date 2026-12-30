@@ -1,0 +1,30 @@
+# The before-and-after test
+
+A coding agent builds the same three screens with and without the agent kit. Code scores what it made. No model takes part in the scoring.
+
+| Group        | What the agent gets                                                          |
+| ------------ | ---------------------------------------------------------------------------- |
+| `components` | The components, without their rules                                          |
+| `kit`        | The components, their rules, the skill, the Misuse check and the MCP server  |
+| `strict`     | The same as `kit`, with Strict mode on                                       |
+
+Everything else is the same: the app it starts from (`template`), the brief (`screens/<name>/brief.md` and `screens/shared.md`), the model and what it may run. It gets none of the owner's own settings, skills or memory.
+
+## Scores
+
+- **It builds:** types and the build pass.
+- **Misuse:** what `signalbox-ui check` finds. What Strict mode finds on top is counted apart, for every group.
+- **Accessibility:** what axe finds at 1280 px, in light and in dark.
+- **Tasks:** whether an agent can do its part through UI SDK's bridge, is refused what only a person may do, and a person can do that. They are in `screens/<name>/tasks.ts`.
+
+The `kit` groups are told to pass the Misuse check, so that score says whether they did, not that the kit made them better. The tasks and the accessibility score are the ones to compare.
+
+## Run it
+
+```sh
+npm run test:evals                                        # tests the scoring on good and bad apps, starts no agent
+node evals/run.ts --screens members --repeats 1           # one run for each group
+node evals/run.ts                                         # all 27, leaving those already done
+```
+
+`run.ts` uses Claude Code with the account that is signed in. Add `--dry` to see what would run. Each result in `results/<model>` holds the prompt, the code, pictures and the scores. A run that failed stays in.

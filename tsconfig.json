@@ -59,6 +59,6 @@
       "@/components/ui/track": ["./registry/track/track.tsx"]
     }
   },
-  "include": ["registry", "kit", "vitest.config.ts"],
-  "exclude": ["**/dist", "node_modules", "registry/test/*-app"]
+  "include": ["registry", "kit", "evals", "vitest.config.ts"],
+  "exclude": ["**/dist", "node_modules", "registry/test/*-app", "evals/template", "evals/samples", "evals/results"]
 }
