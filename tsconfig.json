@@ -19,6 +19,7 @@
       "@/components/ui/grid": ["./registry/grid/grid.tsx"],
       "@/lib/signalbox-run": ["./registry/run/run.ts"],
       "@/components/ui/log": ["./registry/log/log.tsx"],
+      "@/components/ui/signal": ["./registry/signal/signal.tsx"],
       "@/components/ui/stack": ["./registry/stack/stack.tsx"],
       "@/components/ui/stop": ["./registry/stop/stop.tsx"],
       "@/components/ui/track": ["./registry/track/track.tsx"]

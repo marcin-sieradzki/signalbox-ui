@@ -25,6 +25,8 @@ export default defineConfig({
       },
       {
         extends: true,
+        // Finds every package before the tests start. One found halfway reloads the page and fails them.
+        optimizeDeps: { entries: ['registry/**/*.tsx'] },
         test: {
           name: 'browser',
           testTimeout: 5000,
