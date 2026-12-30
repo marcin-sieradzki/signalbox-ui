@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import tailwind from '@tailwindcss/vite'
@@ -7,8 +6,6 @@ import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url))
-/** The browser that cloud sessions come with. Elsewhere Playwright finds its own. */
-const cloud = '/opt/pw-browsers/chromium'
 
 export default defineConfig({
   plugins: [react(), tailwind()],
@@ -36,7 +33,8 @@ export default defineConfig({
             headless: true,
             screenshotFailures: false,
             provider: playwright({
-              launchOptions: existsSync(cloud) ? { executablePath: cloud } : {},
+              // Letters are drawn the same way on every Linux computer, so pictures from one match another.
+              launchOptions: { args: ['--font-render-hinting=none', '--disable-lcd-text'] },
               // A turning spinner never gives the same picture twice.
               contextOptions: { reducedMotion: 'reduce' },
             }),

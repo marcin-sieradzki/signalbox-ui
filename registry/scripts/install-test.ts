@@ -3,7 +3,6 @@
 // and shadcn nothing on its page may change. Needs npm's registry, and nothing else on the network.
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { existsSync } from 'node:fs'
 import { cp, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -19,7 +18,6 @@ import { colors } from '../base/tokens.ts'
 
 const run = promisify(execFile)
 const root = resolve(import.meta.dirname, '../..')
-const cloud = '/opt/pw-browsers/chromium'
 const temp = await mkdtemp(join(tmpdir(), 'signalbox-install-'))
 
 const server = createServer(async (request, response) => {
@@ -35,7 +33,7 @@ await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
 const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
 await run('node', [join(root, 'registry/scripts/build.ts'), '--url', url, '--out', join(temp, 'r')])
 
-const browser = await chromium.launch(existsSync(cloud) ? { executablePath: cloud } : {})
+const browser = await chromium.launch()
 
 async function start(name: string) {
   const app = join(temp, name)
@@ -61,6 +59,8 @@ async function open(app: string) {
   return {
     async page(theme: 'light' | 'dark') {
       const page = await browser.newPage({ viewport: { width: 640, height: 480 }, reducedMotion: 'reduce' })
+      // Away from the button, which has another colour under the pointer.
+      await page.mouse.move(600, 400)
       await page.goto(site.resolvedUrls?.local[0] ?? '')
       await page.evaluate((name) => {
         document.documentElement.className = name
