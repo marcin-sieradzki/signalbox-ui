@@ -49,6 +49,12 @@ const always: Sample[] = [
     good: "import { Composer } from './ui/composer'; <><Composer onSend={send} replying={busy} onStop={stop} /><Composer {...chat} replying /><Composer onSend={send} /></>",
   },
   {
+    rule: 'half-run',
+    what: 'a Tool call that nobody can answer',
+    bad: "import { ToolCall } from './ui/tool-call'; <ToolCall name='book' run={run} stop='hotel' />",
+    good: "import { ToolCall } from './ui/tool-call'; <><ToolCall name='book' run={run} stop='hotel' onPress={press} /><ToolCall name='find' state='done' /><ToolCall {...call} run={run} /></>",
+  },
+  {
     rule: 'unasked-person',
     what: 'an allow that says yes',
     bad: "createAgent({ allow: (step) => step.action !== 'press' || confirm('Sure?') })",

@@ -79,7 +79,7 @@ export function createRun({ id, name, path }: NewRun): Run {
     holds: 0,
   }
   const branches = run.path.flatMap((part) => (isParting(part) ? part.branches : []))
-  const stops = run.path.flatMap((part) => (isParting(part) ? part.branches.flatMap((branch) => branch.stops) : part))
+  const stops = stopsOf(run)
   for (const ids of [branches.map((branch) => branch.id), stops.map((stop) => stop.id)]) {
     const twice = ids.find((one, index) => ids.indexOf(one) !== index)
     if (twice !== undefined) throw new Error(`The Run "${name}" uses the id "${twice}" twice`)
@@ -94,6 +94,10 @@ const taken = (parting: Parting) => parting.branches.find((branch) => branch.id 
 /** The Stops on the way the Run follows now, in order. */
 export const stopsOnTheWay = (run: Run): Stop[] => stopsIn(run.path)
 const stopsIn = (path: Run['path']) => path.flatMap((part) => (isParting(part) ? taken(part) : part))
+
+/** Every Stop, also those on ways the Run doesn't take. */
+export const stopsOf = (run: Run): Stop[] =>
+  run.path.flatMap((part) => (isParting(part) ? part.branches.flatMap((branch) => branch.stops) : part))
 
 /** The first Stop that isn't done, if the Run hasn't arrived. */
 export const currentStop = (run: Run): Stop | undefined => stopsOnTheWay(run).find((stop) => stop.state !== 'done')

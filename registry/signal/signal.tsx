@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type MouseEvent } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type FocusEvent, type HTMLAttributes, type MouseEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
@@ -22,12 +22,19 @@ export type SignalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className
    * is refused, and the Signal shows it. While a Promise is open, the button shows that it is working.
    */
   onPress: (press: SignalPress) => string | undefined | Promise<string | undefined>
+  /**
+   * Where this one is, when a Run has a second Signal on the page: "the chat". It joins the names of the
+   * buttons, so that no two share one.
+   */
+  place?: string
+  /** Leaves out the lamps and the word beside them, where the state already stands above it. */
+  compact?: boolean
   /** Classes to add. */
   className?: string
 }
 
 /** Where a person lets a Run go on, stops it or sends it another way. */
-export function Signal({ run, onPress, className, ...props }: SignalProps) {
+export function Signal({ run, onPress, place, compact, className, ...props }: SignalProps) {
   const [refused, setRefused] = useState<string>()
   const { state, word, title, note } = says(run)
   const stop = currentStop(run)
@@ -37,35 +44,22 @@ export function Signal({ run, onPress, className, ...props }: SignalProps) {
   const over = state === 'arrived' || state === 'failed'
   const buttons = !over || ways.length > 0
   const reason = useId()
-  const box = useRef<HTMLDivElement>(null)
-  const inside = useRef(false)
-
-  // Approve and Hold go when the Run ends. A person who was on one stays here, not at the top of the page.
-  useLayoutEffect(() => {
-    if (over && inside.current && !box.current?.contains(document.activeElement)) box.current?.focus()
-  }, [over])
+  const stay = useStay(over)
 
   const press = async (what: SignalPress) => {
     setRefused(undefined)
     setRefused(await onPress(what))
   }
   /** Says which Run and Stop, so that no two buttons on a Board share a name. */
-  const named = (verb: string) => `${verb} ${stop?.name}, ${run.name}`
+  const suffix = `${run.name}${place ? `, in ${place}` : ''}`
+  const named = (verb: string) => `${verb} ${stop?.name}, ${suffix}`
   const ask = state === 'waiting' ? stop?.ask : undefined
   const { hold } = run
   return (
     <div
-      ref={box}
+      {...stay}
       role="group"
-      aria-label={`Signal for ${run.name}`}
-      tabIndex={-1}
-      onFocus={() => {
-        inside.current = true
-      }}
-      onBlur={(event) => {
-        // A button that is taken away has nothing that focus goes to next.
-        if (event.relatedTarget) inside.current = false
-      }}
+      aria-label={`Signal for ${suffix}`}
       className={cn(
         'font-text text-sm text-ink outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
         className,
@@ -75,12 +69,14 @@ export function Signal({ run, onPress, className, ...props }: SignalProps) {
       {/* The buttons go under the question where there is no room beside it, however wide the screen is. */}
       <Stack direction="across" gap={{ base: 4, sm: 6 }} justify="between" wrap>
         <Stack direction="across" gap={4} className="min-w-0 flex-1 basis-56">
-          <Lamps state={state} />
+          {!compact && <Lamps state={state} />}
           <Stack gap={1} className="min-w-0">
-            <p className={cn('font-bold', state === 'running' || state === 'arrived' ? 'text-clear' : 'text-stop')}>
-              {word}
-            </p>
-            <p className="font-display text-xl font-semibold wrap-anywhere">{title}</p>
+            {!compact && (
+              <p className={cn('font-bold', state === 'running' || state === 'arrived' ? 'text-clear' : 'text-stop')}>
+                {word}
+              </p>
+            )}
+            <p className={cn('font-semibold wrap-anywhere', compact ? 'text-base' : 'font-display text-xl')}>{title}</p>
             {note && <p className="text-ink-quiet">{note}</p>}
           </Stack>
         </Stack>
@@ -119,7 +115,7 @@ export function Signal({ run, onPress, className, ...props }: SignalProps) {
               <Button
                 key={index}
                 kind={state === 'failed' && index === 0 ? 'action' : 'line'}
-                aria-label={`Reroute to ${way.name}, ${run.name}`}
+                aria-label={`Reroute to ${way.name}, ${suffix}`}
                 aria-describedby={way.why ? reason : undefined}
                 data-agent-confirm={`Sends ${run.name} by ${way.name} instead`}
                 disabled={Boolean(way.why)}
@@ -146,6 +142,29 @@ export function Signal({ run, onPress, className, ...props }: SignalProps) {
       </p>
     </div>
   )
+}
+
+/**
+ * For a box whose buttons can go away: once `gone` changes, a person who was on one stays at the box, not at
+ * the top of the page. Spread it on the box.
+ */
+export function useStay(gone: boolean) {
+  const ref = useRef<HTMLDivElement>(null)
+  const inside = useRef(false)
+  useLayoutEffect(() => {
+    if (gone && inside.current && !ref.current?.contains(document.activeElement)) ref.current?.focus()
+  }, [gone])
+  return {
+    ref,
+    tabIndex: -1,
+    onFocus: () => {
+      inside.current = true
+    },
+    onBlur: (event: FocusEvent) => {
+      // A button that is taken away has nothing that focus goes to next.
+      if (event.relatedTarget) inside.current = false
+    },
+  }
 }
 
 /** The other ways at the parting the Run is at. */

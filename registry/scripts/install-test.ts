@@ -79,6 +79,7 @@ const install = (app: string) =>
         'empty-state',
         'toast',
         'reasoning-view',
+        'tool-call',
         'composer',
         'message-list',
       ].map((name) => `${url}/r/${name}.json`),

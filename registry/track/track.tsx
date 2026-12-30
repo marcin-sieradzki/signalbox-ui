@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, type HTMLAttributes, type ReactNode, type RefObject } from 'react'
 
-import { Stop } from '@/components/ui/stop'
+import { readStop, Stop } from '@/components/ui/stop'
 import { cn } from '@/lib/signalbox'
 import { bySize, type BySize } from '@/lib/signalbox-layout'
 import {
@@ -96,11 +96,10 @@ function Line({ run, direction }: { run: Run; direction: Direction }) {
   const draw = (stop: RunStop, more: Partial<MarkedStopProps> = {}) => (
     <MarkedStop
       key={stop.id}
-      stop={stop}
+      {...readStop(run, stop)}
       direction={direction}
       reached={reached.has(stop.id)}
       train={stop === at}
-      word={run.hold && stop === current && (stop.state === 'planned' || stop.state === 'waiting') ? 'Held' : undefined}
       textAt={laneAt(lanes - 1, direction)}
       {...more}
     />
@@ -165,16 +164,17 @@ function Ways({ parting, direction, reached, open, children }: WaysProps) {
             <ol role="list" aria-label={branch.name} className={cn(across && 'flex min-w-0 flex-1')}>
               {(branch.stops.length ? branch.stops : [{ ...branch, state: 'planned' as const }]).map((stop) => {
                 const more: Partial<MarkedStopProps> = { lane }
-                if (!branch.stops.length) more.straight = { lit: lit(branch.id, 'out') }
-                if (open.includes(branch.id)) more.word = 'Another way'
+                if (!branch.stops.length) {
+                  more.straight = { lit: lit(branch.id, 'out') }
+                  more.word = open.includes(branch.id) ? 'Another way' : undefined
+                }
                 if (!across) {
                   // Lines before this one are already past their Stops, those after it have theirs to come.
                   more.beside = parting.branches
                     .map(({ id }, other) => ({ lane: other, lit: lit(id, other < lane ? 'out' : 'in') }))
                     .filter((other) => other.lane !== lane)
                 }
-                // A way the Run left but can come back to is as open as one it never took.
-                return children(open.includes(branch.id) ? { ...stop, state: 'planned' } : stop, more)
+                return children(stop, more)
               })}
             </ol>
             {across && <End way={branch.id} end="out" lane={lane} direction="across" lit={lit(branch.id, 'out')} />}

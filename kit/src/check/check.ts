@@ -133,6 +133,7 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
   const needField = new Set<string>()
   const overPage = new Set<string>()
   const composers = new Set<string>()
+  const toolCalls = new Set<string>()
   const variables = new Map<string, Node>()
   walk(program, (node) => {
     if (node.type === 'ImportDeclaration' && routers.test(node.source.value)) {
@@ -152,6 +153,9 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
     }
     if (node.type === 'ImportDeclaration' && /\/ui\/composer$/.test(node.source.value)) {
       for (const { local } of node.specifiers) composers.add(local.name)
+    }
+    if (node.type === 'ImportDeclaration' && /\/ui\/tool-call$/.test(node.source.value)) {
+      for (const { local } of node.specifiers) toolCalls.add(local.name)
     }
     if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier' && node.init) {
       variables.set(node.id.name, node.init)
@@ -207,6 +211,15 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
             'no-stop',
             'This Composer shows Stop while the agent replies. Set `onStop`, so it does something.',
           )
+        }
+      }
+      if (toolCalls.has(node.name.name)) {
+        const names = node.attributes.map(attributeName)
+        const isSpread = node.attributes.some(({ type }) => type === 'JSXSpreadAttribute')
+        const missing = ['stop', 'onPress'].filter((name) => !names.includes(name))
+        if (names.includes('run') && missing.length && !isSpread) {
+          const props = missing.map((name) => `\`${name}\``).join(' and ')
+          report(lineOf(node), 'half-run', `This ToolCall has a Run and no ${props}, so nobody can answer it here.`)
         }
       }
       if (strict && node.name.name === 'div') {
