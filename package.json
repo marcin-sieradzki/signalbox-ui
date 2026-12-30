@@ -1,0 +1,1 @@
+{ "name": "signalbox-ui-repo", "private": true, "type": "module", "scripts": { "model": "node model/check.mjs" }, "devDependencies": { "tla": "0.0.37" } }

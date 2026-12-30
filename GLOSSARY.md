@@ -25,10 +25,14 @@ _Avoid_: Fork, option
 **Train**:
 The marker that shows where a Run is on its Track. It is decoration: the same fact is always in words.
 
+**Ask**:
+What a waiting Stop wants a person to approve, with its own number. When what is asked changes, such as the price, it is a new Ask.
+_Avoid_: Request, prompt
+
 ## What a person can do
 
 **Approve**:
-A person letting a waiting Stop go ahead. An agent can never do it.
+A person letting a waiting Stop go ahead. It answers one Ask. An agent can never do it.
 _Avoid_: Confirm, accept
 
 **Hold**:
@@ -36,10 +40,10 @@ Stopping a Run before its next Stop starts. A Stop already running finishes firs
 _Avoid_: Pause, cancel
 
 **Release**:
-Letting a held Run go on.
+Letting a held Run go on. It ends one Hold, not any placed after it.
 
 **Reroute**:
-Sending a Run down another Branch, before the Stop where the ways part again is done.
+Sending a Run down another Branch, before any work on the current one has started. A Run may leave a Branch whose first Stop failed, but never goes back to one that failed.
 
 ## Pieces
 
