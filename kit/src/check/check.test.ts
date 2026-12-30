@@ -25,6 +25,12 @@ const always: Sample[] = [
     good: "import Go from 'next/link'; <Button render={<Go href='/' />}>Home</Button>",
   },
   {
+    rule: 'no-label',
+    what: 'a control in a form without a Field',
+    bad: "import { Input } from '@/components/ui/input'; <form><Stack><Input placeholder='City' /></Stack></form>",
+    good: "import { Input } from '@/components/ui/input'; <form><Field label='City'><Input /></Field><Row><Input /></Row><Input aria-label='Find' /></form>",
+  },
+  {
     rule: 'unasked-person',
     what: 'an allow that says yes',
     bad: "createAgent({ allow: (step) => step.action !== 'press' || confirm('Sure?') })",

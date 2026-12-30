@@ -13,7 +13,8 @@ for (const folder of ['public/r', 'public/docs', 'generated']) {
   await rm(join(site, folder), { recursive: true, force: true })
   await mkdir(join(site, folder), { recursive: true })
 }
-const variable = (name: string) => name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
+// The first letter too: `switch` alone is a word of the language.
+const variable = (name: string) => name.replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase())
 await Promise.all([
   cp(join(built, 'r'), join(site, 'public/r'), { recursive: true }),
   cp(join(built, 'llms.txt'), join(site, 'public/llms.txt')),

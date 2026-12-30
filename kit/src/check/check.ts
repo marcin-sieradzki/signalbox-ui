@@ -127,6 +127,7 @@ function texts(node: Node): { text: string; line: number }[] {
 
 function checkCode(program: Node, strict: boolean, report: Reporter) {
   const links = new Set<string>()
+  const needField = new Set<string>()
   const variables = new Map<string, Node>()
   walk(program, (node) => {
     if (node.type === 'ImportDeclaration' && routers.test(node.source.value)) {
@@ -134,6 +135,9 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
         const imported = 'imported' in rest && rest.imported.type === 'Identifier' ? rest.imported.name : ''
         if (type === 'ImportDefaultSpecifier' || /^(?:Nav)?Link$/.test(imported)) links.add(local.name)
       }
+    }
+    if (node.type === 'ImportDeclaration' && /\/ui\/(?:input|textarea|radio-group)$/.test(node.source.value)) {
+      for (const { local } of node.specifiers) needField.add(local.name)
     }
     if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier' && node.init) {
       variables.set(node.id.name, node.init)
@@ -166,6 +170,9 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
       const inRender = parents.some((parent) => attributeName(parent) === 'render')
       const use = inRender ? undefined : betterThan(node.name.name, node, links)
       if (use) report(lineOf(node), 'plain-control', `An agent can't find a plain \`<${node.name.name}>\`. Use ${use}.`)
+      if (needField.has(node.name.name) && isNameless(node, parents)) {
+        report(lineOf(node), 'no-label', `This ${node.name.name} has no name. Put it in a Field with a \`label\`.`)
+      }
       if (strict && node.name.name === 'div') {
         const use = layoutOf(node)
         if (use)
@@ -225,6 +232,27 @@ function betterThan(tag: string, node: Node & { type: 'JSXOpeningElement' }, lin
   if (type?.type !== 'JSXAttribute' || type.value?.type !== 'StringLiteral') return controls.input
   if (noneOfOurs.includes(type.value.value)) return
   return inputs[type.value.value] ?? controls.input
+}
+
+/**
+ * True only where nothing can name this control: on the way up to its form there is no Field, no label
+ * and no component that could hold one.
+ */
+function isNameless(node: Node & { type: 'JSXOpeningElement' }, parents: Node[]) {
+  const named = node.attributes.some(
+    (attribute) =>
+      attribute.type === 'JSXSpreadAttribute' || /^aria-label(?:ledby)?$/.test(attribute.name.name.toString()),
+  )
+  if (named) return false
+  // The last parent is the control itself.
+  for (const parent of parents.slice(0, -1).reverse()) {
+    if (parent.type !== 'JSXElement') continue
+    const { name } = parent.openingElement
+    const tag = name.type === 'JSXIdentifier' ? name.name : ''
+    if (tag === 'form') return true
+    if (tag === 'label' || !/^(?:[a-z]|Stack$|Grid$)/.test(tag)) return false
+  }
+  return false
 }
 
 /** UI SDK takes an `allow` that returns true as the person's own yes (ADR 0004). */
