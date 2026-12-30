@@ -142,7 +142,10 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
         if (type === 'ImportDefaultSpecifier' || /^(?:Nav)?Link$/.test(imported)) links.add(local.name)
       }
     }
-    if (node.type === 'ImportDeclaration' && /\/ui\/(?:input|textarea|radio-group)$/.test(node.source.value)) {
+    if (
+      node.type === 'ImportDeclaration' &&
+      /\/ui\/(?:input|textarea|radio-group|select|combobox|date-picker)$/.test(node.source.value)
+    ) {
       for (const { local } of node.specifiers) needField.add(local.name)
     }
     if (node.type === 'ImportDeclaration' && /\/ui\/(?:dialog|alert-dialog|drawer)$/.test(node.source.value)) {
@@ -290,7 +293,8 @@ function betterThan(tag: string, node: Node & { type: 'JSXOpeningElement' }, lin
 function isNameless(node: Node & { type: 'JSXOpeningElement' }, parents: Node[]) {
   const named = node.attributes.some(
     (attribute) =>
-      attribute.type === 'JSXSpreadAttribute' || /^aria-label(?:ledby)?$/.test(attribute.name.name.toString()),
+      attribute.type === 'JSXSpreadAttribute' ||
+      /^(?:aria-label(?:ledby)?|names)$/.test(attribute.name.name.toString()),
   )
   if (named) return false
   // The last parent is the control itself.

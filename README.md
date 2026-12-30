@@ -2,7 +2,7 @@
 
 A React design system for apps where people and agents work the same controls. An agent's work shows as a Run on a Track, and a person can hold it, approve it or send it another way. Built on Vercel's UI SDK, in the spirit of [Perron](https://perron.marcinsieradzki.com).
 
-**Status: early.** Button, Stack, Grid, Track, Stop, Log, Signal, Board, Tabs, Segmented Control, Accordion, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Command, Badge, Alert, Avatar, Card, Progress, Skeleton, Table, Empty State, Toast, Message List, Composer, Reasoning View, Tool Call and the form components (Field, Input, Textarea, Checkbox, Radio Group, Switch and Slider) are built. It lives at [signalbox.marcinsieradzki.com](https://signalbox.marcinsieradzki.com). Until launch every page there asks search engines not to list it: `X-Robots-Tag` in `site/vercel.json`, to be removed on the day.
+**Status: early.** Button, Stack, Grid, Track, Stop, Log, Signal, Board, Tabs, Segmented Control, Accordion, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Command, Badge, Alert, Avatar, Card, Progress, Skeleton, Table, Empty State, Toast, Message List, Composer, Reasoning View, Tool Call and the form components (Field, Input, Textarea, Checkbox, Radio Group, Switch, Slider, Select, Combobox and Date Picker) are built. It lives at [signalbox.marcinsieradzki.com](https://signalbox.marcinsieradzki.com). Until launch every page there asks search engines not to list it: `X-Robots-Tag` in `site/vercel.json`, to be removed on the day.
 
 ## What it will hold
 
