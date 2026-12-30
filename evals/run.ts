@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 
 import { run } from '../registry/scripts/served.ts'
 import { brief, groups, makeApp, makeBase, type Group } from './apps.ts'
+import { readOpened } from './opened.ts'
 import { score, screens, type Screen } from './score.ts'
 
 const { values } = parseArgs({
@@ -59,7 +60,8 @@ function agent(app: string, prompt: string, group: Group) {
   const servers = { mcpServers: { 'signalbox-ui': { command: 'npx', args: ['signalbox-ui', 'mcp'] } } }
   const args = [
     '--print',
-    '--output-format=json',
+    '--output-format=stream-json',
+    '--verbose',
     `--model=${values.model}`,
     `--max-budget-usd=${values.limit}`,
     '--setting-sources=project',
@@ -76,16 +78,20 @@ function agent(app: string, prompt: string, group: Group) {
     CLAUDE_CODE_ENTRYPOINT: undefined,
     CLAUDE_CODE_SESSION_ID: undefined,
   }
-  return new Promise<Used>((done, failed) => {
+  return new Promise<{ used: Used; transcript: string }>((done, failed) => {
     const child = spawn('claude', args, { cwd: app, env, stdio: ['pipe', 'pipe', 'inherit'] })
     let said = ''
     child.stdout.on('data', (part: Buffer) => (said += part))
     child.on('error', failed)
     child.on('close', () => {
       try {
-        done(JSON.parse(said) as Used)
+        // One line for each thing that happened. The last says how it ended.
+        const lines = said.trim().split('\n')
+        const used = JSON.parse(lines.at(-1)!) as Used & { type: string }
+        if (used.type !== 'result') throw new Error('No result')
+        done({ used, transcript: said })
       } catch {
-        failed(new Error(`Claude Code did not answer with JSON: ${said.slice(0, 500)}`))
+        failed(new Error(`Claude Code did not end with a result: ${said.slice(-500)}`))
       }
     })
     child.stdin.end(prompt)
@@ -131,13 +137,15 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
         console.log(`${name}: ready in ${app}`)
         continue
       }
-      const used = await agent(app, prompt, group)
+      const { used, transcript } = await agent(app, prompt, group)
       // Out of usage, signed out or offline says nothing about the design system. Stop, and keep nothing.
       if (used.is_error && used.subtype !== 'error_max_budget_usd')
         throw new Error(`${name}: Claude Code stopped with ${used.subtype}. ${used.result ?? ''}`)
       await rm(to, { recursive: true, force: true })
       await mkdir(to, { recursive: true })
       await writeFile(join(to, 'prompt.md'), prompt)
+      // Shows what the agent opened. It holds this computer's paths, so Git leaves it out.
+      await writeFile(join(to, 'transcript.jsonl'), transcript)
       const removed = await keepCode(app, join(to, 'code'))
       const scored = await score(app, screen, to)
       spent += used.total_cost_usd
@@ -161,6 +169,7 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
             output: used.usage.output_tokens,
           },
         },
+        opened: readOpened(transcript),
         removed,
         ...scored,
       }
@@ -169,6 +178,7 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
       console.log(
         `${name}: ${scored.builds ? `builds, ${done} of ${scored.tasks.length} tasks` : 'does not build'}, ` +
           `${scored.misuse.length} misuse, ${scored.accessibility.length} accessibility, ` +
+          `skill ${result.opened.skill ? `opened in turn ${result.opened.skill}` : 'not opened'}, ` +
           `${used.num_turns} turns, ${result.used.seconds} s, $${used.total_cost_usd.toFixed(2)}`,
       )
     }

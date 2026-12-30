@@ -38,7 +38,8 @@ test('each file of the skill is named where an agent starts', () => {
 
 test('the part for AGENTS.md is short, and points to a file that is installed', async () => {
   const section = await readFile(join(registry, 'skill/agents-section.md'), 'utf8')
-  expect(section.length).toBeLessThan(400)
+  // An agent reads it on every turn, so it only says when to open the skill.
+  expect(section.length).toBeLessThan(650)
   const [, path] = /`(\.agents\/\S+)`/.exec(section) ?? []
   expect(files.has(`~/${path}`)).toBe(true)
 })

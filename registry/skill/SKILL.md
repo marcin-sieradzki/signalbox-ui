@@ -1,6 +1,6 @@
 ---
 name: signalbox-ui
-description: Signalbox UI, the agent-first design system in this app. Use when building or changing a screen, choosing a component, showing what an agent does, or asking a person to approve it.
+description: Signalbox UI, the agent-first design system in this app. Use before the first edit when a task adds or changes a page, form, dialog or any control, its look or its words, shows what an agent does, asks a person to approve, or reviews such code.
 ---
 
 # Building with Signalbox UI

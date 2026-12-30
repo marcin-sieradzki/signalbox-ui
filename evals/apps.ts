@@ -21,7 +21,7 @@ export async function makeBase(folder: string) {
   await run('npm', ['run', 'build', '-w', 'kit'], { cwd: root })
   const { stdout } = await run('npm', ['pack', '-w', 'kit', '--json', '--pack-destination', folder], { cwd: root })
   const [packed] = Object.values(JSON.parse(stdout) as Record<string, { filename: string }>)
-  await run('npm', ['install', '--no-audit', '--no-fund', '--prefer-offline'], { cwd: app })
+  await run('npm', ['install', '--no-audit', '--no-fund'], { cwd: app })
   // The kit isn't on npm yet, so it comes from the file npm would get.
   await run('npm', ['install', '-D', '--no-audit', '--no-fund', join(folder, packed!.filename)], { cwd: app })
   const registry = await serveRegistry(join(folder, 'served'))
