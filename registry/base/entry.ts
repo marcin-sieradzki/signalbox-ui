@@ -39,5 +39,6 @@ export default {
     '@import "@fontsource-variable/familjen-grotesk"': {},
     '@import "@fontsource-variable/jetbrains-mono"': {},
     '@import "@fontsource-variable/schibsted-grotesk"': {},
+    '@keyframes sweep': { from: { translate: '-100% 0' }, to: { translate: '300% 0' } },
   },
 } satisfies Entry

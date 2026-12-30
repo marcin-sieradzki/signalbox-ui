@@ -30,6 +30,14 @@ ${lines(shared)}
       transform: rotate(360deg);
     }
   }
+  @keyframes sweep {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 300% 0;
+    }
+  }
 }
 
 @theme inline {
