@@ -4,7 +4,8 @@ import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
 import button from '../button/entry.ts'
-import { readDocs, toLlmsTxt, toMarkdown } from './docs.ts'
+import { readDocs, toLlmsTxt } from './docs.ts'
+import { toMarkdown } from './markdown.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const url = 'https://signalbox.example'

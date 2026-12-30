@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { Stack } from '@/components/ui/stack'
 
-import type { Docs } from '../../../../registry/docs/docs'
+import type { Docs } from '../../../../registry/docs/markdown'
 import data from '../../../generated/docs.json'
 import { ComponentsNav } from '../../../ui/components-nav'
 import { CopyButton } from '../../../ui/copy-button'

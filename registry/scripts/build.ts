@@ -7,7 +7,8 @@ import { parseArgs } from 'node:util'
 
 import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
-import { readDocs, toLlmsTxt, toMarkdown } from '../docs/docs.ts'
+import { readDocs, toLlmsTxt } from '../docs/docs.ts'
+import { toMarkdown } from '../docs/markdown.ts'
 import type { Entry } from './entry-type.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -18,13 +19,17 @@ const { values } = parseArgs({
   },
 })
 
+const { version } = JSON.parse(await readFile(join(root, '../kit/package.json'), 'utf8')) as { version: string }
+
+const stamp = `\n<!-- Signalbox UI ${version} -->\n`
 const items = []
 const entries: Entry[] = []
 for (const path of (await Array.fromAsync(glob('*/entry.ts', { cwd: root }))).sort()) {
   const { default: entry } = (await import(join(root, path))) as { default: Entry }
   entries.push(entry)
-  const { needs = [], group, ...rest } = entry
-  // The rules sit beside the component, so an app always has the ones for the version it installed.
+  const { needs = [], group, aka, ...rest } = entry
+  // The rules sit beside the component, so an app always has the ones for the version it installed. The last
+  // line says which one that is, for the MCP server.
   const rules = { path: 'rules.md', type: 'registry:file', target: `@ui/${entry.name}.rules.md` } as const
   const files = entry.type === 'registry:ui' ? [...entry.files, rules] : entry.files
   items.push(
@@ -36,7 +41,7 @@ for (const path of (await Array.fromAsync(glob('*/entry.ts', { cwd: root }))).so
         files.map(async (file) => ({
           ...file,
           path: join(entry.name, file.path),
-          content: await readFile(join(root, dirname(path), file.path), 'utf8'),
+          content: (await readFile(join(root, dirname(path), file.path), 'utf8')) + (file === rules ? stamp : ''),
         })),
       ),
     }),

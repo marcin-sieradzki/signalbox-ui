@@ -3,7 +3,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import type { Docs } from '../../registry/docs/docs.ts'
+import type { Docs } from '../../registry/docs/markdown.ts'
 
 const site = join(import.meta.dirname, '..')
 const built = join(site, '../registry/dist')

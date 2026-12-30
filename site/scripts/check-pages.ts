@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util'
 import type { AxeResults } from 'axe-core'
 import { chromium } from 'playwright'
 
-import type { Docs } from '../../registry/docs/docs.ts'
+import type { Docs } from '../../registry/docs/markdown.ts'
 
 const { values } = parseArgs({ options: { pictures: { type: 'string' } } })
 const site = join(import.meta.dirname, '..')

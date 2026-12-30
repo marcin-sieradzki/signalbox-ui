@@ -17,3 +17,17 @@ To switch a rule off for one line, say why in a comment above it:
 ```
 
 `--exceptions` lists all of those. The same reason again and again usually means the system lacks something.
+
+## For coding agents
+
+```sh
+npx signalbox-ui mcp
+```
+
+An MCP server over stdio, about the app in the folder it is started in. It only reads, and it calls no network.
+
+- `find_component` gives the closest components for a need, by its words, and a line about each of the others.
+- `read_component` gives one: how to install it, its rules, its props and an example.
+- `check` runs the check above.
+
+No answer is longer than 8,000 characters. Each says which version of Signalbox UI it describes, and warns when a component in the app is from another. Installing stays with the shadcn CLI.
