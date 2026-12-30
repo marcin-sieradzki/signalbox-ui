@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 
 import { run } from '../registry/scripts/served.ts'
 import { brief, groups, makeApp, makeBase, type Group } from './apps.ts'
+import { readOpened } from './opened.ts'
 import { score, screens, type Screen } from './score.ts'
 
 const { values } = parseArgs({
@@ -168,6 +169,7 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
             output: used.usage.output_tokens,
           },
         },
+        opened: readOpened(transcript),
         removed,
         ...scored,
       }
@@ -176,6 +178,7 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
       console.log(
         `${name}: ${scored.builds ? `builds, ${done} of ${scored.tasks.length} tasks` : 'does not build'}, ` +
           `${scored.misuse.length} misuse, ${scored.accessibility.length} accessibility, ` +
+          `skill ${result.opened.skill ? `opened in turn ${result.opened.skill}` : 'not opened'}, ` +
           `${used.num_turns} turns, ${result.used.seconds} s, $${used.total_cost_usd.toFixed(2)}`,
       )
     }

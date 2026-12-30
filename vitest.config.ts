@@ -21,7 +21,7 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: 'node', include: ['{registry,kit,site}/**/*.test.ts'], environment: 'node' },
+        test: { name: 'node', include: ['{registry,kit,site,evals}/**/*.test.ts'], environment: 'node' },
       },
       {
         extends: true,

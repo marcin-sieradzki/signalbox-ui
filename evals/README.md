@@ -12,6 +12,12 @@ Everything else is the same: the app it starts from (`template`), the brief (`sc
 
 ## Scores
 
+Two questions are kept apart, because a bad result means something else for each.
+
+**Did the agent open the kit?** Read from the transcript: whether and when it opened the skill, which rules it read, and how often it used the MCP server and the Misuse check. If not, the words that point to the skill are at fault.
+
+**Did it follow the rules?** Read from the finished app:
+
 - **It builds:** types and the build pass.
 - **Misuse:** what `signalbox-ui check` finds. What Strict mode finds on top is counted apart, for every group.
 - **Accessibility:** what axe finds at 1280 px, in light and in dark.
