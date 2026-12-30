@@ -1,6 +1,6 @@
 # Signalbox UI
 
-A design system for apps where people and agents work the same controls.
+The agent-first design system: agents build with it, agents operate it, and people stay in control.
 
 ## Runs
 
