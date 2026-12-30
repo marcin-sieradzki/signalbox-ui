@@ -11,6 +11,7 @@ export default defineConfig({
   plugins: [react(), tailwind()],
   resolve: {
     alias: [
+      { find: '@/lib/signalbox-run', replacement: at('./registry/run/run.ts') },
       { find: '@/lib/signalbox-layout', replacement: at('./registry/base/layout.ts') },
       { find: '@/lib/signalbox', replacement: at('./registry/base/signalbox.ts') },
       { find: /^@\/components\/ui\/(.+)$/, replacement: at('./registry/$1/$1.tsx') },
