@@ -20,6 +20,25 @@ test('reads what a run opened, and when', () => {
   expect(readOpened(transcript)).toEqual({ skill: 2, firstEdit: 5, rules: ['button', 'table'], server: 1, check: 1 })
 })
 
+test('a call that was refused or failed opened nothing', () => {
+  const call = (id: string, command: string) =>
+    JSON.stringify({
+      type: 'assistant',
+      message: { content: [{ type: 'tool_use', id, name: 'Bash', input: { command } }] },
+    })
+  const answer = (id: string, is_error: boolean) =>
+    JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, is_error }] } })
+  const transcript = [
+    call('1', 'for f in card; do cat $f.rules.md; done'),
+    answer('1', true),
+    call('2', 'npm run build && npm run misuse'),
+    answer('2', true),
+    call('3', 'cat card.rules.md'),
+    answer('3', false),
+  ].join('\n')
+  expect(readOpened(transcript)).toMatchObject({ rules: ['card'], check: 0 })
+})
+
 test('a run that only edits opened nothing', () => {
   expect(readOpened(turn('a', 'Edit', { file_path: 'x' }))).toEqual({
     skill: null,

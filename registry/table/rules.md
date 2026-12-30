@@ -17,6 +17,9 @@ Rows that are compared by column.
 - Set `align: 'end'` for numbers.
   Id: table/numbers-at-end
   Why: Their digits then line up, and the largest is the longest.
+- On a phone, keep to the columns that fit, with the buttons in view. Put a second fact under the first: the email under the name.
+  Id: table/fits-phone
+  Why: A wide table scrolls sideways, and a person doesn't look for a button they can't see.
 - Offer what is in the rows to an agent as a tool, if it has to read them.
   Id: table/tool-for-rows
   Why: The list an agent gets holds controls and their names, not the text in the cells.

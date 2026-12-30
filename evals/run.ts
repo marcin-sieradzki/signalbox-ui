@@ -19,6 +19,7 @@ const { values } = parseArgs({
     groups: { type: 'string', default: Object.keys(groups).join(',') },
     repeats: { type: 'string', default: '3' },
     model: { type: 'string', default: 'claude-sonnet-5-6' },
+    effort: { type: 'string', default: 'medium' },
     /** The most one run may use, in dollars at API prices. A run that reaches it counts as it stands. */
     limit: { type: 'string', default: '5' },
     out: { type: 'string', default: join(import.meta.dirname, 'results') },
@@ -63,6 +64,7 @@ function agent(app: string, prompt: string, group: Group) {
     '--output-format=stream-json',
     '--verbose',
     `--model=${values.model}`,
+    `--effort=${values.effort}`,
     `--max-budget-usd=${values.limit}`,
     '--setting-sources=project',
     '--strict-mcp-config',
@@ -77,6 +79,10 @@ function agent(app: string, prompt: string, group: Group) {
     CLAUDECODE: undefined,
     CLAUDE_CODE_ENTRYPOINT: undefined,
     CLAUDE_CODE_SESSION_ID: undefined,
+    // The owner's own plugins and effort, which a session hands on too.
+    CLAUDE_CODE_PLUGIN_DIRS: undefined,
+    CLAUDE_EFFORT: undefined,
+    CLAUDE_CODE_EFFORT_LEVEL: undefined,
   }
   return new Promise<{ used: Used; transcript: string }>((done, failed) => {
     const child = spawn('claude', args, { cwd: app, env, stdio: ['pipe', 'pipe', 'inherit'] })
@@ -154,6 +160,7 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
         group,
         repeat,
         model: values.model,
+        effort: values.effort,
         agent: `Claude Code ${version.trim()}`,
         date: new Date().toISOString().slice(0, 10),
         commit: commit.trim(),
@@ -178,7 +185,7 @@ for (let repeat = 1; repeat <= Number(values.repeats); repeat += 1) {
       console.log(
         `${name}: ${scored.builds ? `builds, ${done} of ${scored.tasks.length} tasks` : 'does not build'}, ` +
           `${scored.misuse.length} misuse, ${scored.accessibility.length} accessibility, ` +
-          `skill ${result.opened.skill ? `opened in turn ${result.opened.skill}` : 'not opened'}, ` +
+          `skill ${result.opened.skill ? `opened in reply ${result.opened.skill}` : 'not opened'}, ` +
           `${used.num_turns} turns, ${result.used.seconds} s, $${used.total_cost_usd.toFixed(2)}`,
       )
     }

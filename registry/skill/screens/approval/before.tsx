@@ -13,7 +13,7 @@ export function Refund() {
       <Stack direction="across" gap={4}>
         {steps.map((step, index) => (
           <Stack key={step} direction="across" align="center" gap={2}>
-            <span className={index < done ? 'size-3 rounded-full bg-done' : 'size-3 rounded-full bg-waiting'} />
+            <span className={index < done ? 'size-3 rounded-full bg-clear' : 'size-3 rounded-full bg-stop'} />
             {step}
           </Stack>
         ))}
