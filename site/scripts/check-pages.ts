@@ -102,11 +102,15 @@ async function use(path: string) {
 
 try {
   const paths = ['/', ...docs.map(({ name }) => `/docs/${name}`)]
-  await Promise.all([
-    ...paths.flatMap((path) =>
-      [390, 1440].flatMap((width) => (['light', 'dark'] as const).map((theme) => check(path, width, theme))),
-    ),
-  ])
+  const checks = paths.flatMap((path) =>
+    [390, 1440].flatMap((width) => (['light', 'dark'] as const).map((theme) => () => check(path, width, theme))),
+  )
+  // Eight at a time: with every page open at once, a small computer runs out of time on some.
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (let next = checks.pop(); next; next = checks.pop()) await next()
+    }),
+  )
   // On its own: "Copied" shows only for a moment, which a busy computer misses.
   await use('/docs/button')
   console.log(`${paths.length} pages are right on a phone and a computer, in both themes`)

@@ -3,7 +3,7 @@
 import axe from 'axe-core'
 import type { ComponentType } from 'react'
 import { describe, expect, test } from 'vitest'
-import { page } from 'vitest/browser'
+import { cdp, page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 
 const files = import.meta.glob<Record<string, ComponentType>>('../*/example.tsx', { eager: true })
@@ -13,6 +13,8 @@ for (const [path, examples] of Object.entries(files)) {
   describe(`${component} examples`, () => {
     for (const [name, Example] of Object.entries(examples)) {
       test.each(['light', 'dark'])(`${name} in %s`, async (theme) => {
+        // An earlier test can leave the mouse where the example will be, which pictures it hovered.
+        await cdp().send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 })
         document.documentElement.className = theme
         await render(
           <main data-testid="example" className="flex flex-wrap items-center gap-3 bg-page p-6">
