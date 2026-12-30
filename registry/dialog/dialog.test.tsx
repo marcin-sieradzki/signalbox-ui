@@ -24,6 +24,7 @@ const motion = (value: 'reduce' | 'no-preference') =>
 afterEach(async () => {
   await motion('reduce')
   document.documentElement.className = ''
+  document.body.className = ''
 })
 
 const all = [
@@ -60,9 +61,16 @@ describe.each(all)('$name', ({ name, Shown, button, role, first }) => {
   test.each(['light', 'dark'])('open in %s', async (theme) => {
     await cdp().send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 })
     document.documentElement.className = theme
+    document.body.className = 'bg-page'
     await render(<Shown />)
     await userEvent.keyboard('{Tab}{Enter}')
     await expect.element(page.getByRole(role)).toBeVisible()
+    // A Drawer fades in for a person who asked for less motion. Halfway, its words are hard to read.
+    await vi.waitFor(() => {
+      for (let one: Element | null = page.getByRole(role).element(); one; one = one.parentElement) {
+        expect(getComputedStyle(one).opacity).toBe('1')
+      }
+    })
     const { violations } = await axe.run(document.body, { rules: { region: { enabled: false } } })
     expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.html).join(', ')}`)).toEqual([])
     await expect.element(page.getByRole(role)).toMatchScreenshot(`${name.replaceAll(' ', '-')}-open-${theme}`)
@@ -258,6 +266,7 @@ describe('Tooltip', () => {
   test.each(['light', 'dark'])('shown in %s, with its keys', async (theme) => {
     await cdp().send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 })
     document.documentElement.className = theme
+    document.body.className = 'bg-page'
     await render(
       <main data-testid="page" className="bg-page p-14">
         <Tooltip label="Open log" shortcut="l">
