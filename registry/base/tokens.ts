@@ -42,6 +42,8 @@ export const shared = {
   'font-text': "'Schibsted Grotesk Variable', system-ui, sans-serif",
   'font-display': "'Familjen Grotesk Variable', 'Schibsted Grotesk Variable', sans-serif",
   'font-code': "'JetBrains Mono Variable', ui-monospace, monospace",
+  /** Light that passes over something while it loads. Its keyframes are in tokens-css.ts and entry.ts. */
+  'animate-sweep': 'sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite',
   /** A fast start and a soft landing. Never bounces. */
   'ease-settle': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
 } as const

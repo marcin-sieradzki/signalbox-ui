@@ -64,11 +64,20 @@
   --font-text: 'Schibsted Grotesk Variable', system-ui, sans-serif;
   --font-display: 'Familjen Grotesk Variable', 'Schibsted Grotesk Variable', sans-serif;
   --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --animate-sweep: sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   @keyframes spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes sweep {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 300% 0;
     }
   }
 }
