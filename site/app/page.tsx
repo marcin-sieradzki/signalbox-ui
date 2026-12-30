@@ -19,6 +19,8 @@ import { act } from '@/lib/signalbox-run'
   }}
 />`
 
+const skill = 'npx shadcn@latest add https://signalbox.marcinsieradzki.com/r/skill.json'
+
 export default function Home() {
   return (
     <>
@@ -31,13 +33,10 @@ export default function Home() {
           className={`pt-8 pb-10 ${wide}`}
         >
           <h1 className="w-full max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            <span className="lg:block">Every agent on one board.</span>{' '}
-            <span className="lg:block">Every signal in your hands.</span>
+            The agent-first design system.
           </h1>
           <Stack gap={4} className="w-full max-w-md">
-            <p className="text-ink-quiet">
-              A React design system on UI SDK, where people and agents work the same controls.
-            </p>
+            <p className="text-balance text-ink-quiet">Agents build with it, agents operate it, and people stay in control.</p>
             <Stack direction="across" gap={3} wrap>
               <CopyButton
                 text={prompt}
@@ -67,6 +66,19 @@ export default function Home() {
                 Each component ships with its own usage rules, tested examples and a check that fails on misuse. Risky
                 actions ask a person first.
               </p>
+              <p className="max-w-xl text-ink-quiet">
+                One command installs the skill for Claude Code and Codex. It says which component to choose, how things
+                move and how to write.
+              </p>
+              <Stack
+                direction="across"
+                gap={3}
+                align="center"
+                className="max-w-xl rounded-control bg-well py-1.5 pr-1.5 pl-4"
+              >
+                <code className="min-w-0 flex-1 font-code text-sm wrap-anywhere">{skill}</code>
+                <CopyButton text={skill} label="Copy" what="the command that installs the skill" />
+              </Stack>
             </Stack>
             {/* It scrolls sideways, so a keyboard has to reach it. */}
             <div
@@ -102,12 +114,9 @@ export default function Home() {
       </main>
       <footer className={`border-t border-line pt-3 pb-6 text-sm text-ink-quiet ${wide}`}>
         <Stack direction="across" gap={3} align="center" justify="between" wrap>
-          <span>
-            Signalbox UI, from the maker of{' '}
-            <NavLink href="https://perron.marcinsieradzki.com" className="underline underline-offset-4">
-              Perron
-            </NavLink>
-          </span>
+          <NavLink href="https://www.marcinsieradzki.com" className="underline underline-offset-4">
+            marcinsieradzki.com
+          </NavLink>
           <span>Built on Vercel&apos;s UI SDK</span>
         </Stack>
       </footer>

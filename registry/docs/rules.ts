@@ -29,8 +29,8 @@ const points = (text: string) =>
       return { rule: loose.join(' '), why: labelled.Why ?? '', instead: labelled.Instead ?? '' }
     })
 
-/** Reads a rules.md, or says everything that is wrong with it (ADR 0006). */
-export function readRules(source: string): { rules: Rules; problems: string[] } {
+/** Reads a rules.md, or says everything that is wrong with it (ADR 0006). `more` are headings it may have too. */
+export function readRules(source: string, more: string[] = []): { rules: Rules; problems: string[] } {
   const problems: string[] = []
   const [intro = '', ...parts] = source.split(/^## /m)
   const sections = new Map(
@@ -40,7 +40,7 @@ export function readRules(source: string): { rules: Rules; problems: string[] } 
     }),
   )
   for (const name of sections.keys()) {
-    if (!headings.some((heading) => heading === name)) problems.push(`"${name}" is not one of our headings`)
+    if (![...headings, ...more].includes(name)) problems.push(`"${name}" is not one of our headings`)
   }
   for (const heading of headings) if (!sections.get(heading)) problems.push(`"${heading}" is missing or empty`)
 

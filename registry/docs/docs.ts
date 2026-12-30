@@ -49,9 +49,13 @@ export async function readDocs(root: string, entries: Entry[], url: string): Pro
 export function toLlmsTxt(docs: Docs[], url: string) {
   return `# Signalbox UI
 
-> A React design system on Vercel's UI SDK, where people and agents work the same controls. Components install as source with the shadcn CLI.
+> The agent-first design system, for React and on Vercel's UI SDK. Agents build with it, agents operate it, and people stay in control. Components install as source with the shadcn CLI.
 
 Each component installs with its usage rules beside it. Read those first: they match the version in the app.
+
+## For coding agents
+
+- The skill: \`npx shadcn@latest add ${url}/r/skill.json\`. It works in Claude Code and Codex, and says how to choose a component, how things move and how to write.
 
 ## Components
 
