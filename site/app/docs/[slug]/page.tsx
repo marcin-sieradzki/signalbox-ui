@@ -76,13 +76,13 @@ export default async function Page({ params }: Props) {
               ))}
             </ul>
             <ul className="border-t border-line">
-              {rules.dos.map(({ rule, why }) => (
-                <Rule key={rule} rule={rule}>
+              {rules.dos.map(({ id, rule, why }) => (
+                <Rule key={id} id={id} rule={rule}>
                   <Prose>{why}</Prose>
                 </Rule>
               ))}
-              {rules.donts.map(({ rule, instead, why }) => (
-                <Rule key={rule} rule={rule}>
+              {rules.donts.map(({ id, rule, instead, why }) => (
+                <Rule key={id} id={id} rule={rule}>
                   <span className="text-ink">
                     <Prose>{instead}</Prose>
                   </span>{' '}
@@ -160,12 +160,16 @@ function Section({ id, children }: { id: string; children: ReactNode }) {
   )
 }
 
-function Rule({ rule, children }: { rule: string; children: ReactNode }) {
+/** Its Id is also its address on the page, so a review can link to one rule. */
+function Rule({ id, rule, children }: { id: string; rule: string; children: ReactNode }) {
   return (
-    <li className="flex flex-col gap-1 border-b border-line py-4 lg:flex-row lg:gap-6">
-      <p className="flex-1 font-semibold">
-        <Prose>{rule}</Prose>
-      </p>
+    <li id={id.split('/')[1]} className="flex scroll-mt-8 flex-col gap-1 border-b border-line py-4 lg:flex-row lg:gap-6">
+      <div className="flex-1">
+        <p className="font-semibold">
+          <Prose>{rule}</Prose>
+        </p>
+        <p className="mt-1 font-code text-xs text-ink-quiet">{id}</p>
+      </div>
       <p className="flex-1 text-ink-quiet">{children}</p>
     </li>
   )

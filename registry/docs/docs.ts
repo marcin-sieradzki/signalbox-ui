@@ -20,7 +20,7 @@ export async function readDocs(root: string, entries: Entry[], url: string): Pro
 
   const docs = await Promise.all(
     components.map(async (entry) => {
-      const read = readRules(await readFile(path(entry, 'rules.md'), 'utf8').catch(() => ''))
+      const read = readRules(await readFile(path(entry, 'rules.md'), 'utf8').catch(() => ''), entry.name)
       problems.push(...read.problems.map((problem) => `${entry.name}/rules.md: ${problem}`))
       if (!entry.aka?.length) problems.push(`${entry.name}: no \`aka\`, so nobody finds it by another name`)
       const props = source.props(path(entry, `${entry.name}.tsx`), pascal(entry.name))

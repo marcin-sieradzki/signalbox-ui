@@ -35,20 +35,26 @@ Which component to use when several could do it.
 ## Do
 
 - Start with the quietest one that works: the page itself, then a toast, then something that opens.
+  Id: patterns/quietest-first
   Why: Everything that opens takes a person away from what they were doing.
 - Do what can be undone at once, and offer Undo.
+  Id: patterns/undo-over-asking
   Why: People stop reading questions they are always asked.
 - Show one thing over the page at a time.
+  Id: patterns/one-thing-over-page
   Why: With two, nobody can tell which one Escape will close.
 - Give each screen one `action` Button.
+  Id: patterns/one-action
   Why: Yellow means the one thing to do. Two of them mean nothing.
 
 ## Don't
 
 - Don't build a screen out of dialogs.
+  Id: patterns/no-dialog-screens
   Instead: Give each step a page, or put it in the page.
   Why: A dialog has no address, so nobody can link to it or go back to it.
 - Don't show the same news in two ways.
+  Id: patterns/no-news-twice
   Instead: Choose the row that fits best.
   Why: A person reads it twice, and a screen reader says it twice.
 

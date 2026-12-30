@@ -15,7 +15,7 @@ export async function readSkill(folder: string, docs: Docs[], url: string, stamp
   for (const name of ['SKILL.md', ...ruled, 'agents-section.md']) files.set(name, await read(name))
   files.set('components.md', toComponents(docs, url))
 
-  const problems = ruled.flatMap((name) => readRules(files.get(name)!, ['Which one']).problems.map((one) => `${name}: ${one}`))
+  const problems = ruled.flatMap((name) => readRules(files.get(name)!, name.replace('.md', ''), ['Which one']).problems.map((one) => `${name}: ${one}`))
   for (const [name, text] of files) {
     for (const [, to] of text.matchAll(/\]\(([\w-]+\.md)\)/g)) {
       if (!files.has(to!)) problems.push(`${name} points to ${to}, which isn't there`)

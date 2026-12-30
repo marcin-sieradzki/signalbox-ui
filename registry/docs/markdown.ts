@@ -24,11 +24,11 @@ ${rules.useFor.map((use) => `- ${use}`).join('\n')}
 
 ## Do
 
-${rules.dos.map(({ rule, why }) => `- ${rule}\n  Why: ${why}`).join('\n')}
+${rules.dos.map(({ id, rule, why }) => `- ${rule}\n  Id: ${id}\n  Why: ${why}`).join('\n')}
 
 ## Don't
 
-${rules.donts.map(({ rule, instead, why }) => `- ${rule}\n  Instead: ${instead}\n  Why: ${why}`).join('\n')}
+${rules.donts.map(({ id, rule, instead, why }) => `- ${rule}\n  Id: ${id}\n  Instead: ${instead}\n  Why: ${why}`).join('\n')}
 
 ## Stop and say so
 

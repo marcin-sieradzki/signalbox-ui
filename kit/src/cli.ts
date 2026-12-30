@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 
-import { rules } from './check/finding.ts'
+import { explained, rules, say, type Rule } from './check/finding.ts'
 import { checkFolders } from './check/folder.ts'
 
 const help = `signalbox-ui mcp
@@ -17,9 +17,9 @@ Reads an app's code and says where it breaks a rule of Signalbox UI. Ends with 1
   --exceptions  List every place where a rule is switched off, with its reason.
   --json        Print the result as JSON.
 
-Rules:
+Rules, with the Id of the usage rule that says why:
 ${Object.entries(rules)
-  .map(([name, what]) => `  ${name.padEnd(17)} ${what}`)
+  .map(([name, what]) => `  ${name.padEnd(17)} ${what}${name in explained ? ` ${explained[name as Rule]}` : ''}`)
   .join('\n')}
 
 Switch a rule off for one line, with a reason, in a comment on the line above:
@@ -34,7 +34,7 @@ async function check(folders: string[], options: { strict?: boolean; exceptions?
     console.log(`${exceptions.length} exceptions in ${count} files`)
     return 0
   } else {
-    for (const { file, line, rule, message } of findings) console.log(`${file}:${line}  ${rule}\n  ${message}`)
+    for (const finding of findings) console.log(say(finding))
     console.log(`${findings.length || 'No'} ${findings.length === 1 ? 'finding' : 'findings'} in ${count} files`)
   }
   return findings.length ? 1 : 0
