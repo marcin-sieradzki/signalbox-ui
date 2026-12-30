@@ -31,6 +31,12 @@ const always: Sample[] = [
     good: "import { Input } from '@/components/ui/input'; <form><Field label='City'><Input /></Field><Row><Input /></Row><Input aria-label='Find' /></form>",
   },
   {
+    rule: 'no-label',
+    what: 'a date in a form without a Field',
+    bad: "import { DatePicker } from './ui/date-picker'; <form><DatePicker /></form>",
+    good: "import { DatePicker } from './ui/date-picker'; import { Select } from './ui/select'; <form><Field label='Due'><DatePicker /></Field><DatePicker range names={['From', 'To']} /><Select aria-label='Show' items={[]} /></form>",
+  },
+  {
     rule: 'nested-dialog',
     what: 'a dialog in a dialog',
     bad: "import { Dialog } from '@/components/ui/dialog'; <Dialog title='Trip'><p><Dialog title='City' /></p></Dialog>",
