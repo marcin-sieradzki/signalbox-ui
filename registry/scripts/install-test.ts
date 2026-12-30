@@ -59,13 +59,13 @@ async function open(app: string) {
   return {
     async page(theme: 'light' | 'dark') {
       const page = await browser.newPage({ viewport: { width: 640, height: 480 }, reducedMotion: 'reduce' })
-      // Away from the button, which has another colour under the pointer.
-      await page.mouse.move(600, 400)
       await page.goto(site.resolvedUrls?.local[0] ?? '')
       await page.evaluate((name) => {
         document.documentElement.className = name
       }, theme)
       await page.locator('#root > *').waitFor()
+      // Away from the button, which has another colour under the pointer.
+      await page.mouse.move(600, 400)
       await page.evaluate(() => document.fonts.ready)
       return page
     },
