@@ -18,7 +18,8 @@ Install is through the shadcn CLI, so the styled source lands in your app and is
 
 ```sh
 npm install
-npm run check         # types, lint, format, contrast, registry and docs build, browser tests
+npm run check         # types, lint, misuse, format, contrast, builds and browser tests
+npm run misuse        # finds breaches of our own rules, with `-- --exceptions` lists where they are off
 npm run dev -w site   # the docs, after npm run build
 npm run test:install  # installs into an empty app and an existing one with the shadcn CLI
 npm run build:site && npm run test:site  # builds the docs and opens every page, on a phone and a computer

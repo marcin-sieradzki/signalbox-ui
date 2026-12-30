@@ -4,7 +4,8 @@
   "type": "module",
   "workspaces": [
     "registry",
-    "site"
+    "site",
+    "kit"
   ],
   "engines": {
     "node": ">=22.18"
@@ -21,9 +22,10 @@
     "tokens:check": "node registry/scripts/tokens-css.ts --check",
     "test": "vitest run",
     "test:install": "node registry/scripts/install-test.ts",
-    "check": "npm run tokens:check && npm run build && npm run prepare-files -w site && npm run typecheck && npm run lint && npm run format:check && npm run contrast && npm run test",
+    "check": "npm run tokens:check && npm run build && npm run build -w kit && npm run prepare-files -w site && npm run typecheck && npm run lint && npm run misuse && npm run format:check && npm run contrast && npm run test",
     "build:site": "npm run build -w site",
-    "test:site": "node site/scripts/check-pages.ts"
+    "test:site": "node site/scripts/check-pages.ts",
+    "misuse": "node kit/src/cli.ts check registry site"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -56,5 +58,11 @@
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0"
+  },
+  "signalbox": {
+    "strict": true,
+    "skip": [
+      "registry/test/existing-app"
+    ]
   }
 }

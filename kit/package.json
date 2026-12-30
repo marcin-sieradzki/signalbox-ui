@@ -1,0 +1,25 @@
+{
+  "name": "signalbox-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The tools for Signalbox UI: a check that finds misuse in an app's code.",
+  "license": "MIT",
+  "type": "module",
+  "bin": "dist/cli.js",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "build": "rolldown src/cli.ts --file dist/cli.js --platform node --external @babel/parser"
+  },
+  "devDependencies": {
+    "@babel/types": "7.29.20",
+    "rolldown": "1.6.0"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.21"
+  }
+}

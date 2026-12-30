@@ -22,6 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: pickTheme }} />
       </head>
       <body>
+        {/* signalbox-ignore plain-control: only for people on a keyboard, an agent has no header to skip */}
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-1 focus:bg-strong focus:p-3 focus:text-on-strong"

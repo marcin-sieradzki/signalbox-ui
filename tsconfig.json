@@ -17,6 +17,6 @@
       "@/components/ui/button": ["./registry/button/button.tsx"]
     }
   },
-  "include": ["registry", "vitest.config.ts"],
+  "include": ["registry", "kit", "vitest.config.ts"],
   "exclude": ["**/dist", "node_modules", "registry/test/*-app"]
 }
