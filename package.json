@@ -1,1 +1,57 @@
-{ "name": "signalbox-ui-repo", "private": true, "type": "module", "scripts": { "model": "node model/check.mjs" }, "devDependencies": { "tla": "0.0.37" } }
+{
+  "name": "signalbox-ui-repo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "registry"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "model": "node model/check.mjs",
+    "build": "npm run build -w registry",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "contrast": "node registry/scripts/contrast.ts",
+    "tokens": "node registry/scripts/tokens-css.ts",
+    "tokens:check": "node registry/scripts/tokens-css.ts --check",
+    "test": "vitest run",
+    "test:install": "node registry/scripts/install-test.ts",
+    "check": "npm run tokens:check && npm run typecheck && npm run lint && npm run format:check && npm run contrast && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@fontsource-variable/familjen-grotesk": "6.0.2",
+    "@fontsource-variable/jetbrains-mono": "6.0.2",
+    "@fontsource-variable/schibsted-grotesk": "6.0.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "axe-core": "4.14.1",
+    "clsx": "2.1.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-better-tailwindcss": "4.12.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "playwright": "1.63.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "4.24.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
+    "tla": "0.0.37",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "vitest-browser-react": "2.3.0"
+  }
+}

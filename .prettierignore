@@ -1,0 +1,7 @@
+**/dist
+design
+docs
+model
+registry/base/theme.css
+*.md
+package-lock.json

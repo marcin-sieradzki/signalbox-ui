@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2024", "ESNext.Array", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/lib/signalbox": ["./registry/base/signalbox.ts"],
+      "@/components/ui/button": ["./registry/button/button.tsx"]
+    }
+  },
+  "include": ["registry", "vitest.config.ts"],
+  "exclude": ["**/dist", "node_modules", "registry/test/*-app"]
+}

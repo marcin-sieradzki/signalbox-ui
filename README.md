@@ -2,7 +2,7 @@
 
 A React design system for apps where people and agents work the same controls. An agent's work shows as a Run on a Track, and a person can hold it, approve it or send it another way. Built on Vercel's UI SDK, in the spirit of [Perron](https://perron.marcinsieradzki.com).
 
-**Status: planned.** Nothing is built yet. It will live at signalbox.marcinsieradzki.com.
+**Status: early.** Button is the first component built; nothing is published yet. It will live at signalbox.marcinsieradzki.com.
 
 ## What it will hold
 
@@ -13,6 +13,17 @@ A React design system for apps where people and agents work the same controls. A
 - **The agent kit:** usage rules and tested examples beside every component, a misuse check, a skill, an MCP server and a public before-and-after test.
 
 Install is through the shadcn CLI, so the styled source lands in your app and is yours to change. UI SDK stays an npm dependency at an exact version.
+
+## Working on it
+
+```sh
+npm install
+npm run check         # types, lint, format, contrast, registry build and browser tests
+npm run test:install  # installs into an empty app and an existing one with the shadcn CLI
+npm run model         # checks the rules of a Run, see model/README.md
+```
+
+A component is a folder in `registry/` with its source, an `entry.ts` that says what gets installed, and an `example.tsx`. Every example gets an axe check and a screenshot in both themes without more setup. Colours and other values live in `registry/base/tokens.ts`; run `npm run tokens` after changing it. After a change you meant to make to how something looks, run `npx vitest run --update` and look at the new pictures.
 
 ## Where things are
 
