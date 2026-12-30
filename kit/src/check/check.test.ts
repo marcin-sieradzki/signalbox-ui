@@ -31,6 +31,18 @@ const always: Sample[] = [
     good: "import { Input } from '@/components/ui/input'; <form><Field label='City'><Input /></Field><Row><Input /></Row><Input aria-label='Find' /></form>",
   },
   {
+    rule: 'nested-dialog',
+    what: 'a dialog in a dialog',
+    bad: "import { Dialog } from '@/components/ui/dialog'; <Dialog title='Trip'><p><Dialog title='City' /></p></Dialog>",
+    good: "import { Dialog } from '@/components/ui/dialog'; <><Dialog title='Trip' /><Dialog title='City' /></>",
+  },
+  {
+    rule: 'nested-dialog',
+    what: 'a question among the buttons of a drawer',
+    bad: "import { AlertDialog as Ask } from './ui/alert-dialog'; import { Drawer } from './ui/drawer'; <Drawer actions={<Ask title='Delete?' />} />",
+    good: "import { Dialog } from 'elsewhere'; import { Drawer, DrawerClose } from './ui/drawer'; <Drawer actions={<DrawerClose>Done</DrawerClose>}><Dialog /></Drawer>",
+  },
+  {
     rule: 'unasked-person',
     what: 'an allow that says yes',
     bad: "createAgent({ allow: (step) => step.action !== 'press' || confirm('Sure?') })",

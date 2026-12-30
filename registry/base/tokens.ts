@@ -25,6 +25,8 @@ export const colors = {
   rail: { light: '#A3AEA8', dark: '#263238' },
   /** A Stop that needs a person, and errors. */
   stop: { light: '#9C1C14', dark: '#FF7A6B' },
+  /** Dims the page behind a dialog. */
+  scrim: { light: 'rgb(13 19 21 / 0.5)', dark: 'rgb(0 0 0 / 0.7)' },
   /** A way that is clear, and success. */
   clear: { light: '#005E38', dark: '#4BE39A' },
 } as const satisfies Record<string, { light: string; dark: string }>
@@ -35,6 +37,8 @@ export type ColorName = keyof typeof colors
 export const shared = {
   'radius-control': '3px',
   'radius-panel': '4px',
+  /** Under anything that floats over the page. Its edge is still a line. */
+  'shadow-panel': '0 12px 32px rgb(0 0 0 / 0.28)',
   'font-text': "'Schibsted Grotesk Variable', system-ui, sans-serif",
   'font-display': "'Familjen Grotesk Variable', 'Schibsted Grotesk Variable', sans-serif",
   'font-code': "'JetBrains Mono Variable', ui-monospace, monospace",
@@ -70,6 +74,9 @@ export const allowed = {
   'text-5xl': '3rem',
   'text-5xl--line-height': '1',
   'tracking-tight': '-0.025em',
+  'container-xs': '20rem',
+  'container-sm': '24rem',
+  'container-md': '28rem',
   'container-xl': '36rem',
   'container-3xl': '48rem',
   'breakpoint-sm': '40rem',

@@ -116,6 +116,9 @@ const lineOf = (node: Node) => node.loc?.start.line ?? 1
 const attributeName = (node: Node) =>
   node.type === 'JSXAttribute' && node.name.type === 'JSXIdentifier' ? node.name.name : undefined
 
+const elementName = (node: Node) =>
+  node.type === 'JSXElement' && node.openingElement.name.type === 'JSXIdentifier' ? node.openingElement.name.name : ''
+
 /** The text pieces of a string or template, each with the line it is on. */
 function texts(node: Node): { text: string; line: number }[] {
   if (node.type === 'StringLiteral') return [{ text: node.value, line: lineOf(node) }]
@@ -128,6 +131,7 @@ function texts(node: Node): { text: string; line: number }[] {
 function checkCode(program: Node, strict: boolean, report: Reporter) {
   const links = new Set<string>()
   const needField = new Set<string>()
+  const overPage = new Set<string>()
   const variables = new Map<string, Node>()
   walk(program, (node) => {
     if (node.type === 'ImportDeclaration' && routers.test(node.source.value)) {
@@ -138,6 +142,12 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
     }
     if (node.type === 'ImportDeclaration' && /\/ui\/(?:input|textarea|radio-group)$/.test(node.source.value)) {
       for (const { local } of node.specifiers) needField.add(local.name)
+    }
+    if (node.type === 'ImportDeclaration' && /\/ui\/(?:dialog|alert-dialog|drawer)$/.test(node.source.value)) {
+      for (const { local, ...rest } of node.specifiers) {
+        const imported = 'imported' in rest && rest.imported.type === 'Identifier' ? rest.imported.name : ''
+        if (/^(?:Dialog|AlertDialog|Drawer)$/.test(imported)) overPage.add(local.name)
+      }
     }
     if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier' && node.init) {
       variables.set(node.id.name, node.init)
@@ -172,6 +182,17 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
       if (use) report(lineOf(node), 'plain-control', `An agent can't find a plain \`<${node.name.name}>\`. Use ${use}.`)
       if (needField.has(node.name.name) && isNameless(node, parents)) {
         report(lineOf(node), 'no-label', `This ${node.name.name} has no name. Put it in a Field with a \`label\`.`)
+      }
+      if (overPage.has(node.name.name)) {
+        // The last parent is the dialog itself.
+        const around = parents.slice(0, -1).find((parent) => overPage.has(elementName(parent)))
+        if (around) {
+          report(
+            lineOf(node),
+            'nested-dialog',
+            `This ${node.name.name} opens from inside a ${elementName(around)}. Close that one first, or put the question inside it.`,
+          )
+        }
       }
       if (strict && node.name.name === 'div') {
         const use = layoutOf(node)
@@ -247,8 +268,7 @@ function isNameless(node: Node & { type: 'JSXOpeningElement' }, parents: Node[])
   // The last parent is the control itself.
   for (const parent of parents.slice(0, -1).reverse()) {
     if (parent.type !== 'JSXElement') continue
-    const { name } = parent.openingElement
-    const tag = name.type === 'JSXIdentifier' ? name.name : ''
+    const tag = elementName(parent)
     if (tag === 'form') return true
     if (tag === 'label' || !/^(?:[a-z]|Stack$|Grid$)/.test(tag)) return false
   }
