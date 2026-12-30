@@ -13,7 +13,8 @@ The components are source files in this app, usually in `components/ui`. Each ha
 2. **Install** what the app lacks, with the command in components.md.
 3. **Read the rules** of every component you chose, in the app. They belong to the version that is installed. Each rule has an Id, such as `button/one-action`: name it when you explain a choice or review a screen. When a rules file ends in "Stop and say so" and that is your case, stop and ask.
 4. **Build.** Lay out with Stack and Grid. Take colours, spacing and type from the tokens: `bg-panel`, `text-ink-quiet`, `border-line`. Read [copy.md](copy.md) before you write words, and [motion.md](motion.md) before anything moves.
-5. **Check** the list below against every screen you touched, and say which points you could not check.
+5. **Compare** with [screens.md](screens.md) when an agent waits for a person, or when something loads, fails or can be empty. It shows whole screens built wrong and right.
+6. **Check** the list below against every screen you touched, and say which points you could not check.
 
 ## The screen is done when
 

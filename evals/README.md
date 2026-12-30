@@ -25,6 +25,8 @@ Two questions are kept apart, because a bad result means something else for each
 
 The `kit` groups are told to pass the Misuse check, so that score says whether they did, not that the kit made them better. The tasks and the accessibility score are the ones to compare.
 
+The skill shows an approval built wrong and right, with another agent and other words than the `release` screen here. That is part of the kit, and it brings the `kit` groups closer to that screen than to the other two.
+
 ## Run it
 
 ```sh

@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import type { Docs } from './markdown.ts'
 import { readRules } from './rules.ts'
+import { readScreens } from './screens.ts'
 
 /** Codex reads the first folder and Claude Code the second. `~` is the root of the app. */
 const homes = ['~/.agents/skills/signalbox-ui', '~/.claude/skills/signalbox-ui']
@@ -15,7 +16,12 @@ export async function readSkill(folder: string, docs: Docs[], url: string, stamp
   for (const name of ['SKILL.md', ...ruled, 'agents-section.md']) files.set(name, await read(name))
   files.set('components.md', toComponents(docs, url))
 
-  const problems = ruled.flatMap((name) => readRules(files.get(name)!, name.replace('.md', ''), ['Which one']).problems.map((one) => `${name}: ${one}`))
+  const shared = ruled.map((name) => ({ name, ...readRules(files.get(name)!, name.replace('.md', ''), ['Which one']) }))
+  const problems = shared.flatMap(({ name, problems }) => problems.map((one) => `${name}: ${one}`))
+  const ids = [...docs, ...shared].flatMap(({ rules: { dos, donts } }) => [...dos, ...donts].map(({ id }) => id))
+  const screens = await readScreens(join(folder, 'screens'), new Set(ids))
+  problems.push(...screens.problems)
+  files.set('screens.md', screens.text)
   for (const [name, text] of files) {
     for (const [, to] of text.matchAll(/\]\(([\w-]+\.md)\)/g)) {
       if (!files.has(to!)) problems.push(`${name} points to ${to}, which isn't there`)

@@ -32,7 +32,7 @@ test('every component is reached from the skill', () => {
 
 test('each file of the skill is named where an agent starts', () => {
   const start = files.get(`${homes[0]}/SKILL.md`)!
-  for (const name of ['patterns.md', 'motion.md', 'copy.md', 'components.md']) expect(start).toContain(`](${name})`)
+  for (const name of ['patterns.md', 'motion.md', 'copy.md', 'components.md', 'screens.md']) expect(start).toContain(`](${name})`)
   expect(start).toMatch(/^---\nname: signalbox-ui\ndescription: .{40,400}\n---\n/)
 })
 

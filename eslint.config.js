@@ -18,6 +18,8 @@ export default defineConfig(
     'design',
     'model',
     'registry/test/*-app',
+    // Built wrong on purpose.
+    'registry/skill/screens/*/before.tsx',
     'evals/template',
     'evals/samples',
     'evals/results',
