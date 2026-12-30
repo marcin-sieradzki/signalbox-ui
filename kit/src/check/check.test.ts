@@ -43,6 +43,12 @@ const always: Sample[] = [
     good: "import { Dialog } from 'elsewhere'; import { Drawer, DrawerClose } from './ui/drawer'; <Drawer actions={<DrawerClose>Done</DrawerClose>}><Dialog /></Drawer>",
   },
   {
+    rule: 'no-stop',
+    what: 'a Stop that does nothing',
+    bad: "import { Composer } from './ui/composer'; <Composer onSend={send} replying={busy} />",
+    good: "import { Composer } from './ui/composer'; <><Composer onSend={send} replying={busy} onStop={stop} /><Composer {...chat} replying /><Composer onSend={send} /></>",
+  },
+  {
     rule: 'unasked-person',
     what: 'an allow that says yes',
     bad: "createAgent({ allow: (step) => step.action !== 'press' || confirm('Sure?') })",
