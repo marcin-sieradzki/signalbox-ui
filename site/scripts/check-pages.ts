@@ -1,4 +1,4 @@
-// Opens every docs page of the built site, on a phone and on a computer, in both themes: axe has to find
+// Opens every page of the built site, on a phone and on a computer, in both themes: axe has to find
 // nothing, and nothing may stick out sideways. `--pictures folder` also saves what it saw.
 import assert from 'node:assert/strict'
 import { mkdir, readFile } from 'node:fs/promises'
@@ -100,6 +100,22 @@ async function use(path: string) {
   await context.close()
 }
 
+/** The prompt on the landing page is copied whole, and every address of ours in it is there. */
+async function copyPrompt() {
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] })
+  const page = await context.newPage()
+  await page.goto(url)
+  await page.getByRole('button', { name: 'Copy prompt' }).click()
+  await page.getByRole('button', { name: 'Copied' }).waitFor()
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  const addresses = [...copied.matchAll(/https:\/\/signalbox\.marcinsieradzki\.com(\/\S*[\w/])/g)].map(
+    ([, path]) => path!,
+  )
+  assert.ok(addresses.length > 1, 'The prompt names no address')
+  for (const path of addresses) await readFile(join(site, 'out', path))
+  await context.close()
+}
+
 try {
   const paths = ['/', ...docs.map(({ name }) => `/docs/${name}`)]
   const checks = paths.flatMap((path) =>
@@ -113,6 +129,7 @@ try {
   )
   // On its own: "Copied" shows only for a moment, which a busy computer misses.
   await use('/docs/button')
+  await copyPrompt()
   console.log(`${paths.length} pages are right on a phone and a computer, in both themes`)
 } finally {
   await browser.close()
