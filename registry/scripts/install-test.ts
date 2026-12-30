@@ -88,6 +88,7 @@ const install = (app: string) =>
         'tool-call',
         'composer',
         'message-list',
+        'skill',
       ].map((name) => `${url}/r/${name}.json`),
       '--yes',
     ],
@@ -140,6 +141,16 @@ async function emptyApp() {
     // The MCP server compares the version on the last line with its own.
     `${await readFile(join(root, 'registry/button/rules.md'), 'utf8')}\n<!-- Signalbox UI ${kit.version} -->\n`,
   )
+
+  // Claude Code and Codex each look in a folder of their own.
+  for (const folder of ['.claude', '.agents']) {
+    const skill = join(app, folder, 'skills/signalbox-ui')
+    assert.equal(
+      await readFile(join(skill, 'SKILL.md'), 'utf8'),
+      await readFile(join(root, 'registry/skill/SKILL.md'), 'utf8'),
+    )
+    assert.match(await readFile(join(skill, 'components.md'), 'utf8'), /\*\*Board\*\*/)
+  }
 
   const { dependencies } = JSON.parse(await readFile(join(app, 'package.json'), 'utf8'))
   assert.ok(!('motion' in dependencies), 'Button brought Motion with it')

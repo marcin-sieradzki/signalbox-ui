@@ -9,6 +9,7 @@ import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
 import { readDocs, toLlmsTxt } from '../docs/docs.ts'
 import { toMarkdown } from '../docs/markdown.ts'
+import { readSkill } from '../docs/skill.ts'
 import type { Entry } from './entry-type.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -48,6 +49,14 @@ for (const path of (await Array.fromAsync(glob('*/entry.ts', { cwd: root }))).so
   )
 }
 
+const docs = await readDocs(root, entries, values.url)
+items.push(
+  registryItemSchema.parse({
+    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+    ...(await readSkill(join(root, 'skill'), docs, values.url, stamp)),
+  }),
+)
+
 const index = registrySchema.parse({
   $schema: 'https://ui.shadcn.com/schema/registry.json',
   name: 'signalbox',
@@ -57,8 +66,6 @@ const index = registrySchema.parse({
     files: item.files?.map((file) => ({ path: file.path, type: file.type, target: file.target })),
   })),
 })
-
-const docs = await readDocs(root, entries, values.url)
 
 const json = (body: unknown) => `${JSON.stringify(body, null, 2)}\n`
 const output: [path: string, content: string][] = [

@@ -29,7 +29,7 @@ export function createServer({ docs, version, app }: ServerOptions) {
     { name: 'signalbox-ui', version },
     {
       instructions:
-        'Signalbox UI is a React design system. Before you build a piece of interface, call find_component with the need, then read_component before you use one. Run check when you are done. To install, use the command read_component gives.',
+        'Signalbox UI is an agent-first React design system: people and agents work the same controls. Before you build a piece of interface, call find_component with the need, then read_component before you use one. Run check when you are done. To install, use the command read_component gives.',
     },
   )
   const answer = (text: string, isError = false) => ({ content: [{ type: 'text' as const, text }], isError })
