@@ -1,7 +1,10 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
 import { describe, expect, test } from 'vitest'
 
 import { checkFile } from './check.ts'
-import type { Rule } from './finding.ts'
+import { explained, say, type Rule } from './finding.ts'
 
 const found = (source: string, strict = false, file = 'app.tsx') =>
   checkFile(file, source, { strict }).findings.map(({ rule, line }) => `${rule}:${line}`)
@@ -199,4 +202,13 @@ describe('exceptions', () => {
 
 test('says so when it can not read a file', () => {
   expect(found('const = 1')).toEqual(['unreadable:1'])
+})
+
+test('a finding names the usage rule that says why, and that rule is there', async () => {
+  const [finding] = checkFile('app.tsx', '<div className="flex" />', { strict: true }).findings
+  expect(say(finding!)).toMatch(/^app\.tsx:1 {2}layout-div \(stack\/no-flex-div\)\n {2}This/)
+  for (const id of Object.values(explained)) {
+    const rules = await readFile(join(import.meta.dirname, `../../../registry/${id.split('/')[0]}/rules.md`), 'utf8')
+    expect(rules).toContain(`  Id: ${id}\n`)
+  }
 })

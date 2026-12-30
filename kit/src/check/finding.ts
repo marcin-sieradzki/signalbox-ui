@@ -17,6 +17,20 @@ export const rules = {
 
 export type Rule = keyof typeof rules
 
+/** The usage rule behind a finding, by its Id, where one says why. */
+export const explained: Partial<Record<Rule, string>> = {
+  'no-label': 'field/own-label',
+  'nested-dialog': 'dialog/no-nesting',
+  'no-stop': 'composer/replying-with-stop',
+  'half-run': 'tool-call/one-run-one-press',
+  'unasked-person': 'signal/allow-asks-person',
+  'layout-div': 'stack/no-flex-div',
+}
+
+/** A finding as people and agents read it. */
+export const say = ({ file, line, rule, message }: Finding) =>
+  `${file}:${line}  ${rule}${explained[rule] ? ` (${explained[rule]})` : ''}\n  ${message}`
+
 export type Finding = { file: string; line: number; rule: Rule; message: string }
 
 /** A place where someone switched off a rule, with the reason they gave (ADR 0011). */

@@ -8,7 +8,7 @@ A coding agent builds the same three screens with and without the agent kit. Cod
 | `kit`        | The components, their rules, the skill, the Misuse check and the MCP server  |
 | `strict`     | The same as `kit`, with Strict mode on                                       |
 
-Everything else is the same: the app it starts from (`template`), the brief (`screens/<name>/brief.md` and `screens/shared.md`), the model and what it may run. It gets none of the owner's own settings, skills or memory.
+Everything else is the same: the app it starts from (`template`), the brief (`screens/<name>/brief.md` and `screens/shared.md`), the model, its effort and what it may run. It gets none of the owner's own settings, plugins, skills or memory.
 
 ## Scores
 
@@ -24,6 +24,12 @@ Two questions are kept apart, because a bad result means something else for each
 - **Tasks:** whether an agent can do its part through UI SDK's bridge, is refused what only a person may do, and a person can do that. They are in `screens/<name>/tasks.ts`.
 
 The `kit` groups are told to pass the Misuse check, so that score says whether they did, not that the kit made them better. The tasks and the accessibility score are the ones to compare.
+
+The skill shows an approval built wrong and right, with another agent and other words than the `release` screen here. That is part of the kit, and it brings the `kit` groups closer to that screen than to the other two.
+
+## The trial
+
+`results/trial` holds one run for each group on the `members` screen, made to test the test. It isn't part of the results: the kit, the brief and the runner changed after it. All three apps did every task. Each hid buttons of its table on a phone, which is why Table now has the rule `table/fits-phone`. One of the owner's plugins was loaded, and what was counted as opened included calls that were refused.
 
 ## Run it
 

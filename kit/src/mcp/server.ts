@@ -4,6 +4,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 
 import { toMarkdown, type Docs } from '../../../registry/docs/markdown.ts'
+import { say } from '../check/finding.ts'
 import { checkFolders } from '../check/folder.ts'
 import { find } from './find.ts'
 import { readInstalled, type Installed } from './installed.ts'
@@ -140,7 +141,7 @@ export function createServer({ docs, version, app }: ServerOptions) {
       try {
         const { files, findings } = await checkFolders([path || '.'], { strict }, app)
         const count = `${findings.length || 'No'} ${findings.length === 1 ? 'finding' : 'findings'} in ${files} files (Signalbox UI ${version}).`
-        const list = findings.map(({ file, line, rule, message }) => `${file}:${line}  ${rule}\n  ${message}`)
+        const list = findings.map(say)
         return answer(
           cap([count, ...list].join('\n'), caps.check, 'Put these right and check again, or check a smaller folder.'),
         )

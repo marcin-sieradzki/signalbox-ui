@@ -75,7 +75,7 @@ One installable item in the registry: a component, the base, or a skill, with ev
 The Entry every other one needs: tokens for both themes, fonts and motion settings.
 
 **Usage rules**:
-The short file beside a component that says when to use it, when not to and what to use instead, with a reason, and when to stop and say nothing fits.
+The short file beside a component that says when to use it, when not to and what to use instead, with a reason, and when to stop and say nothing fits. Each rule has an Id, such as `button/one-action`.
 _Avoid_: Guidelines, spec
 
 **Misuse check**:
