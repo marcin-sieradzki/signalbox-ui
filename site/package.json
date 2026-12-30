@@ -1,0 +1,14 @@
+{
+  "name": "@repo/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-files": "node scripts/prepare.ts",
+    "dev": "npm run prepare-files && next dev",
+    "build": "npm run prepare-files && next build"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "next": "16.5.3"
+  }
+}

@@ -5,6 +5,7 @@ export default {
   type: 'registry:ui',
   title: 'Button',
   description: 'Runs an action, and shows when it is still working.',
+  group: 'Actions',
   needs: ['base'],
   files: [{ path: 'button.tsx', type: 'registry:ui', target: '@ui/button.tsx' }],
 } satisfies Entry

@@ -1,0 +1,14 @@
+@import '../../registry/base/theme.css';
+@source '../../registry';
+
+@layer base {
+  html {
+    @apply bg-page font-text text-ink;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

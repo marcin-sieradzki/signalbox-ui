@@ -5,3 +5,9 @@ site/public/r
 .env*
 .DS_Store
 .vitest
+site/public/docs
+site/public/llms.txt
+site/generated
+site/out
+next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2024", "ESNext.Array", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "incremental": true,
+    "allowJs": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/lib/signalbox": ["../registry/base/signalbox.ts"],
+      "@/components/ui/button": ["../registry/button/button.tsx"]
+    }
+  },
+  "include": ["next-env.d.ts", "app", "ui", "scripts", "generated", "next.config.ts", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "out"]
+}
