@@ -36,7 +36,9 @@ export default function Home() {
             The agent-first design system.
           </h1>
           <Stack gap={4} className="w-full max-w-md">
-            <p className="text-balance text-ink-quiet">Agents build with it, agents operate it, and people stay in control.</p>
+            <p className="text-balance text-ink-quiet">
+              Agents build with it, agents operate it, and people stay in control.
+            </p>
             <Stack direction="across" gap={3} wrap>
               <CopyButton
                 text={prompt}
