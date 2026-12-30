@@ -1,5 +1,14 @@
+import { Stack } from '@/components/ui/stack'
+
+import { HeaderMenu } from './header-menu'
 import { NavLink } from './nav-link'
 import { ThemeButton } from './theme-button'
+
+const links = [
+  { href: '/#chat', label: 'Chat' },
+  { href: '/docs/button', label: 'Components' },
+  { href: '/#agents', label: 'For agents' },
+]
 
 export function Header() {
   return (
@@ -8,7 +17,17 @@ export function Header() {
         <Mark />
         Signalbox UI
       </NavLink>
-      <ThemeButton />
+      <Stack direction="across" gap={3} align="center">
+        <nav aria-label="Main" className="mr-3 hidden gap-6 text-sm font-medium sm:flex">
+          {links.map(({ href, label }) => (
+            <NavLink key={href} href={href} className="hover:underline hover:underline-offset-4">
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <ThemeButton />
+        <HeaderMenu links={links} />
+      </Stack>
     </header>
   )
 }

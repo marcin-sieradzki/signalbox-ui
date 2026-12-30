@@ -40,7 +40,7 @@ export function Example({ component, name, title, code }: Record<'component' | '
           className="min-h-48 overflow-x-auto p-6 outline-ink focus-visible:outline-2 focus-visible:-outline-offset-2"
         >
           <pre className="font-code text-sm">
-            <code>{code}</code>
+            <code className="font-code">{code}</code>
           </pre>
         </div>
       )}

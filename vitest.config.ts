@@ -21,16 +21,16 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        test: { name: 'node', include: ['{registry,kit}/**/*.test.ts'], environment: 'node' },
+        test: { name: 'node', include: ['{registry,kit,site}/**/*.test.ts'], environment: 'node' },
       },
       {
         extends: true,
         // Finds every package before the tests start. One found halfway reloads the page and fails them.
-        optimizeDeps: { entries: ['registry/**/*.tsx'] },
+        optimizeDeps: { entries: ['registry/**/*.tsx', 'site/ui/landing/*.tsx'] },
         test: {
           name: 'browser',
           testTimeout: 5000,
-          include: ['registry/**/*.test.tsx'],
+          include: ['{registry,site}/**/*.test.tsx'],
           setupFiles: ['registry/test/setup.ts'],
           browser: {
             enabled: true,
