@@ -39,7 +39,13 @@ export function Track({ run, direction = 'across', className, ...props }: TrackP
   const used = (['across', 'down'] as const).filter((way) => Object.values(sizes).includes(way))
   const last = run.log.at(-1)
   return (
-    <div role="group" aria-label={run.name} className={cn('font-text text-sm text-ink', className)} {...props}>
+    <div
+      role="group"
+      aria-label={run.name}
+      data-held={runState(run) === 'held' || undefined}
+      className={cn('group/track font-text text-sm text-ink', className)}
+      {...props}
+    >
       {used.map((way) => (
         <span
           key={way}
@@ -59,6 +65,9 @@ export function Track({ run, direction = 'across', className, ...props }: TrackP
     </div>
   )
 }
+
+/** The line behind the Train. It loses its colour while a person holds the Run. */
+const LIT = 'text-action group-data-held/track:text-ink-quiet'
 
 const outcome = {
   running: '',
@@ -208,7 +217,7 @@ function End({ way, end, lane, direction, lit }: EndProps) {
           }
           className={cn(
             'absolute overflow-visible transition-colors duration-300 motion-reduce:transition-none',
-            lit ? 'text-action' : 'text-rail',
+            lit ? LIT : 'text-rail',
           )}
         >
           <path
@@ -240,7 +249,7 @@ function Rail({
       aria-hidden="true"
       className={cn(
         'absolute transition-colors duration-300 motion-reduce:transition-none',
-        lit ? 'text-action' : 'text-rail',
+        lit ? LIT : 'text-rail',
         across ? 'top-4 h-2' : 'left-4 w-2',
         across && { all: 'left-0 w-full', before: 'left-0 w-1/2', after: 'left-1/2 w-1/2' }[part],
         !across && { all: 'top-0 h-full', before: 'top-0 h-5', after: 'top-5 bottom-0 h-full' }[part],
@@ -373,6 +382,7 @@ function Train({ direction, back }: { direction: Direction; back: boolean }) {
       <span
         className={cn(
           'flex items-center justify-center border-3 border-page bg-action text-on-action transition-transform duration-300 ease-settle motion-reduce:transition-none',
+          'group-data-held/track:bg-ink-quiet group-data-held/track:text-page',
           across ? 'h-6 w-12' : 'h-12 w-6',
           // It never got to a Stop that failed.
           back && (across ? '-translate-x-12' : '-translate-y-11'),

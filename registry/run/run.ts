@@ -106,13 +106,24 @@ export function runState(run: Run): RunState {
   return stop.state === 'waiting' ? 'waiting' : 'running'
 }
 
+/** The parting the Run is at: the one its current Stop is on, or one it has just passed on a way with no Stops. */
+export function currentParting(run: Run): Parting | undefined {
+  const current = currentStop(run)
+  if (!current) return
+  const at = run.path.findIndex((part) => (isParting(part) ? taken(part).includes(current) : part === current))
+  const [part, before] = [run.path[at], run.path[at - 1]]
+  if (part && isParting(part)) return part
+  return before && isParting(before) && !taken(before).length ? before : undefined
+}
+
 /** The Branches a person can send the Run down now. */
 export const waysToReroute = (run: Run): Branch[] =>
   run.path.flatMap((part) =>
     isParting(part) ? part.branches.filter((branch) => whyNotReroute(run, branch.id) === undefined) : [],
   )
 
-function whyNotReroute(run: Run, to: string): string | undefined {
+/** Why a person can't send the Run down this Branch now, if they can't. */
+export function whyNotReroute(run: Run, to: string): string | undefined {
   const at = run.path.findIndex((part) => isParting(part) && part.branches.some((branch) => branch.id === to))
   const parting = run.path[at]
   if (!parting || !isParting(parting)) return 'This run has no such way.'

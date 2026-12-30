@@ -31,11 +31,41 @@ const refund = asking(
 const report = createRun({ id: 'report', name: 'Weekly report', path: [{ id: 'read', name: 'Read four sources' }] })
 const doing = (run: Run, ...actions: object[]) =>
   actions.reduce<Run>((now, action) => act(now, { by: 'agent', at, ...action } as Action).run, run)
+const twoHotels = doing(
+  createRun({
+    id: 'hotels',
+    name: 'Team trip',
+    path: [
+      {
+        branches: [
+          {
+            id: 'harbour',
+            name: 'Harbour Hotel',
+            stops: [{ id: 'harbour', name: 'Harbour Hotel', needsPerson: true }],
+          },
+          { id: 'garden', name: 'Garden Hotel', stops: [{ id: 'garden', name: 'Garden Hotel', needsPerson: true }] },
+        ],
+      },
+    ],
+  }),
+  { do: 'ask', stop: 'harbour', question: 'Book Harbour Hotel for three nights?' },
+)
 const reading = doing(report, { do: 'start', stop: 'read' })
 
 /** Approve it, or hold it and release it. */
 export function Asking() {
   const [run, setRun] = useState(trip)
+  const press = (what: SignalPress) => {
+    const outcome = act(run, { ...what, at: '10:43' })
+    setRun(outcome.run)
+    return outcome.ok ? undefined : outcome.reason
+  }
+  return <Signal run={run} onPress={press} className="w-full" />
+}
+
+/** With another way to go, a person can send the Run there until work on this one starts. */
+export function AnotherWay() {
+  const [run, setRun] = useState(twoHotels)
   const press = (what: SignalPress) => {
     const outcome = act(run, { ...what, at: '10:43' })
     setRun(outcome.run)

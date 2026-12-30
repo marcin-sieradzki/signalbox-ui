@@ -15,6 +15,7 @@
     "paths": {
       "@/lib/signalbox": ["./registry/base/signalbox.ts"],
       "@/lib/signalbox-layout": ["./registry/base/layout.ts"],
+      "@/components/ui/board": ["./registry/board/board.tsx"],
       "@/components/ui/button": ["./registry/button/button.tsx"],
       "@/components/ui/grid": ["./registry/grid/grid.tsx"],
       "@/lib/signalbox-run": ["./registry/run/run.ts"],

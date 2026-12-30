@@ -92,6 +92,7 @@ export default async function Page({ params }: Props) {
             </ul>
           </Section>
 
+          {more.length > 0 && (
           <Section id="examples">
             <Stack gap={10}>
             {more.map((example) => (
@@ -103,6 +104,7 @@ export default async function Page({ params }: Props) {
             ))}
             </Stack>
           </Section>
+          )}
 
           <Section id="props">
             <dl className="border-t border-line">
@@ -142,7 +144,7 @@ export default async function Page({ params }: Props) {
             </Stack>
           </Section>
         </main>
-        <OnThisPage sections={sections} />
+        <OnThisPage sections={sections.filter(({ id }) => id !== 'examples' || more.length > 0)} />
       </Stack>
   )
 }
