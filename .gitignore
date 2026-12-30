@@ -11,3 +11,4 @@ site/generated
 site/out
 next-env.d.ts
 *.tsbuildinfo
+evals/results/**/transcript.jsonl
