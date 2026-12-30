@@ -2,40 +2,23 @@
 // in an empty app the components have to type-check and look right, and in an app that already uses Tailwind
 // and shadcn nothing on its page may change. Needs npm's registry, and nothing else on the network.
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
 import { cp, mkdtemp, readFile, rm } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { promisify } from 'node:util'
+import { join } from 'node:path'
 
 import tailwind from '@tailwindcss/vite'
 import { chromium } from 'playwright'
 import { build, preview } from 'vite'
 
 import { colors } from '../base/tokens.ts'
+import { everything, root, run, serveRegistry } from './served.ts'
 
 const kit = JSON.parse(await readFile(join(import.meta.dirname, '../../kit/package.json'), 'utf8')) as {
   version: string
 }
-const run = promisify(execFile)
-const root = resolve(import.meta.dirname, '../..')
 const temp = await mkdtemp(join(tmpdir(), 'signalbox-install-'))
 
-const server = createServer(async (request, response) => {
-  const path = new URL(request.url ?? '/', 'http://localhost').pathname
-  // The CLI asks shadcn's own registry for the app's base colour. We hold no colours for it to add.
-  const body = path.startsWith('/shadcn/colors/')
-    ? '{"inlineColors":{"light":{},"dark":{}},"cssVars":{},"inlineColorsTemplate":"","cssVarsTemplate":""}'
-    : await readFile(join(temp, 'served', path), 'utf8').catch(() => null)
-  if (body === null) console.error(`The CLI asked for ${path}, which isn't there`)
-  response.writeHead(body === null ? 404 : 200, { 'content-type': 'application/json' }).end(body)
-})
-await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
-const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-await run('node', [join(root, 'registry/scripts/build.ts'), '--url', url, '--out', join(temp, 'served')])
-
+const registry = await serveRegistry(join(temp, 'served'))
 const browser = await chromium.launch()
 
 async function start(name: string) {
@@ -45,59 +28,7 @@ async function start(name: string) {
   return app
 }
 
-const install = (app: string) =>
-  run(
-    'node',
-    [
-      join(root, 'node_modules/shadcn/dist/index.js'),
-      'add',
-      ...[
-        'button',
-        'stack',
-        'grid',
-        'board',
-        'input',
-        'textarea',
-        'checkbox',
-        'radio-group',
-        'switch',
-        'slider',
-        'tabs',
-        'segmented-control',
-        'accordion',
-        'dialog',
-        'alert-dialog',
-        'drawer',
-        'popover',
-        'tooltip',
-        'menu',
-        'command',
-        'badge',
-        'alert',
-        'avatar',
-        'card',
-        'progress',
-        'skeleton',
-        'table',
-        'empty-state',
-        'toast',
-        'date-picker',
-        'combobox',
-        'select',
-        'reasoning-view',
-        'tool-call',
-        'composer',
-        'message-list',
-        'skill',
-      ].map((name) => `${url}/r/${name}.json`),
-      '--yes',
-    ],
-    {
-      cwd: app,
-      // Vite sets NODE_ENV to production while it builds, and npm would then leave out what tests need.
-      env: { ...process.env, NODE_ENV: 'development', REGISTRY_URL: `${url}/shadcn` },
-    },
-  )
+const install = (app: string) => registry.add(app, everything)
 
 const typeCheck = (app: string) => run('node', [join(app, 'node_modules/typescript/bin/tsc'), '-p', app])
 
@@ -203,5 +134,5 @@ try {
   throw error
 } finally {
   await browser.close()
-  server.close()
+  registry.close()
 }
