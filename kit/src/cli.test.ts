@@ -22,6 +22,7 @@ test('ends with 1, and gives the file, line, rule and what to use', async () => 
   )
 })
 
+// Reads the whole repository twice, so it needs longer than the usual five seconds on a busy machine.
 test('our own code has no findings, and every exception says why', async () => {
   const [all, exceptions] = await Promise.all([
     run('check', 'registry', 'site'),
@@ -30,7 +31,7 @@ test('our own code has no findings, and every exception says why', async () => {
   expect(all).toMatchObject({ code: 0, out: expect.stringContaining('No findings') })
   expect(exceptions.code).toBe(0)
   expect(exceptions.out).toContain('site/app/layout.tsx')
-})
+}, 60_000)
 
 test('ends with 2 when asked for something it does not have', async () => {
   expect(await run('chekc')).toMatchObject({ code: 2, out: expect.stringContaining('no command "chekc"') })
