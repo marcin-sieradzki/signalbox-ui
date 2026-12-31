@@ -3,7 +3,7 @@ export const rules = {
   'no-label': 'A form control without a name.',
   'nested-dialog': 'A dialog or drawer inside another.',
   'no-stop': 'A Composer that shows Stop, with nothing behind it.',
-  'half-run': 'A Tool call with a Run but no Stop, or nothing that takes its presses.',
+  'half-run': 'A Tool call with a Run but no Step, or nothing that takes its presses.',
   'unasked-person': 'An `allow` that lets an agent approve for a person.',
   'raw-color': 'A colour written out where a token belongs.',
   'arbitrary-value': 'A value made up in a class. Strict mode.',
@@ -23,7 +23,7 @@ export const explained: Partial<Record<Rule, string>> = {
   'nested-dialog': 'dialog/no-nesting',
   'no-stop': 'composer/replying-with-stop',
   'half-run': 'tool-call/one-run-one-press',
-  'unasked-person': 'signal/allow-asks-person',
+  'unasked-person': 'approval/allow-asks-person',
   'layout-div': 'stack/no-flex-div',
 }
 

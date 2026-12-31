@@ -7,6 +7,6 @@ export default {
   description: 'Several Runs together, with the controls and the Log of the one a person is looking at.',
   aka: ['dashboard', 'several agents', 'all runs', 'overview', 'monitor'],
   group: 'Runs',
-  needs: ['base', 'run', 'button', 'stack', 'stop', 'track', 'signal', 'log'],
+  needs: ['base', 'run', 'button', 'stack', 'step', 'ring', 'approval', 'log'],
   files: [{ path: 'board.tsx', type: 'registry:ui', target: '@ui/board.tsx' }],
 } satisfies Entry

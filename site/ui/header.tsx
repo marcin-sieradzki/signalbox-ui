@@ -44,7 +44,7 @@ function Mark() {
       strokeWidth="4"
       strokeLinecap="round"
     >
-      <path d="M16.2 3.5A10 10 0 0 1 22.5 16.2" className="stroke-clear" />
+      <path d="M16.2 3.5A10 10 0 0 1 22.5 16.2" className="stroke-live" />
       <path d="M19 21A10 10 0 0 1 7 21" className="stroke-ink" />
       <path d="M3.5 16.2A10 10 0 0 1 9.8 3.5" className="stroke-ink" />
     </svg>

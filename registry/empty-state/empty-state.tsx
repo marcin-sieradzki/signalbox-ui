@@ -32,7 +32,7 @@ export function EmptyState({ title, level = 3, children, action, className }: Em
           strokeDasharray="0.72 0.28"
           strokeDashoffset="-0.14"
           strokeLinecap="round"
-          className="fill-none stroke-rail"
+          className="fill-none stroke-rest"
         />
       </svg>
       <Stack gap={2} align="center">

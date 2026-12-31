@@ -17,7 +17,7 @@ import { Slider } from '@/components/ui/slider'
 import { Stack } from '@/components/ui/stack'
 import { Switch } from '@/components/ui/switch'
 import { ToolCall } from '@/components/ui/tool-call'
-import { currentStop, isParting, type Run } from '@/lib/signalbox-run'
+import { currentStep, isParting, type Run } from '@/lib/signalbox-run'
 
 import { answer, readLimits } from './agent'
 import { DotChart } from './dot-chart'
@@ -122,10 +122,10 @@ const hotelOf = (trip: Run) => hotels[trip.path.find(isParting)!.taken as Hotel]
 
 /** The chat up to where the Run is. */
 function chatOf(run: Run, why: string, onPress: Parameters<typeof ToolCall>[0]['onPress']): Message[] {
-  const stop = currentStop(run)?.id
+  const step = currentStep(run)?.id
   const text = (id: string, from: Message['from'], content: ReactNode) => ({ id, from, content })
   const asked = text('ask', 'person', 'Book us a hotel near the office for the team trip.')
-  if (stop === 'dates' || stop === 'compare') {
+  if (step === 'dates' || step === 'compare') {
     return [asked, text('busy', 'agent', 'I look for dates that suit everyone, then I compare hotels.')]
   }
   return [
@@ -139,7 +139,7 @@ function chatOf(run: Run, why: string, onPress: Parameters<typeof ToolCall>[0]['
           name="book_hotel"
           input={{ hotel: hotelOf(run).name, nights: 3, guests: 6 }}
           run={run}
-          stop={run.path.find(isParting)!.taken}
+          step={run.path.find(isParting)!.taken}
           onPress={onPress}
         />
       </Stack>,

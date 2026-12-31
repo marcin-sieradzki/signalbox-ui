@@ -5,29 +5,29 @@ import { useId, useLayoutEffect, useRef, useState, type FocusEvent, type HTMLAtt
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
 import { cn } from '@/lib/signalbox'
-import { currentParting, currentStop, runState, whyNotReroute, type Run } from '@/lib/signalbox-run'
+import { currentParting, currentStep, runState, whyNotSwitch, type Run } from '@/lib/signalbox-run'
 
 /** What was pressed, ready for `act` once it has a time. It names the Ask or the Hold that was on screen. */
-export type SignalPress =
+export type ApprovalPress =
   | { by: 'person'; do: 'approve'; ask: number }
   | { by: 'person'; do: 'release'; hold: number }
-  | { by: 'person'; do: 'reroute'; to: string }
+  | { by: 'person'; do: 'switch-way'; to: string }
   | { by: 'person' | 'agent'; do: 'hold' }
 
-export type SignalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className' | 'children' | 'onPress'> & {
+export type ApprovalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className' | 'children' | 'onPress'> & {
   /** The Run to control. */
   run: Run
   /**
    * Gets each press. Give it to `act`, or send it to the server that keeps the Run. Return the reason if it
-   * is refused, and the Signal shows it. While a Promise is open, the button shows that it is working.
+   * is refused, and the Approval shows it. While a Promise is open, the button shows that it is working.
    */
-  onPress: (press: SignalPress) => string | undefined | Promise<string | undefined>
+  onPress: (press: ApprovalPress) => string | undefined | Promise<string | undefined>
   /**
-   * Where this one is, when a Run has a second Signal on the page: "the chat". It joins the names of the
+   * Where this one is, when a Run has a second Approval on the page: "the chat". It joins the names of the
    * buttons, so that no two share one.
    */
   place?: string
-  /** `center` is for the middle of a Track's ring, which shows the state as well. */
+  /** `center` is for the middle of a large Ring, which shows the state as well. */
   align?: 'start' | 'center'
   /** Leaves out the light and the word beside them, where the state already stands above it. */
   compact?: boolean
@@ -36,35 +36,35 @@ export type SignalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className
 }
 
 /** Where a person lets a Run go on, stops it or sends it another way. */
-export function Signal({ run, onPress, place, align = 'start', compact, className, ...props }: SignalProps) {
+export function Approval({ run, onPress, place, align = 'start', compact, className, ...props }: ApprovalProps) {
   const [refused, setRefused] = useState<string>()
   const { state, word, title, note } = says(run)
-  const stop = currentStop(run)
+  const step = currentStep(run)
   // One that failed is closed for good. The others stay in sight, and say why once it is too late.
   const ways = waysFrom(run)
   const tooLate = ways.find((way) => way.why)?.why
   const centred = align === 'center'
-  const over = state === 'arrived' || state === 'failed'
+  const over = state === 'finished' || state === 'failed'
   // In the ring there is only room for what can still be done.
   const offered = centred ? ways.filter((way) => !way.why) : ways
   const buttons = !over || offered.length > 0
   const reason = useId()
   const stay = useStay(`${over} ${offered.length}`)
 
-  const press = async (what: SignalPress) => {
+  const press = async (what: ApprovalPress) => {
     setRefused(undefined)
     setRefused(await onPress(what))
   }
-  /** Says which Run and Stop, so that no two buttons on a Board share a name. */
+  /** Says which Run and Step, so that no two buttons on a Board share a name. */
   const suffix = `${run.name}${place ? `, in ${place}` : ''}`
-  const named = (verb: string) => `${verb} ${stop?.name}, ${suffix}`
-  const ask = state === 'waiting' ? stop?.ask : undefined
+  const named = (verb: string) => `${verb} ${step?.name}, ${suffix}`
+  const ask = state === 'waiting' ? step?.ask : undefined
   const { hold } = run
   return (
     <div
       {...stay}
       role="group"
-      aria-label={`Signal for ${suffix}`}
+      aria-label={`Approval for ${suffix}`}
       className={cn(
         'font-text text-sm text-ink outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
         className,
@@ -143,7 +143,7 @@ export function Signal({ run, onPress, place, align = 'start', compact, classNam
                 onClick={(event: MouseEvent) => {
                   // The second half of a double click would send it back again.
                   if (event.detail > 1) return
-                  return press({ by: 'person', do: 'reroute', to: way.id })
+                  return press({ by: 'person', do: 'switch-way', to: way.id })
                 }}
               >
                 Use {way.name}
@@ -157,7 +157,7 @@ export function Signal({ run, onPress, place, align = 'start', compact, classNam
           The run can no longer change its way. {tooLate}
         </p>
       )}
-      <p role="alert" className={cn(refused && 'mt-3 text-stop', centred && 'text-center')}>
+      <p role="alert" className={cn(refused && 'mt-3 text-alert', centred && 'text-center')}>
         {refused}
       </p>
     </div>
@@ -192,37 +192,37 @@ function waysFrom(run: Run) {
   const parting = currentParting(run)
   if (!parting) return []
   const others = parting.branches.filter(
-    ({ id, stops }) => id !== parting.taken && !stops.some((stop) => stop.state === 'failed'),
+    ({ id, steps }) => id !== parting.taken && !steps.some((step) => step.state === 'failed'),
   )
-  return others.map(({ id, name }) => ({ id, name, why: whyNotReroute(run, id) }))
+  return others.map(({ id, name }) => ({ id, name, why: whyNotSwitch(run, id) }))
 }
 
 function says(run: Run) {
   const state = runState(run)
-  const stop = currentStop(run)
-  if (!stop) return { state, word: 'Arrived', title: `${run.name} has arrived` }
-  if (state === 'failed') return { state, word: 'Failed', title: `${stop.name} failed`, note: stop.note }
+  const step = currentStep(run)
+  if (!step) return { state, word: 'Finished', title: `${run.name} has finished` }
+  if (state === 'failed') return { state, word: 'Failed', title: `${step.name} failed`, note: step.note }
   if (state === 'held') {
-    return stop.state === 'running'
+    return step.state === 'running'
       ? {
           state,
           word: 'Held',
-          title: `Held after ${stop.name}`,
-          note: `${stop.name} is still running and finishes first.`,
+          title: `Held after ${step.name}`,
+          note: `${step.name} is still running and finishes first.`,
         }
-      : { state, word: 'Held', title: `Held before ${stop.name}`, note: 'Nothing starts until you release it.' }
+      : { state, word: 'Held', title: `Held before ${step.name}`, note: 'Nothing starts until you release it.' }
   }
-  if (state === 'waiting') return { state, word: 'Needs you', title: stop.ask?.question, note: stop.ask?.note }
-  if (stop.state === 'running') return { state, word: 'Running', title: stop.name, note: stop.note }
-  return { state, word: 'Clear', title: `${stop.name} is next`, note: stop.ask?.approved ? 'Approved.' : undefined }
+  if (state === 'waiting') return { state, word: 'Needs you', title: step.ask?.question, note: step.ask?.note }
+  if (step.state === 'running') return { state, word: 'Running', title: step.name, note: step.note }
+  return { state, word: 'Ready', title: `${step.name} is next`, note: step.ask?.approved ? 'Approved.' : undefined }
 }
 
 const looks: Record<ReturnType<typeof runState>, { text: string; light: string }> = {
-  running: { text: 'text-clear', light: 'stroke-clear' },
-  waiting: { text: 'text-stop', light: 'fill-stop stroke-stop' },
-  held: { text: 'text-stop', light: 'stroke-stop' },
-  arrived: { text: 'text-ink', light: 'fill-ink stroke-ink' },
-  failed: { text: 'text-stop', light: 'stroke-stop' },
+  running: { text: 'text-live', light: 'stroke-live' },
+  waiting: { text: 'text-alert', light: 'fill-alert stroke-alert' },
+  held: { text: 'text-alert', light: 'stroke-alert' },
+  finished: { text: 'text-ink', light: 'fill-ink stroke-ink' },
+  failed: { text: 'text-alert', light: 'stroke-alert' },
 }
 
 /** A small ring in the state's own shape: open at work, full when it asks, in dots while held, crossed out if it failed. */

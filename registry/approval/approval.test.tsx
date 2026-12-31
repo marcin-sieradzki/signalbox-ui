@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 
-import { Signal, type SignalPress } from '@/components/ui/signal'
+import { Approval, type ApprovalPress } from '@/components/ui/approval'
 import { act, type Action, type Run } from '@/lib/signalbox-run'
 
 import { WithAnAgent } from './example'
@@ -26,12 +26,12 @@ function app(first: Run, name = first.name) {
   const App = () => {
     const [shown, setShown] = useState(run)
     show = setShown
-    return <Signal run={shown} onPress={(press: SignalPress) => tell(press)} />
+    return <Approval run={shown} onPress={(press: ApprovalPress) => tell(press)} />
   }
   return { App, tell, now: () => run }
 }
 
-test('an Approve lets the Stop go ahead, and keeps the focus', async () => {
+test('an Approve lets the Step go ahead, and keeps the focus', async () => {
   const { App, now } = app(waiting)
   await render(<App />)
   await expect.element(page.getByText('Needs you')).toBeVisible()
@@ -43,14 +43,14 @@ test('an Approve lets the Stop go ahead, and keeps the focus', async () => {
   expect(now().log.at(-1)).toMatchObject({ by: 'person', what: 'Approved Harbour Hotel' })
 })
 
-test('a Hold waits for the Stop at work, says so, and is released on the same button', async () => {
-  const { App, tell, now } = app(after(trip, { by: 'agent', do: 'start', stop: 'dates' }))
+test('a Hold waits for the Step at work, says so, and is released on the same button', async () => {
+  const { App, tell, now } = app(after(trip, { by: 'agent', do: 'start', step: 'dates' }))
   await render(<App />)
   await button('Hold Find dates, Team trip').click()
   await expect.element(page.getByText('Find dates is still running and finishes first.')).toBeVisible()
-  tell({ do: 'finish', stop: 'dates' })
+  tell({ do: 'finish', step: 'dates' })
   await expect.element(page.getByText('Nothing starts until you release it.')).toBeVisible()
-  expect(tell({ do: 'start', stop: 'hotels' })).toBe('The run is held.')
+  expect(tell({ do: 'start', step: 'hotels' })).toBe('The run is held.')
   await expect.element(button('Release Compare hotels, Team trip')).toHaveFocus()
   await userEvent.keyboard('{Enter}')
   expect(now().hold).toBeUndefined()
@@ -64,10 +64,10 @@ test('a double click on Hold holds', async () => {
 })
 
 test('a late press says why it was refused', async () => {
-  const changed = after(waiting, { by: 'agent', do: 'ask', stop: 'book-harbour', question: 'Book it for €210?' })
+  const changed = after(waiting, { by: 'agent', do: 'ask', step: 'book-harbour', question: 'Book it for €210?' })
   // The page still shows the first Ask.
   await render(
-    <Signal
+    <Approval
       run={waiting}
       onPress={async (press) => {
         const outcome = act(changed, { ...press, at: '10:50' })
@@ -79,15 +79,15 @@ test('a late press says why it was refused', async () => {
   await expect.element(page.getByRole('alert')).toHaveTextContent('What is asked has changed since this was shown.')
 })
 
-test('when the Run ends, focus stays at the Signal', async () => {
+test('when the Run ends, focus stays at the Approval', async () => {
   const { App, tell } = app(
-    after(waiting, { by: 'person', do: 'approve', ask: 1 }, { by: 'agent', do: 'start', stop: 'book-harbour' }),
+    after(waiting, { by: 'person', do: 'approve', ask: 1 }, { by: 'agent', do: 'start', step: 'book-harbour' }),
   )
   await render(<App />)
   await userEvent.tab()
-  tell({ do: 'fail', stop: 'book-harbour', note: 'The site did not answer' })
+  tell({ do: 'fail', step: 'book-harbour', note: 'The site did not answer' })
   await expect.element(page.getByText('Harbour Hotel failed')).toBeVisible()
-  await expect.element(page.getByRole('group', { name: 'Signal for Team trip' })).toHaveFocus()
+  await expect.element(page.getByRole('group', { name: 'Approval for Team trip' })).toHaveFocus()
 })
 
 test('a Run can go another way and back until work starts, and then it says why not', async () => {
@@ -97,9 +97,9 @@ test('a Run can go another way and back until work starts, and then it says why 
   await expect.element(page.getByText('Garden Hotel is next')).toBeVisible()
   await expect.element(button('Use Harbour Hotel, Team trip')).toHaveFocus()
   await userEvent.keyboard('{Enter}')
-  tell({ do: 'ask', stop: 'book-harbour', question: 'Book it?' })
+  tell({ do: 'ask', step: 'book-harbour', question: 'Book it?' })
   await approve().click()
-  tell({ do: 'start', stop: 'book-harbour' })
+  tell({ do: 'start', step: 'book-harbour' })
   const late = button('Use Garden Hotel, Team trip')
   await expect
     .element(late)
@@ -118,7 +118,7 @@ test('a failed way can be left for the other, and not gone back to', async () =>
   await expect.element(page.getByRole('button', { name: /^Use/ })).not.toBeInTheDocument()
 })
 
-test('an agent may hold, and can neither approve, release nor reroute', async () => {
+test('an agent may hold, and can neither approve, release nor switch way', async () => {
   const agent = createAgent()
   const [team, family] = [app(waiting), app(waiting, 'Family trip')]
   await render(

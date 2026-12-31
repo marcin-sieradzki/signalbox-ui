@@ -2,10 +2,10 @@
 
 A person, an agent and the chat can all act on one Run at the same time, and that is where ordering bugs hide. So before the Run model is written, its rules are modelled in TLA-ts and a checker walks every order of events within small limits. It checks at least these rules:
 
-- A Stop that needs a person never runs without an Approve for that Stop.
-- After a Hold, no new Stop starts until a Release.
-- A Reroute never repeats a finished Stop, and never leaves a Run with nowhere to go.
-- An agent's action never counts as an Approve, Release or Reroute.
+- A Step that needs a person never runs without an Approve for that Step.
+- After a Hold, no new Step starts until a Release.
+- A Switch way never repeats a finished Step, and never leaves a Run with nowhere to go.
+- An agent's action never counts as an Approve, Release or Switch way.
 - Two actions that arrive together leave one agreed Run, and the late one is refused with a reason.
 
 The model and what it settled are in `model/`.

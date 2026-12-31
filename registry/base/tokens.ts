@@ -28,14 +28,14 @@ export const colors = {
   'strong-hover': { light: '#2F3642', dark: '#FFFFFF' },
   'on-strong': { light: '#FFFFFF', dark: '#101216' },
   /** Part of a ring or a bar that is still to come. Decoration: the same fact is in words. */
-  rail: { light: '#C2CAD5', dark: '#3A404B' },
+  rest: { light: '#C2CAD5', dark: '#3A404B' },
   /** What needs a person, and errors. */
-  stop: { light: '#B3154F', dark: '#FF8FB4' },
-  'stop-glow': { light: 'rgb(179 21 79 / 0.3)', dark: 'rgb(255 143 180 / 0.75)' },
+  alert: { light: '#B3154F', dark: '#FF8FB4' },
+  'alert-glow': { light: 'rgb(179 21 79 / 0.3)', dark: 'rgb(255 143 180 / 0.75)' },
   /** What is at work, switched on or went well. */
-  clear: { light: '#0A5CAB', dark: '#8CCBFF' },
-  'clear-glow': { light: 'rgb(10 92 171 / 0.3)', dark: 'rgb(140 203 255 / 0.7)' },
-  'on-clear': { light: '#FFFFFF', dark: '#101216' },
+  live: { light: '#0A5CAB', dark: '#8CCBFF' },
+  'live-glow': { light: 'rgb(10 92 171 / 0.3)', dark: 'rgb(140 203 255 / 0.7)' },
+  'on-live': { light: '#FFFFFF', dark: '#101216' },
   /** Dims the page behind a dialog. */
   scrim: { light: 'rgb(18 21 27 / 0.4)', dark: 'rgb(0 0 0 / 0.65)' },
 } as const satisfies Record<string, { light: string; dark: string }>
@@ -55,15 +55,15 @@ export const shared = {
   /** Light around the main action. */
   'shadow-action': '0 8px 28px -10px var(--action)',
   /** Light around what is switched on. */
-  'shadow-clear': '0 0 20px -4px var(--clear-glow)',
+  'shadow-live': '0 0 20px -4px var(--live-glow)',
   'font-text': "'Geist Variable', system-ui, sans-serif",
   'font-display': "'Geist Variable', system-ui, sans-serif",
   'font-code': "'Geist Mono Variable', ui-monospace, monospace",
   /** Large titles are set tight. */
   'tracking-display': '-0.045em',
   /** Light around a piece of the ring. */
-  'drop-shadow-stop': '0 0 14px var(--stop-glow)',
-  'drop-shadow-clear': '0 0 14px var(--clear-glow)',
+  'drop-shadow-alert': '0 0 14px var(--alert-glow)',
+  'drop-shadow-live': '0 0 14px var(--live-glow)',
   /** A piece of the ring that is at work. The keyframes are in tokens-css.ts and entry.ts. */
   'animate-breathe': 'breathe 1.8s ease-in-out infinite',
   /** Light that passes over something while it loads. */
@@ -122,13 +122,13 @@ export const pairs: { front: ColorName; back: ColorName; least: 4.5 | 3 }[] = [
   ...(['page', 'panel', 'raised', 'well'] as const).flatMap((back) => [
     { front: 'ink' as const, back, least: 4.5 as const },
     { front: 'ink-quiet' as const, back, least: 4.5 as const },
-    { front: 'stop' as const, back, least: 4.5 as const },
-    { front: 'clear' as const, back, least: 4.5 as const },
+    { front: 'alert' as const, back, least: 4.5 as const },
+    { front: 'live' as const, back, least: 4.5 as const },
   ]),
   { front: 'control', back: 'page', least: 3 },
   { front: 'control', back: 'panel', least: 3 },
-  { front: 'clear', back: 'panel', least: 3 },
-  { front: 'on-clear', back: 'clear', least: 4.5 },
+  { front: 'live', back: 'panel', least: 3 },
+  { front: 'on-live', back: 'live', least: 4.5 },
   { front: 'action-edge', back: 'page', least: 3 },
   { front: 'action-edge', back: 'panel', least: 3 },
   { front: 'on-action', back: 'action', least: 4.5 },

@@ -3,10 +3,10 @@
 import { useState } from 'react'
 
 import { MessageList } from '@/components/ui/message-list'
-import { Signal, type SignalPress } from '@/components/ui/signal'
+import { Approval, type ApprovalPress } from '@/components/ui/approval'
 import { Stack } from '@/components/ui/stack'
 import { ToolCall } from '@/components/ui/tool-call'
-import { Track } from '@/components/ui/track'
+import { Ring } from '@/components/ui/ring'
 import { act, createRun } from '@/lib/signalbox-run'
 
 const asking = act(
@@ -19,9 +19,9 @@ const asking = act(
           {
             id: 'harbour',
             name: 'Harbour Hotel',
-            stops: [{ id: 'harbour', name: 'Harbour Hotel', needsPerson: true }],
+            steps: [{ id: 'harbour', name: 'Harbour Hotel', needsPerson: true }],
           },
-          { id: 'garden', name: 'Garden Hotel', stops: [{ id: 'garden', name: 'Garden Hotel', needsPerson: true }] },
+          { id: 'garden', name: 'Garden Hotel', steps: [{ id: 'garden', name: 'Garden Hotel', needsPerson: true }] },
         ],
       },
       { id: 'invites', name: 'Send invites' },
@@ -30,26 +30,26 @@ const asking = act(
   {
     by: 'agent',
     do: 'ask',
-    stop: 'harbour',
+    step: 'harbour',
     question: 'Book Harbour Hotel for three nights?',
     note: '€546 each, free cancellation until 4 March',
     at: '10:42',
   },
 ).run
 
-/** One Run in two places. Approve, hold or reroute it in the chat or in the ring, and both follow. */
+/** One Run in two places. Approve it, hold it or send it another way in the chat or in the ring, and both follow. */
 export function OneRunTwoViews() {
   const [run, setRun] = useState(asking)
-  const press = (what: SignalPress) => {
+  const press = (what: ApprovalPress) => {
     const outcome = act(run, { ...what, at: '10:43' })
     setRun(outcome.run)
     return outcome.ok ? undefined : outcome.reason
   }
   return (
     <Stack gap={8} className="w-full">
-      <Track run={run}>
-        <Signal run={run} align="center" onPress={press} />
-      </Track>
+      <Ring run={run}>
+        <Approval run={run} align="center" onPress={press} />
+      </Ring>
       <MessageList
         label="Chat about Team trip"
         className="h-auto border-t border-line"
@@ -63,7 +63,7 @@ export function OneRunTwoViews() {
                 name="book_hotel"
                 input={{ hotel: 'Harbour Hotel', nights: 3, guests: 6 }}
                 run={run}
-                stop="harbour"
+                step="harbour"
                 onPress={press}
               />
             ),

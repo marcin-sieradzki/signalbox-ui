@@ -63,7 +63,7 @@ export function FieldWords({ help, error }: Words) {
       {help && <FieldDescription className="text-ink-quiet">{help}</FieldDescription>}
       <FieldError
         match={error ? true : undefined}
-        className="font-medium text-stop"
+        className="font-medium text-alert"
         render={(props, { message }) => (
           <div {...props}>
             <span className="flex gap-2">

@@ -27,7 +27,7 @@ Where a person writes to an agent, and stops its reply.
   Why: People think of the next thing while they read.
 - Don't use Stop to hold a Run.
   Id: composer/no-stop-as-hold
-  Instead: Use the Hold button on the Track.
+  Instead: Use the Hold button on the Ring.
   Why: Stop ends a reply. A held Run keeps its place and can go on.
 
 ## Stop and say so

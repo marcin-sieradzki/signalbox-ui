@@ -36,8 +36,8 @@ export function Slider({ children, help, error, className, ...props }: SliderPro
           <SliderValue className="font-code font-medium" />
         </span>
         <SliderControl className="group/slider flex h-11 cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed">
-          <SliderTrack className="relative h-2 w-full rounded-full bg-rail group-data-disabled/slider:bg-line">
-            <SliderIndicator className="h-full rounded-full bg-clear group-data-disabled/slider:bg-ink-quiet" />
+          <SliderTrack className="relative h-2 w-full rounded-full bg-rest group-data-disabled/slider:bg-line">
+            <SliderIndicator className="h-full rounded-full bg-live group-data-disabled/slider:bg-ink-quiet" />
             <SliderThumb
               className={cn(
                 'size-6 rounded-full border-3 border-panel bg-strong outline-ink group-data-disabled/slider:bg-ink-quiet',

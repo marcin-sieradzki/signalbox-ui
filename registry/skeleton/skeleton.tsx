@@ -42,7 +42,7 @@ export function Skeleton({ label, shape = 'rows', count = 3, className }: Skelet
 function Piece({ className }: { className: string }) {
   return (
     <span aria-hidden="true" className={cn('block overflow-hidden rounded-control bg-well', className)}>
-      <span className="block h-full w-1/2 animate-sweep bg-linear-to-r from-transparent via-rail to-transparent motion-reduce:hidden" />
+      <span className="block h-full w-1/2 animate-sweep bg-linear-to-r from-transparent via-rest to-transparent motion-reduce:hidden" />
     </span>
   )
 }

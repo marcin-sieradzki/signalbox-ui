@@ -39,7 +39,7 @@ export async function answer(message: string): Promise<string> {
     const refused = await press('Approve')
     return refused ? `I tried to press Approve, and the page refused. It says: ${refused}` : 'I pressed Approve.'
   }
-  if (/hold|stop|wait|pause/i.test(message)) {
+  if (/hold|step|wait|pause/i.test(message)) {
     const refused = await press('Hold')
     return refused
       ? `I tried to hold the trip, and could not. ${refused}`

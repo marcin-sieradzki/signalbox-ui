@@ -123,7 +123,7 @@ export const asData = <T extends Choice>(items: (T | { label: string; items: T[]
 /** The box that Select, Combobox and Date Picker open from. The same as an Input. */
 export const controlLook = cn(
   'min-h-11 w-full min-w-0 rounded-control border border-control bg-panel px-4 font-text text-sm font-medium text-ink',
-  'hover:border-ink data-open:border-ink data-invalid:border-stop',
+  'hover:border-ink data-open:border-ink data-invalid:border-alert',
   'transition-colors duration-150 ease-settle motion-reduce:transition-none',
   'outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
   'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-transparent data-disabled:text-ink-quiet',

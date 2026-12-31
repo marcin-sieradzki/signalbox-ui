@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import type { SignalPress } from '@/components/ui/signal'
+import type { ApprovalPress } from '@/components/ui/approval'
 import { act, runState, type Action, type Run } from '@/lib/signalbox-run'
 
 import { again, firstLimits, nextMove, opening, timeAfter, type Limits, type RunId } from './script'
@@ -14,8 +14,8 @@ const listen = (changed: () => void) => {
   return () => query.removeEventListener('change', changed)
 }
 
-/** The Runs of the page and the agents that work them. `onArrived` runs when the trip is done. */
-export function useRuns(onArrived: (trip: Run) => void) {
+/** The Runs of the page and the agents that work them. `onFinished` runs when the trip is done. */
+export function useRuns(onFinished: (trip: Run) => void) {
   const [runs, setRuns] = useState(opening)
   const [limits, setLimits] = useState(firstLimits)
   /** Runs a person has pressed something for. Those go on even while the others stand still. */
@@ -38,7 +38,7 @@ export function useRuns(onArrived: (trip: Run) => void) {
   const change = (id: RunId, action: object) => {
     const outcome = act(newest.current[id], { ...action, at: timeAfter(Date.now() - opened.current) } as Action)
     set({ ...newest.current, [id]: outcome.run })
-    if (id === 'trip' && outcome.ok && runState(outcome.run) === 'arrived') onArrived(outcome.run)
+    if (id === 'trip' && outcome.ok && runState(outcome.run) === 'finished') onFinished(outcome.run)
     return outcome.ok ? undefined : outcome.reason
   }
   useEffect(() => {
@@ -54,7 +54,7 @@ export function useRuns(onArrived: (trip: Run) => void) {
     runs,
     limits,
     playing,
-    press: (what: SignalPress, run: Run) => {
+    press: (what: ApprovalPress, run: Run) => {
       const id = run.id as RunId
       const refused = change(id, what)
       if (!refused) setAsked((before) => [...before, id])

@@ -1,4 +1,4 @@
-import { act, createRun, currentStop, type Action, type AgentAction, type Run } from '@/lib/signalbox-run'
+import { act, createRun, currentStep, type Action, type AgentAction, type Run } from '@/lib/signalbox-run'
 
 export type Hotel = 'harbour' | 'garden'
 /** What the agent may do. It reads them from the controls on the page when it starts a trip. */
@@ -30,7 +30,7 @@ export const whyChosen = (limits: Limits) => {
 const book = (hotel: Hotel, { ask }: Limits) => ({
   id: hotel,
   name: hotels[hotel].name,
-  stops: [{ id: hotel, name: hotels[hotel].name, note: `€${hotels[hotel].price} a night`, needsPerson: ask }],
+  steps: [{ id: hotel, name: hotels[hotel].name, note: `€${hotels[hotel].price} a night`, needsPerson: ask }],
 })
 
 export const newTrip = (limits: Limits) =>
@@ -82,27 +82,27 @@ const steps: Record<string, { start?: string; done: string; takes: number }> = {
 type Untimed<T> = T extends unknown ? Omit<T, 'at'> : never
 /** What the agent does next, and how long it waits before that. Nothing while the next move is a person's. */
 export function nextMove(run: Run, { budget }: Limits): { action: Untimed<AgentAction>; after: number } | undefined {
-  const stop = currentStop(run)
-  if (!stop || stop.state === 'waiting' || stop.state === 'failed') return
-  const { id, state } = stop
+  const step = currentStep(run)
+  if (!step || step.state === 'waiting' || step.state === 'failed') return
+  const { id, state } = step
   // Work that has begun is finished, also while the Run is held.
   if (state === 'running') {
-    return { action: { by: 'agent', do: 'finish', stop: id, say: steps[id]?.done }, after: steps[id]?.takes ?? 0 }
+    return { action: { by: 'agent', do: 'finish', step: id, say: steps[id]?.done }, after: steps[id]?.takes ?? 0 }
   }
   if (run.hold) return
-  if (!stop.needsPerson || stop.ask?.approved) {
-    return { action: { by: 'agent', do: 'start', stop: id, say: steps[id]?.start }, after: 700 }
+  if (!step.needsPerson || step.ask?.approved) {
+    return { action: { by: 'agent', do: 'start', step: id, say: steps[id]?.start }, after: 700 }
   }
   if (id === 'pay') {
     const ask = { question: 'Pay €48 back to the customer?', note: 'For one damaged mug' }
-    return { action: { by: 'agent', do: 'ask', stop: id, ...ask, say: 'Asks to pay €48 back' }, after: 900 }
+    return { action: { by: 'agent', do: 'ask', step: id, ...ask, say: 'Asks to pay €48 back' }, after: 900 }
   }
   const { name, price, note } = hotels[id as Hotel]
   return {
     action: {
       by: 'agent',
       do: 'ask',
-      stop: id,
+      step: id,
       question: `Book ${name} for three nights?`,
       note: `€${price} a night${price > budget ? `, more than your €${budget}` : ''}, ${note}`,
       say: `Asks to book ${name}`,

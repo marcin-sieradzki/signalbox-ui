@@ -21,7 +21,7 @@ export function Textarea({ className, ...props }: TextareaProps) {
         'placeholder:text-ink-quiet hover:border-ink',
         'transition-colors duration-150 ease-settle motion-reduce:transition-none',
         'outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
-        'data-invalid:border-stop',
+        'data-invalid:border-alert',
         'disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-ink-quiet',
         className,
       )}

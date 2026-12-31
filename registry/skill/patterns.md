@@ -11,7 +11,7 @@ Which component to use when several could do it.
 | One field is wrong | `error` on the Field |
 | A question that can be changed later | Dialog |
 | A question before something that can't be undone | Alert Dialog |
-| A question about a Stop in a Run | Signal |
+| A question about a Step in a Run | Approval |
 | Details of one row, with the list in sight | Drawer |
 | One to three controls that apply at once | Popover |
 | A list of commands | Menu, or Command when there are many |
@@ -21,7 +21,7 @@ Which component to use when several could do it.
 | Two to five choices, all in sight | Radio Group |
 | Five to fifteen choices that people know | Select |
 | More choices than that | Combobox |
-| One agent's work | Track and Signal |
+| One agent's work | Ring and Approval |
 | The work of several agents | Board |
 | What an agent did with a tool, in a chat | Tool Call |
 | Content is loading, and its shape is known | Skeleton |

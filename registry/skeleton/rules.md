@@ -23,8 +23,8 @@ The shape of what is loading.
   Why: A person looks at what they pressed.
 - Don't use it for a Run.
   Id: skeleton/no-run
-  Instead: Use Track.
-  Why: What an agent does has Stops, and they can be shown from the start.
+  Instead: Use Ring.
+  Why: What an agent does has Steps, and they can be shown from the start.
 - Don't leave it when loading fails.
   Id: skeleton/no-failed-loading
   Instead: Show an Alert with a way to try again.

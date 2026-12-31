@@ -7,7 +7,7 @@ export function BySize() {
     <Stack direction={{ base: 'down', sm: 'across' }} gap={3}>
       <Button kind="action">Approve</Button>
       <Button>Hold</Button>
-      <Button>Reroute</Button>
+      <Button>Switch way</Button>
     </Stack>
   )
 }

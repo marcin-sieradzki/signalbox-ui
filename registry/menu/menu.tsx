@@ -131,7 +131,7 @@ export function ActionWords({ label, shortcut, error }: { label: string; shortcu
         className="hidden size-4 animate-spin rounded-full border-2 border-current border-t-transparent group-data-pending/action:block motion-reduce:animate-none"
       />
       {error ? (
-        <span className="w-full text-stop">
+        <span className="w-full text-alert">
           {(error instanceof Error && error.message) || 'That did not work. Try again.'}
         </span>
       ) : null}

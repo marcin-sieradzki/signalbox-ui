@@ -14,7 +14,7 @@ export function RunActions() {
         items={[
           { value: 'hold', label: 'Hold run', shortcut: 'mod+shift+h' },
           { value: 'log', label: 'Open log', shortcut: 'mod+shift+l' },
-          { value: 'reroute', label: 'Reroute', disabled: true },
+          { value: 'switch-way', label: 'Switch way', disabled: true },
           { label: 'For everyone', items: [{ value: 'delete', label: 'Delete run', confirm: 'Deletes Team trip' }] },
         ]}
       />

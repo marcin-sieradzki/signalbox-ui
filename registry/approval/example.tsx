@@ -4,15 +4,15 @@ import { createAgent } from '@ui-sdk/react/agent'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { Signal, type SignalPress } from '@/components/ui/signal'
+import { Approval, type ApprovalPress } from '@/components/ui/approval'
 import { Stack } from '@/components/ui/stack'
 import { act, createRun, type Action, type Run } from '@/lib/signalbox-run'
 
 const at = '10:42'
-/** A Run that asks at its first Stop. */
-const asking = (id: string, name: string, stop: string, question: string, note: string) => {
-  const run = createRun({ id, name, path: [{ id: 'first', name: stop, needsPerson: true }] })
-  return act(run, { by: 'agent', do: 'ask', stop: 'first', question, note, at }).run
+/** A Run that asks at its first Step. */
+const asking = (id: string, name: string, step: string, question: string, note: string) => {
+  const run = createRun({ id, name, path: [{ id: 'first', name: step, needsPerson: true }] })
+  return act(run, { by: 'agent', do: 'ask', step: 'first', question, note, at }).run
 }
 const trip = asking(
   'trip',
@@ -41,55 +41,55 @@ const twoHotels = doing(
           {
             id: 'harbour',
             name: 'Harbour Hotel',
-            stops: [{ id: 'harbour', name: 'Harbour Hotel', needsPerson: true }],
+            steps: [{ id: 'harbour', name: 'Harbour Hotel', needsPerson: true }],
           },
-          { id: 'garden', name: 'Garden Hotel', stops: [{ id: 'garden', name: 'Garden Hotel', needsPerson: true }] },
+          { id: 'garden', name: 'Garden Hotel', steps: [{ id: 'garden', name: 'Garden Hotel', needsPerson: true }] },
         ],
       },
     ],
   }),
-  { do: 'ask', stop: 'harbour', question: 'Book Harbour Hotel for three nights?' },
+  { do: 'ask', step: 'harbour', question: 'Book Harbour Hotel for three nights?' },
 )
-const reading = doing(report, { do: 'start', stop: 'read' })
+const reading = doing(report, { do: 'start', step: 'read' })
 
 /** Approve it, or hold it and release it. */
 export function Asking() {
   const [run, setRun] = useState(trip)
-  const press = (what: SignalPress) => {
+  const press = (what: ApprovalPress) => {
     const outcome = act(run, { ...what, at: '10:43' })
     setRun(outcome.run)
     return outcome.ok ? undefined : outcome.reason
   }
-  return <Signal run={run} onPress={press} className="w-full" />
+  return <Approval run={run} onPress={press} className="w-full" />
 }
 
 /** With another way to go, a person can send the Run there until work on this one starts. */
 export function AnotherWay() {
   const [run, setRun] = useState(twoHotels)
-  const press = (what: SignalPress) => {
+  const press = (what: ApprovalPress) => {
     const outcome = act(run, { ...what, at: '10:43' })
     setRun(outcome.run)
     return outcome.ok ? undefined : outcome.reason
   }
-  return <Signal run={run} onPress={press} className="w-full" />
+  return <Approval run={run} onPress={press} className="w-full" />
 }
 
-/** A Hold lets the Stop at work finish, and says so. */
+/** A Hold lets the Step at work finish, and says so. */
 export function HeldWhileRunning() {
-  return <Signal run={doing(reading, { by: 'person', do: 'hold' })} onPress={() => undefined} className="w-full" />
+  return <Approval run={doing(reading, { by: 'person', do: 'hold' })} onPress={() => undefined} className="w-full" />
 }
 
-/** After a Stop failed there is nothing left to approve or hold. */
+/** After a Step failed there is nothing left to approve or hold. */
 export function Failed() {
-  const run = doing(reading, { do: 'fail', stop: 'read', note: 'One source asks for a password. Nothing was sent.' })
-  return <Signal run={run} onPress={() => undefined} className="w-full" />
+  const run = doing(reading, { do: 'fail', step: 'read', note: 'One source asks for a password. Nothing was sent.' })
+  return <Approval run={run} onPress={() => undefined} className="w-full" />
 }
 
 /** An agent may hold. When it tries to approve, `allow` asks a person, and only a yes lets it through. */
 export function WithAnAgent() {
   const [run, setRun] = useState(refund)
   const [question, setQuestion] = useState<{ text: string; answer: (yes: boolean) => void }>()
-  // Made before the Signal is drawn, because an agent only hears of what comes after it.
+  // Made before the Approval is drawn, because an agent only hears of what comes after it.
   const [agent] = useState(() => {
     const askThePerson = (text: string) =>
       new Promise<boolean>((resolve) => {
@@ -102,7 +102,7 @@ export function WithAnAgent() {
     return createAgent({ allow: (step) => (step.confirm ? askThePerson(step.confirm) : true) })
   })
 
-  const press = (what: SignalPress) => {
+  const press = (what: ApprovalPress) => {
     const outcome = act(run, { ...what, at: '10:43' })
     setRun(outcome.run)
     return outcome.ok ? undefined : outcome.reason
@@ -112,7 +112,7 @@ export function WithAnAgent() {
   }
   return (
     <Stack gap={6} className="w-full">
-      <Signal run={run} onPress={press} />
+      <Approval run={run} onPress={press} />
       {question ? (
         <Stack gap={3} className="border-t border-line pt-6 font-text text-sm text-ink">
           <p role="status">The agent wants to press a button. {question.text}</p>

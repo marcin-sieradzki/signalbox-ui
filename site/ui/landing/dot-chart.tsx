@@ -34,7 +34,7 @@ export function DotChart() {
               aria-hidden="true"
               className={cn(
                 'w-9 transition-all duration-500 ease-settle motion-reduce:transition-none',
-                count === most ? 'text-clear' : 'text-ink',
+                count === most ? 'text-live' : 'text-ink',
               )}
               style={{ height: `${count / 4}rem`, ...dots }}
             />

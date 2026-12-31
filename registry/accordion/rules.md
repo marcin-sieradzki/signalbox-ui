@@ -30,7 +30,7 @@ Sections that open under their headings.
   Why: People lose track of where they are.
 - Don't use it for steps in order.
   Id: accordion/no-steps
-  Instead: Use Track.
+  Instead: Use Ring.
   Why: A closed step looks like one that can be skipped.
 
 ## Stop and say so

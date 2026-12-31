@@ -12,12 +12,12 @@ export const trip = createRun({
         {
           id: 'harbour',
           name: 'Harbour Hotel',
-          stops: [{ id: 'book-harbour', name: 'Harbour Hotel', note: '€182 a night', needsPerson: true }],
+          steps: [{ id: 'book-harbour', name: 'Harbour Hotel', note: '€182 a night', needsPerson: true }],
         },
         {
           id: 'garden',
           name: 'Garden Hotel',
-          stops: [{ id: 'book-garden', name: 'Garden Hotel', note: '€164 a night', needsPerson: true }],
+          steps: [{ id: 'book-garden', name: 'Garden Hotel', note: '€164 a night', needsPerson: true }],
         },
       ],
     },
@@ -35,27 +35,27 @@ export const after = (run: Run, ...actions: Without<Action>[]) =>
     return outcome.run
   }, run)
 
-const work = (stop: string) => [
-  { by: 'agent', do: 'start', stop } as const,
-  { by: 'agent', do: 'finish', stop } as const,
+const work = (step: string) => [
+  { by: 'agent', do: 'start', step } as const,
+  { by: 'agent', do: 'finish', step } as const,
 ]
 export const waiting = after(trip, ...work('dates'), ...work('hotels'), {
   by: 'agent',
   do: 'ask',
-  stop: 'book-harbour',
+  step: 'book-harbour',
   question: 'Book Harbour Hotel for three nights?',
 })
 const approved = after(
   waiting,
   { by: 'person', do: 'approve', ask: 1 },
-  { by: 'agent', do: 'start', stop: 'book-harbour' },
+  { by: 'agent', do: 'start', step: 'book-harbour' },
 )
 export const failed = after(approved, {
   by: 'agent',
   do: 'fail',
-  stop: 'book-harbour',
+  step: 'book-harbour',
   note: 'The hotel site did not answer',
 })
-export const rerouted = after(waiting, { by: 'person', do: 'reroute', to: 'garden' })
-export const booked = after(approved, { by: 'agent', do: 'finish', stop: 'book-harbour' })
-export const arrived = after(booked, ...work('invites'))
+export const switched = after(waiting, { by: 'person', do: 'switch-way', to: 'garden' })
+export const booked = after(approved, { by: 'agent', do: 'finish', step: 'book-harbour' })
+export const finished = after(booked, ...work('invites'))

@@ -5,60 +5,60 @@ The agent-first design system: agents build with it, agents operate it, and peop
 ## Runs
 
 **Run**:
-One piece of work an agent does, as an ordered set of Stops with one Run state. The Track, the Log and the chat are views of the same Run.
+One piece of work an agent does, as an ordered set of Steps with one Run state. The Ring, the Log and the chat are views of the same Run.
 _Avoid_: Task, job, workflow, trip
 
 **Run state**:
-Where the whole Run is: running, waiting (a Stop needs a person), held, arrived or failed.
+Where the whole Run is: running, waiting (a Step needs a person), held, finished or failed.
 
-**Stop**:
-One step of a Run, with a name and a Stop state.
-_Avoid_: Step, node, station
+**Step**:
+One step of a Run, with a name and a Step state.
+_Avoid_: Stop, node, task
 
-**Stop state**:
-Where one Stop is: planned, running, waiting, done, skipped or failed.
+**Step state**:
+Where one Step is: planned, running, waiting, done, skipped or failed.
 
 **Branch**:
-An alternative way through part of a Run, with its own Stops. A Run follows one way at a time.
+An alternative way through part of a Run, with its own Steps. A Run follows one way at a time.
 _Avoid_: Fork, option
 
 **Ask**:
-What a waiting Stop wants a person to approve, with its own number. When what is asked changes, such as the price, it is a new Ask.
+What a waiting Step wants a person to approve, with its own number. When what is asked changes, such as the price, it is a new Ask.
 _Avoid_: Request, prompt
 
 ## What a person can do
 
 **Approve**:
-A person letting a waiting Stop go ahead. It answers one Ask. An agent can never do it.
+A person letting a waiting Step go ahead. It answers one Ask. An agent can never do it.
 _Avoid_: Confirm, accept
 
 **Hold**:
-Stopping a Run before its next Stop starts. A Stop already running finishes first.
+Stopping a Run before its next Step starts. A Step already running finishes first.
 _Avoid_: Pause, cancel
 
 **Release**:
 Letting a held Run go on. It ends one Hold, not any placed after it.
 
-**Reroute**:
-Sending a Run down another Branch, before any work on the current one has started. A Run may leave a Branch whose first Stop failed, but never goes back to one that failed.
+**Switch way**:
+Sending a Run down another Branch, before any work on the current one has started. A Run may leave a Branch whose first Step failed, but never goes back to one that failed.
 
 ## Pieces
 
 **Board**:
-Several Runs shown together, each as a small ring, with the Track, Signal and Log of the one a person looks at.
+Several Runs shown together, each as a small ring, with the Ring, Approval and Log of the one a person looks at.
 
-**Track**:
-One Run drawn as a ring with a piece for each Stop, and the same Stops as a list.
-_Avoid_: Timeline, stepper
+**Ring**:
+One Run drawn as a ring with a piece for each Step, and the same Steps as a list.
+_Avoid_: Track, timeline, stepper
 
-**Signal**:
-The controls of a Run and the word for its state: stop while it needs a person, clear once it may go.
+**Approval**:
+Where a person approves a waiting Step, holds the Run or sends it another way, with the word for the Run's state.
 
 **Log**:
 The time-ordered list of what the agent and the person did in a Run.
 
 **Tool call**:
-One action the agent asks to take, shown in chat with its input and its state. When it belongs to a Stop, both show the same state.
+One action the agent asks to take, shown in chat with its input and its state. When it belongs to a Step, both show the same state.
 
 **Reasoning view**:
 The agent's own account of how it chose, closed until a person opens it.

@@ -5,8 +5,8 @@ import { Stack } from '@/components/ui/stack'
 import { cn } from '@/lib/signalbox'
 
 const kinds = {
-  problem: { status: 'waiting', edge: 'border-stop', title: 'text-stop' },
-  done: { status: 'done', edge: 'border-clear', title: 'text-clear' },
+  problem: { status: 'waiting', edge: 'border-alert', title: 'text-alert' },
+  done: { status: 'done', edge: 'border-live', title: 'text-live' },
   note: { status: undefined, edge: 'border-control', title: 'text-ink' },
 } as const
 

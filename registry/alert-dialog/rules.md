@@ -34,10 +34,10 @@ Asks a person before something that can't be undone.
   Id: alert-dialog/no-nesting
   Instead: Close that one first, or put the question inside it.
   Why: Nobody can tell which one Escape will close, and the first one hides behind the second.
-- Don't use it for a Stop in a Run.
-  Id: alert-dialog/no-run-stop
-  Instead: Use Signal.
-  Why: A Signal keeps the question next to the Run, and says which Ask was answered.
+- Don't use it for a Step in a Run.
+  Id: alert-dialog/no-run-step
+  Instead: Use Approval.
+  Why: An Approval keeps the question next to the Run, and says which Ask was answered.
 - Don't use it for news that needs no answer.
   Id: alert-dialog/no-news
   Instead: Show the message in the page.

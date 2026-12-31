@@ -67,13 +67,13 @@
   --shadow-raised: inset 0 1px 0 var(--lit), 0 8px 20px -14px rgb(0 0 0 / 0.5);
   --shadow-panel: inset 0 1px 0 var(--lit), 0 24px 56px -16px rgb(0 0 0 / 0.45);
   --shadow-action: 0 8px 28px -10px var(--action);
-  --shadow-clear: 0 0 20px -4px var(--clear-glow);
+  --shadow-live: 0 0 20px -4px var(--live-glow);
   --font-text: 'Geist Variable', system-ui, sans-serif;
   --font-display: 'Geist Variable', system-ui, sans-serif;
   --font-code: 'Geist Mono Variable', ui-monospace, monospace;
   --tracking-display: -0.045em;
-  --drop-shadow-stop: 0 0 14px var(--stop-glow);
-  --drop-shadow-clear: 0 0 14px var(--clear-glow);
+  --drop-shadow-alert: 0 0 14px var(--alert-glow);
+  --drop-shadow-live: 0 0 14px var(--live-glow);
   --animate-breathe: breathe 1.8s ease-in-out infinite;
   --animate-sweep: sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -116,12 +116,12 @@
   --color-strong: var(--strong);
   --color-strong-hover: var(--strong-hover);
   --color-on-strong: var(--on-strong);
-  --color-rail: var(--rail);
-  --color-stop: var(--stop);
-  --color-stop-glow: var(--stop-glow);
-  --color-clear: var(--clear);
-  --color-clear-glow: var(--clear-glow);
-  --color-on-clear: var(--on-clear);
+  --color-rest: var(--rest);
+  --color-alert: var(--alert);
+  --color-alert-glow: var(--alert-glow);
+  --color-live: var(--live);
+  --color-live-glow: var(--live-glow);
+  --color-on-live: var(--on-live);
   --color-scrim: var(--scrim);
 }
 
@@ -144,12 +144,12 @@
   --strong: #12151B;
   --strong-hover: #2F3642;
   --on-strong: #FFFFFF;
-  --rail: #C2CAD5;
-  --stop: #B3154F;
-  --stop-glow: rgb(179 21 79 / 0.3);
-  --clear: #0A5CAB;
-  --clear-glow: rgb(10 92 171 / 0.3);
-  --on-clear: #FFFFFF;
+  --rest: #C2CAD5;
+  --alert: #B3154F;
+  --alert-glow: rgb(179 21 79 / 0.3);
+  --live: #0A5CAB;
+  --live-glow: rgb(10 92 171 / 0.3);
+  --on-live: #FFFFFF;
   --scrim: rgb(18 21 27 / 0.4);
 }
 
@@ -172,11 +172,11 @@
   --strong: #F4F6FA;
   --strong-hover: #FFFFFF;
   --on-strong: #101216;
-  --rail: #3A404B;
-  --stop: #FF8FB4;
-  --stop-glow: rgb(255 143 180 / 0.75);
-  --clear: #8CCBFF;
-  --clear-glow: rgb(140 203 255 / 0.7);
-  --on-clear: #101216;
+  --rest: #3A404B;
+  --alert: #FF8FB4;
+  --alert-glow: rgb(255 143 180 / 0.75);
+  --live: #8CCBFF;
+  --live-glow: rgb(140 203 255 / 0.7);
+  --on-live: #101216;
   --scrim: rgb(0 0 0 / 0.65);
 }

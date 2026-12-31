@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 
-/** The three kinds side by side, as in a Signal: one action, and the rest quieter. */
+/** The three kinds side by side, as in an Approval: one action, and the rest quieter. */
 export function Kinds() {
   return (
     <>
@@ -31,7 +31,7 @@ export function Unavailable() {
   return (
     <>
       <Button disabled focusableWhenDisabled aria-describedby="why-not">
-        Reroute
+        Switch way
       </Button>
       <span id="why-not" className="font-text text-sm text-ink-quiet">
         The agent has already started this step

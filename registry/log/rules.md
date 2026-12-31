@@ -5,13 +5,13 @@ What the agent and the person did in a Run, newest first.
 ## Use it for
 
 - Checking afterwards what an agent did, and what a person let it do.
-- The latest few steps beside a Track, with `newest`.
+- The latest few steps beside a Ring, with `newest`.
 
 ## Do
 
 - Give it the Run that `act` returned.
   Id: log/run-from-act
-  Why: Each accepted action has its entry there, so the Log and the Track can't disagree.
+  Why: Each accepted action has its entry there, so the Log and the Ring can't disagree.
 - Write `say` as what happened, in the past, such as "Compared three hotels".
   Id: log/past-tense
   Why: A person reads the Log later, when "Comparing hotels" no longer means anything.

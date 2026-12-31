@@ -30,7 +30,7 @@ A message in the page about what went wrong, or went well.
   Why: It would stay in the way.
 - Don't use it to ask something.
   Id: alert/no-question
-  Instead: Use Alert Dialog, or Signal in a Run.
+  Instead: Use Alert Dialog, or Approval in a Run.
   Why: A person has to be able to answer.
 
 ## Stop and say so

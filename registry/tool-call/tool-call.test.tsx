@@ -1,4 +1,4 @@
-// The Tool Call shares a Run with the Track: whoever acts, and wherever, both show the same.
+// The Tool Call shares a Run with the Ring: whoever acts, and wherever, both show the same.
 import { useState } from 'react'
 
 import { createAgent } from '@ui-sdk/react/agent'
@@ -7,16 +7,16 @@ import { expect, test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 
-import { Signal, type SignalPress } from '@/components/ui/signal'
+import { Approval, type ApprovalPress } from '@/components/ui/approval'
 import { ToolCall } from '@/components/ui/tool-call'
-import { Track } from '@/components/ui/track'
-import { act, currentStop, type Action, type Run } from '@/lib/signalbox-run'
+import { Ring } from '@/components/ui/ring'
+import { act, currentStep, type Action, type Run } from '@/lib/signalbox-run'
 
-import { after, arrived, failed, rerouted, trip, waiting } from '../test/trip'
+import { after, finished, failed, switched, trip, waiting } from '../test/trip'
 
 const calls = { dates: 'find_dates', 'book-harbour': 'book_harbour', 'book-garden': 'book_garden' }
 
-/** An app that keeps one Run, with a Track and its Signal above and a chat below. */
+/** An app that keeps one Run, with a Ring and its Approval above and a chat below. */
 function app(first: Run) {
   let run = first
   let show: (run: Run) => void
@@ -26,19 +26,19 @@ function app(first: Run) {
     show(run)
     return outcome.ok ? undefined : outcome.reason
   }
-  const press = (what: SignalPress) => tell(what)
+  const press = (what: ApprovalPress) => tell(what)
   const App = () => {
     const [shown, setShown] = useState(run)
     show = setShown
     return (
       <>
-        <section data-testid="track">
-          <Track run={shown} />
-          <Signal run={shown} onPress={press} />
+        <section data-testid="ring">
+          <Ring run={shown} />
+          <Approval run={shown} onPress={press} />
         </section>
         <section data-testid="chat">
-          {Object.entries(calls).map(([stop, name]) => (
-            <ToolCall key={stop} name={name} run={shown} stop={stop} onPress={press} />
+          {Object.entries(calls).map(([step, name]) => (
+            <ToolCall key={step} name={name} run={shown} step={step} onPress={press} />
           ))}
         </section>
       </>
@@ -48,19 +48,19 @@ function app(first: Run) {
 }
 
 const button = (name: string) => page.getByRole('button', { name, exact: true })
-const onTrack = (stop: string) =>
-  document.querySelector(`[data-stop="${stop}"]`)?.closest('li')?.querySelector('span.inline-flex')?.textContent
+const onRing = (step: string) =>
+  document.querySelector(`[data-step="${step}"]`)?.closest('li')?.querySelector('span.inline-flex')?.textContent
 const inChat = (name: string) =>
   document.querySelector(`[role="group"][aria-label="${name}, Team trip"] span.inline-flex`)?.textContent
-const both = (stop: keyof typeof calls) => [onTrack(stop), inChat(calls[stop])]
+const both = (step: keyof typeof calls) => [onRing(step), inChat(calls[step])]
 
-test('an approval in the chat moves the Track, and the other way round', async () => {
+test('an approval in the chat moves the Ring, and the other way round', async () => {
   const one = app(waiting)
   const { unmount } = await render(<one.App />)
   expect(both('book-harbour')).toEqual(['Needs you', 'Needs you'])
   await button('Approve Harbour Hotel, Team trip, in the chat').click()
   expect(one.now().log.at(-1)).toMatchObject({ by: 'person', what: 'Approved Harbour Hotel' })
-  one.tell({ do: 'start', stop: 'book-harbour' })
+  one.tell({ do: 'start', step: 'book-harbour' })
   await expect.poll(() => both('book-harbour')).toEqual(['Running', 'Running'])
   await unmount()
 
@@ -72,9 +72,9 @@ test('an approval in the chat moves the Track, and the other way round', async (
 
 test.each([
   ['held', after(waiting, { by: 'person', do: 'hold' }), ['Held', 'Another way']],
-  ['rerouted', rerouted, ['Another way', 'Planned']],
+  ['switched', switched, ['Another way', 'Planned']],
   ['failed', failed, ['Failed', 'Another way']],
-  ['arrived', arrived, ['Done', 'Skipped']],
+  ['finished', finished, ['Done', 'Skipped']],
 ])('a %s Run reads the same in both places', async (_, run, words) => {
   const { App } = app(run)
   await render(<App />)
@@ -82,7 +82,7 @@ test.each([
   expect(both('book-garden')).toEqual([words[1], words[1]])
 })
 
-test('an agent can hold from the chat, and is refused when it tries to approve, release or reroute', async () => {
+test('an agent can hold from the chat, and is refused when it tries to approve, release or switch way', async () => {
   const agent = createAgent()
   const { App, now } = app(waiting)
   await render(<App />)
@@ -99,12 +99,12 @@ test('an agent can hold from the chat, and is refused when it tries to approve, 
   expect(now().hold).toMatchObject({ by: 'agent' })
 })
 
-test('focus stays at the Tool Call when its Stop is over', async () => {
+test('focus stays at the Tool Call when its Step is over', async () => {
   const { App, tell } = app(after(waiting, { by: 'person', do: 'approve', ask: 1 }))
   await render(<App />)
-  tell({ do: 'start', stop: 'book-harbour' })
+  tell({ do: 'start', step: 'book-harbour' })
   ;(button('Hold Harbour Hotel, Team trip, in the chat').element() as HTMLElement).focus()
-  tell({ do: 'finish', stop: 'book-harbour' })
+  tell({ do: 'finish', step: 'book-harbour' })
   await expect.element(page.getByRole('group', { name: 'book_harbour, Team trip' })).toHaveFocus()
 })
 
@@ -124,13 +124,13 @@ test('on its own it says what it is given, and has nothing to press', async () =
   await expect.element(page.getByRole('button')).not.toBeInTheDocument()
 })
 
-test('a Stop the Run does not have yet reads as planned', async () => {
-  await render(<ToolCall name="book_train" run={waiting} stop="train" onPress={() => undefined} />)
+test('a Step the Run does not have yet reads as planned', async () => {
+  await render(<ToolCall name="book_train" run={waiting} step="train" onPress={() => undefined} />)
   await expect.element(page.getByText('Planned')).toBeVisible()
 })
 
-test('whatever is done, from the chat, the Track or by the agent, both always show the same Run', async () => {
-  const move = fc.record({ from: fc.constantFrom('track', 'chat', 'bridge', 'work'), pick: fc.nat(20) })
+test('whatever is done, from the chat, the Ring or by the agent, both always show the same Run', async () => {
+  const move = fc.record({ from: fc.constantFrom('ring', 'chat', 'bridge', 'work'), pick: fc.nat(20) })
   const agent = createAgent()
   const seen = new Set<string>()
   await fc.assert(
@@ -143,15 +143,15 @@ test('whatever is done, from the chat, the Track or by the agent, both always sh
         try {
           for (const { from, pick } of moves) {
             const before = now()
-            const stop = currentStop(before)?.id
+            const step = currentStep(before)?.id
             if (from === 'work') {
               const does = [
-                { do: 'ask', stop, question: 'Book it?' },
-                { do: 'start', stop },
-                { do: 'finish', stop },
-                { do: 'finish', stop },
-                { do: 'fail', stop },
-                { do: 'start', stop },
+                { do: 'ask', step, question: 'Book it?' },
+                { do: 'start', step },
+                { do: 'finish', step },
+                { do: 'finish', step },
+                { do: 'fail', step },
+                { do: 'start', step },
               ]
               tell(does[pick % does.length]!)
             } else if (from === 'bridge') {
@@ -172,12 +172,12 @@ test('whatever is done, from the chat, the Track or by the agent, both always sh
             }
             if (now() !== before) seen.add(`${from} ${now().log.at(-1)!.what.split(' ')[0]}`)
             await expect
-              .poll(() => document.querySelector('[data-testid="track"] [role="status"]')?.textContent ?? '')
+              .poll(() => document.querySelector('[data-testid="ring"] [role="status"]')?.textContent ?? '')
               .toContain(now().log.at(-1)?.what ?? '')
             for (const id of Object.keys(calls) as (keyof typeof calls)[]) {
-              const [track, chat] = both(id)
-              expect(track).toBeTruthy()
-              expect(chat).toBe(track)
+              const [ring, chat] = both(id)
+              expect(ring).toBeTruthy()
+              expect(chat).toBe(ring)
             }
           }
         } finally {
@@ -189,9 +189,9 @@ test('whatever is done, from the chat, the Track or by the agent, both always sh
   )
   // The random moves reached what matters, from both places.
   for (const what of [
-    'track Approved',
+    'ring Approved',
     'chat Approved',
-    'track Changed',
+    'ring Changed',
     'chat Changed',
     'chat Released',
     'bridge Held',

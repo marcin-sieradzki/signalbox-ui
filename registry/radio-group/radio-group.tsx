@@ -31,10 +31,10 @@ export function RadioGroup({ options, className, ...props }: RadioGroupProps) {
               'group/radio flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-control bg-panel',
               'transition-colors duration-150 ease-settle motion-reduce:transition-none',
               'outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2',
-              'data-checked:border-clear data-disabled:cursor-not-allowed data-disabled:border-line',
+              'data-checked:border-live data-disabled:cursor-not-allowed data-disabled:border-line',
             )}
           >
-            <RadioIndicator className="size-2.5 rounded-full bg-clear data-disabled:bg-ink-quiet" />
+            <RadioIndicator className="size-2.5 rounded-full bg-live data-disabled:bg-ink-quiet" />
           </Radio>
           {label}
         </label>
