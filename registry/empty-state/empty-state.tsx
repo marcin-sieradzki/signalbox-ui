@@ -21,13 +21,22 @@ export function EmptyState({ title, level = 3, children, action, className }: Em
   const Heading = `h${level}` as const
   return (
     <Stack gap={4} align="center" className={cn('w-full px-4 py-6 text-center font-text text-sm text-ink', className)}>
-      {/* A Track with one Stop that waits for its first Run. */}
-      <svg width="200" height="36" viewBox="0 0 200 36" aria-hidden="true" className="max-w-full">
-        <path d="M0 18H200" strokeWidth="8" strokeDasharray="32 4" className="fill-none stroke-rail" />
-        <path d="M92 4H108V32H92Z" className="fill-panel stroke-ink-quiet stroke-2" />
+      {/* A ring that waits for its first Run. */}
+      <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+        <circle
+          cx="36"
+          cy="36"
+          r="30"
+          pathLength="4"
+          strokeWidth="8"
+          strokeDasharray="0.72 0.28"
+          strokeDashoffset="-0.14"
+          strokeLinecap="round"
+          className="fill-none stroke-rail"
+        />
       </svg>
       <Stack gap={2} align="center">
-        <Heading className="font-display text-xl font-semibold">{title}</Heading>
+        <Heading className="font-display text-xl font-medium">{title}</Heading>
         {children && <div className="max-w-xs text-ink-quiet">{children}</div>}
       </Stack>
       {action}

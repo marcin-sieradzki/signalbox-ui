@@ -22,9 +22,6 @@ Where one Stop is: planned, running, waiting, done, skipped or failed.
 An alternative way through part of a Run, with its own Stops. A Run follows one way at a time.
 _Avoid_: Fork, option
 
-**Train**:
-The marker that shows where a Run is on its Track. It is decoration: the same fact is always in words.
-
 **Ask**:
 What a waiting Stop wants a person to approve, with its own number. When what is asked changes, such as the price, it is a new Ask.
 _Avoid_: Request, prompt
@@ -48,14 +45,14 @@ Sending a Run down another Branch, before any work on the current one has starte
 ## Pieces
 
 **Board**:
-Several Tracks shown together.
+Several Runs shown together, each as a small ring, with the Track, Signal and Log of the one a person looks at.
 
 **Track**:
-One Run drawn as a line of Stops, across or down.
+One Run drawn as a ring with a piece for each Stop, and the same Stops as a list.
 _Avoid_: Timeline, stepper
 
 **Signal**:
-The control and lamp on a waiting Stop: stop while it needs a person, clear once it may go.
+The controls of a Run and the word for its state: stop while it needs a person, clear once it may go.
 
 **Log**:
 The time-ordered list of what the agent and the person did in a Run.

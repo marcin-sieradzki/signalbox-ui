@@ -4,7 +4,12 @@
 @layer base {
   html {
     @apply bg-page font-text text-ink;
+    -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+  }
+  /* Soft light behind what matters most, which is always near the top of the page. */
+  body {
+    background: radial-gradient(60rem 50rem at 50% 46rem, var(--glow), transparent) no-repeat;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

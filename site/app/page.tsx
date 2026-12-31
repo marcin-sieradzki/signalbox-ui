@@ -25,34 +25,26 @@ export default function Home() {
   return (
     <>
       <main id="content">
-        <Stack
-          direction={{ base: 'down', lg: 'across' }}
-          gap={{ base: 6, lg: 16 }}
-          align="end"
-          justify="between"
-          className={`pt-8 pb-10 ${wide}`}
-        >
-          <h1 className="w-full max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
+        <Stack gap={6} align="center" className={`pt-14 pb-14 text-center sm:pt-20 ${wide}`}>
+          <h1 className="max-w-3xl font-display text-5xl font-medium tracking-display text-balance sm:text-6xl">
             The agent-first design system.
           </h1>
-          <Stack gap={4} className="w-full max-w-md">
-            <p className="text-balance text-ink-quiet">
-              Agents build with it, agents operate it, and people stay in control.
-            </p>
-            <Stack direction="across" gap={3} wrap>
-              <CopyButton
-                text={prompt}
-                label="Copy prompt"
-                what="that installs it with your coding agent"
-                kind="action"
-              />
-              <NavLink
-                href="/docs/button"
-                className="justify-center border border-control px-4 text-sm font-semibold hover:border-ink"
-              >
-                See components
-              </NavLink>
-            </Stack>
+          <p className="max-w-xl text-xl text-balance text-ink-quiet">
+            Agents build with it, agents operate it, and people stay in control.
+          </p>
+          <Stack direction="across" gap={3} justify="center" wrap>
+            <CopyButton
+              text={prompt}
+              label="Copy prompt"
+              what="that installs it with your coding agent"
+              kind="action"
+            />
+            <NavLink
+              href="/docs/button"
+              className="justify-center border border-line bg-raised px-5 text-sm font-medium shadow-raised hover:bg-well"
+            >
+              See components
+            </NavLink>
           </Stack>
         </Stack>
 
@@ -76,7 +68,7 @@ export default function Home() {
                 direction="across"
                 gap={3}
                 align="center"
-                className="max-w-xl rounded-control bg-well py-1.5 pr-1.5 pl-4"
+                className="max-w-xl rounded-panel border border-line bg-panel py-2 pr-2 pl-5"
               >
                 <code className="min-w-0 flex-1 font-code text-sm wrap-anywhere">{skill}</code>
                 <CopyButton text={skill} label="Copy" what="the command that installs the skill" />
@@ -87,7 +79,7 @@ export default function Home() {
               tabIndex={0}
               role="group"
               aria-label="Code of a Board"
-              className="w-full min-w-0 overflow-x-auto rounded-control bg-well p-5 outline-ink focus-visible:outline-2 focus-visible:-outline-offset-2 lg:flex-1"
+              className="w-full min-w-0 overflow-x-auto rounded-panel border border-line bg-panel p-6 shadow-raised outline-ink focus-visible:outline-2 focus-visible:-outline-offset-2 lg:flex-1"
             >
               <pre className="font-code text-sm">
                 <code className="font-code">{code}</code>

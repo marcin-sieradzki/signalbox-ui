@@ -24,13 +24,13 @@ export const dialogLook = {
     'data-ending-style:opacity-0 data-starting-style:opacity-0',
   ),
   panel: cn(
-    'fixed inset-4 m-auto h-fit w-auto max-w-md overflow-y-auto rounded-panel border border-line bg-panel p-6 shadow-panel',
+    'fixed inset-4 m-auto h-fit w-auto max-w-md overflow-y-auto rounded-panel border border-line bg-raised p-6 shadow-panel',
     'font-text text-sm text-ink outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
     'transition-all duration-300 ease-settle motion-reduce:transition-none',
     'data-starting-style:translate-y-4 data-starting-style:opacity-0',
     'data-ending-style:translate-y-2 data-ending-style:opacity-0 data-ending-style:duration-150',
   ),
-  title: 'font-display text-xl font-semibold wrap-anywhere',
+  title: 'font-display text-xl font-medium wrap-anywhere',
   /** Leaves room for the keyboard of a phone. */
   height: { maxHeight: 'calc(var(--visual-viewport-height, 100dvh) - 2rem)' },
 }

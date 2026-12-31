@@ -83,7 +83,7 @@ export function Select({
             <Fragment key={item.label}>
               {index > 0 && <SelectSeparator className="my-1 h-0.5 bg-line" />}
               <SelectGroup>
-                <SelectGroupLabel className="px-3 py-2 text-xs font-semibold text-ink-quiet">
+                <SelectGroupLabel className="px-3 py-2 text-xs font-medium text-ink-quiet">
                   {item.label}
                 </SelectGroupLabel>
                 {item.items.map((one) => (
@@ -122,7 +122,7 @@ export const asData = <T extends Choice>(items: (T | { label: string; items: T[]
 
 /** The box that Select, Combobox and Date Picker open from. The same as an Input. */
 export const controlLook = cn(
-  'min-h-11 w-full min-w-0 rounded-control border border-control bg-panel px-3 font-text text-sm font-medium text-ink',
+  'min-h-11 w-full min-w-0 rounded-control border border-control bg-panel px-4 font-text text-sm font-medium text-ink',
   'hover:border-ink data-open:border-ink data-invalid:border-stop',
   'transition-colors duration-150 ease-settle motion-reduce:transition-none',
   'outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',

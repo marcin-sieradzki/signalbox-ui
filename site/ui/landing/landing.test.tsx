@@ -30,7 +30,7 @@ test('approved in the chat, it goes on to the end on the Board', async () => {
 }, 12_000)
 
 test('rerouted on the Board, the chat asks about the other hotel', async () => {
-  await button('Reroute to Garden Hotel, Team trip').click()
+  await button('Use Garden Hotel, Team trip').click()
   await expect.element(chat().getByText('Book Garden Hotel for three nights?')).toBeVisible()
   await expect.element(chat().getByText('€164 a night, 12 minutes further by metro')).toBeVisible()
 })
@@ -60,6 +60,10 @@ test('run again, the agent reads its limits from the page and books without aski
 }, 20_000)
 
 test('nothing moves by itself for someone who asked for less motion, until they play it', async () => {
+  // The Board draws the Stops of the Run that is chosen.
+  await board()
+    .getByRole('button', { name: /^Weekly report/ })
+    .click()
   const working = () => board().getByRole('group', { name: 'Weekly report' }).element().textContent
   const before = working()
   await expect.element(button('Play the runs')).toBeVisible()

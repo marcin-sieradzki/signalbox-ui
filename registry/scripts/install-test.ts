@@ -10,7 +10,7 @@ import tailwind from '@tailwindcss/vite'
 import { chromium } from 'playwright'
 import { build, preview } from 'vite'
 
-import { colors } from '../base/tokens.ts'
+import { colors, shared } from '../base/tokens.ts'
 import { everything, root, run, serveRegistry } from './served.ts'
 
 const kit = JSON.parse(await readFile(join(import.meta.dirname, '../../kit/package.json'), 'utf8')) as {
@@ -105,9 +105,9 @@ async function emptyApp() {
     })
     const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(colors.action[theme].slice(at, at + 2), 16))
     assert.equal(look.color, `rgb(${r}, ${g}, ${b})`)
-    assert.equal(look.radius, '3px')
+    assert.equal(look.radius, shared['radius-control'])
     assert.equal(look.height, '44px')
-    assert.match(look.font, /^"?Schibsted Grotesk Variable/)
+    assert.match(look.font, /^"?Geist Variable/)
   }
   await site.close()
   console.log('An empty app: Button type-checks and has its look in both themes')

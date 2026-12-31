@@ -22,9 +22,8 @@ export default {
   dependencies: [
     `@ui-sdk/core@${uiSdk}`,
     `@ui-sdk/react@${uiSdk}`,
-    '@fontsource-variable/familjen-grotesk',
-    '@fontsource-variable/jetbrains-mono',
-    '@fontsource-variable/schibsted-grotesk',
+    '@fontsource-variable/geist',
+    '@fontsource-variable/geist-mono',
     'clsx',
     'tailwind-merge',
   ],
@@ -36,9 +35,9 @@ export default {
   css: {
     // Inside Tailwind's base layer, so every class wins over it wherever the CLI puts the import.
     '@import "@ui-sdk/core/layer.css" layer(base)': {},
-    '@import "@fontsource-variable/familjen-grotesk"': {},
-    '@import "@fontsource-variable/jetbrains-mono"': {},
-    '@import "@fontsource-variable/schibsted-grotesk"': {},
+    '@import "@fontsource-variable/geist"': {},
+    '@import "@fontsource-variable/geist-mono"': {},
+    '@keyframes breathe': { '50%': { opacity: '0.45' } },
     '@keyframes sweep': { from: { translate: '-100% 0' }, to: { translate: '300% 0' } },
   },
 } satisfies Entry

@@ -42,7 +42,7 @@ export function Log({ run, newest, by, person = 'You', className, ...props }: Lo
       {entries.map((entry) => (
         <li key={entry.number} className="flex gap-4 py-1">
           <span className="shrink-0 font-code text-ink-quiet">{entry.at}</span>
-          <span className={cn('w-14 shrink-0', entry.by === 'agent' ? 'text-ink-quiet' : 'font-semibold')}>
+          <span className={cn('w-14 shrink-0', entry.by === 'agent' ? 'text-ink-quiet' : 'font-medium')}>
             {entry.by === 'agent' ? 'Agent' : person}
           </span>
           <span className="min-w-0 wrap-anywhere">{entry.what}</span>

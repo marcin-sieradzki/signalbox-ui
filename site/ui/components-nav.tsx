@@ -13,7 +13,7 @@ export function ComponentsNav({ pages, current }: { pages: Page[]; current: stri
   const groups = Map.groupBy(pages, (page) => page.group)
   const list = [...groups].map(([group, inGroup]) => (
     <section key={group} aria-label={group}>
-      <p className="px-3 pb-1.5 text-sm font-semibold text-ink-quiet">{group}</p>
+      <p className="px-4 pb-1.5 text-sm font-medium text-ink-quiet">{group}</p>
       <ul>
         {inGroup.map(({ name, title }) => (
           <li key={name}>
@@ -21,8 +21,8 @@ export function ComponentsNav({ pages, current }: { pages: Page[]; current: stri
               href={`/docs/${name}`}
               current={name === current ? 'page' : undefined}
               className={cn(
-                'w-full border-l-3 border-transparent px-3 text-sm lg:min-h-9',
-                name === current && 'border-action-edge bg-well font-semibold',
+                'w-full px-4 text-sm lg:min-h-9',
+                name === current && 'bg-raised font-medium shadow-raised',
               )}
             >
               {title}
@@ -35,7 +35,7 @@ export function ComponentsNav({ pages, current }: { pages: Page[]; current: stri
   return (
     <>
       <Collapsible className="border-b border-line bg-panel lg:hidden">
-        <CollapsibleTrigger className="group flex min-h-12 w-full cursor-pointer items-center justify-between px-5 font-semibold outline-ink focus-visible:outline-2">
+        <CollapsibleTrigger className="group flex min-h-12 w-full cursor-pointer items-center justify-between px-5 font-medium outline-ink focus-visible:outline-2">
           All components
           <svg
             width="14"

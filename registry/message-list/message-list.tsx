@@ -72,7 +72,9 @@ export function MessageList({ label, messages, replying = false, className }: Me
                 className={cn(
                   'max-w-full wrap-anywhere',
                   typeof content === 'string' && 'whitespace-pre-line',
-                  from === 'person' ? 'ms-12 self-end rounded-control bg-well px-3.5 py-2.5' : 'self-start sm:me-12',
+                  from === 'person'
+                    ? 'ms-12 self-end rounded-control bg-strong px-4 py-2.5 text-on-strong'
+                    : 'self-start sm:me-12',
                   !first.has(id) &&
                     'transition-all duration-300 ease-settle motion-reduce:transition-none starting:translate-y-2 starting:opacity-0',
                 )}
@@ -95,7 +97,7 @@ export function MessageList({ label, messages, replying = false, className }: Me
       </ScrollAreaScrollbar>
       <ScrollAreaScrollToEnd
         render={
-          <Button className="absolute inset-x-0 bottom-3 mx-auto w-fit bg-panel opacity-0 shadow-panel transition-all data-visible:opacity-100">
+          <Button className="absolute inset-x-0 bottom-3 mx-auto w-fit bg-raised opacity-0 shadow-panel transition-all data-visible:opacity-100">
             To the newest
           </Button>
         }

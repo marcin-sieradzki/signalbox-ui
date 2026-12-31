@@ -17,7 +17,7 @@ Several Runs together, with the controls and the Log of the one a person is look
   Why: What needs a person is easier to find among few.
 - Give it the full width of the page.
   Id: board/full-width
-  Why: Tracks across need it. Between a phone and a wide screen they scroll inside the Board.
+  Why: The names of the Stops then stand around the ring. With less room they go under it.
 
 ## Don't
 

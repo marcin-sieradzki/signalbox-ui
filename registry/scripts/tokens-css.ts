@@ -16,9 +16,8 @@ const theme = (name: 'light' | 'dark') =>
 const css = `/* Made by registry/scripts/tokens-css.ts from tokens.ts. Change that file, then run \`npm run tokens\`. */
 @import 'tailwindcss';
 @import '@ui-sdk/core/layer.css' layer(base);
-@import '@fontsource-variable/familjen-grotesk';
-@import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 @theme {
   --*: initial;
@@ -28,6 +27,11 @@ ${lines(shared)}
   @keyframes spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.45;
     }
   }
   @keyframes sweep {

@@ -1,6 +1,6 @@
 # Track
 
-One Run drawn as a line of Stops, across or down.
+One Run drawn as a ring with a piece for each Stop, and the same Stops as a list.
 
 ## Use it for
 
@@ -15,12 +15,15 @@ One Run drawn as a line of Stops, across or down.
 - Change the Run only with `act`, and show the reason when it refuses.
   Id: track/change-with-act
   Why: `act` holds the rules, such as that nothing starts without its Approve.
-- Go down on a phone and across on a wide screen: `direction={{ base: 'down', sm: 'across' }}`.
-  Id: track/down-on-phone
-  Why: Names need room, and a phone has it only downwards.
-- Keep a Run across to about six Stops, with short names.
-  Id: track/six-stops-at-most
-  Why: Each Stop gets an equal share of the width.
+- Put the Run's Signal in the middle: `<Track run={run}><Signal run={run} align="center" … /></Track>`.
+  Id: track/signal-in-the-middle
+  Why: The question then stands where the Run is, and nobody has to look for the buttons.
+- Leave the middle empty where a person only looks, such as in a side panel.
+  Id: track/empty-middle-to-look
+  Why: The ring is then small and says how many Stops are done.
+- Give a Run at most about twelve Stops, with short names.
+  Id: track/twelve-stops-at-most
+  Why: Each Stop gets an equal piece of the ring. Up to six stand around it, and more go in a list.
 
 ## Don't
 
@@ -31,10 +34,10 @@ One Run drawn as a line of Stops, across or down.
 - Don't use it for how far along one step is.
   Id: track/no-single-step
   Instead: Use Progress, once it is there.
-  Why: The Train says which Stop the Run is at, not how much of it is done.
-- Don't move the Train ahead to make the work look fast.
+  Why: A piece of the ring says that its Stop is at work, not how much of it is done.
+- Don't light up a piece early to make the work look fast.
   Id: track/no-fake-progress
-  Instead: Move it when the agent reports.
+  Instead: Start and finish a Stop when the agent reports it.
   Why: People decide by what they see here.
 
 ## Stop and say so

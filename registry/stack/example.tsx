@@ -17,7 +17,7 @@ export function TwoSpaces() {
   return (
     <Stack gap={6}>
       <Stack gap={1}>
-        <p className="font-text font-semibold text-ink">Book Harbour Hotel?</p>
+        <p className="font-text font-medium text-ink">Book Harbour Hotel?</p>
         <p className="font-text text-sm text-ink-quiet">€182 a night, free cancellation until 4 March</p>
       </Stack>
       <Stack direction="across" gap={3} wrap>

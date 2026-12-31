@@ -29,7 +29,7 @@ export function ReasoningView({
       onOpenChange={(open) => onOpenChange?.(open)}
       className={cn('min-w-0 font-text text-sm text-ink-quiet', className)}
     >
-      <CollapsibleTrigger className="group/trigger inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control text-left font-semibold outline-ink transition-colors duration-150 ease-settle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none">
+      <CollapsibleTrigger className="group/trigger inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control text-left font-medium outline-ink transition-colors duration-150 ease-settle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none">
         <svg
           width="12"
           height="12"

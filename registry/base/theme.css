@@ -1,9 +1,8 @@
 /* Made by registry/scripts/tokens-css.ts from tokens.ts. Change that file, then run `npm run tokens`. */
 @import 'tailwindcss';
 @import '@ui-sdk/core/layer.css' layer(base);
-@import '@fontsource-variable/familjen-grotesk';
-@import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 @theme {
   --*: initial;
@@ -46,30 +45,47 @@
   --text-4xl--line-height: calc(2.5 / 2.25);
   --text-5xl: 3rem;
   --text-5xl--line-height: 1;
-  --tracking-tight: -0.025em;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
   --container-xs: 20rem;
   --container-sm: 24rem;
   --container-md: 28rem;
   --container-xl: 36rem;
+  --container-2xl: 42rem;
   --container-3xl: 48rem;
+  --container-5xl: 64rem;
+  --container-7xl: 80rem;
   --breakpoint-sm: 40rem;
   --breakpoint-lg: 64rem;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --animate-spin: spin 1s linear infinite;
-  --radius-control: 3px;
-  --radius-panel: 4px;
-  --shadow-panel: 0 12px 32px rgb(0 0 0 / 0.28);
-  --font-text: 'Schibsted Grotesk Variable', system-ui, sans-serif;
-  --font-display: 'Familjen Grotesk Variable', 'Schibsted Grotesk Variable', sans-serif;
-  --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-check: 7px;
+  --radius-control: 22px;
+  --radius-panel: 28px;
+  --shadow-raised: inset 0 1px 0 var(--lit), 0 8px 20px -14px rgb(0 0 0 / 0.5);
+  --shadow-panel: inset 0 1px 0 var(--lit), 0 24px 56px -16px rgb(0 0 0 / 0.45);
+  --shadow-action: 0 8px 28px -10px var(--action);
+  --shadow-clear: 0 0 20px -4px var(--clear-glow);
+  --font-text: 'Geist Variable', system-ui, sans-serif;
+  --font-display: 'Geist Variable', system-ui, sans-serif;
+  --font-code: 'Geist Mono Variable', ui-monospace, monospace;
+  --tracking-display: -0.045em;
+  --drop-shadow-stop: 0 0 14px var(--stop-glow);
+  --drop-shadow-clear: 0 0 14px var(--clear-glow);
+  --animate-breathe: breathe 1.8s ease-in-out infinite;
   --animate-sweep: sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   @keyframes spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.45;
     }
   }
   @keyframes sweep {
@@ -84,12 +100,15 @@
 
 @theme inline {
   --color-page: var(--page);
+  --color-glow: var(--glow);
   --color-panel: var(--panel);
+  --color-raised: var(--raised);
   --color-well: var(--well);
   --color-ink: var(--ink);
   --color-ink-quiet: var(--ink-quiet);
   --color-line: var(--line);
   --color-control: var(--control);
+  --color-lit: var(--lit);
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-action-edge: var(--action-edge);
@@ -99,50 +118,65 @@
   --color-on-strong: var(--on-strong);
   --color-rail: var(--rail);
   --color-stop: var(--stop);
-  --color-scrim: var(--scrim);
+  --color-stop-glow: var(--stop-glow);
   --color-clear: var(--clear);
+  --color-clear-glow: var(--clear-glow);
+  --color-on-clear: var(--on-clear);
+  --color-scrim: var(--scrim);
 }
 
 :root {
   color-scheme: light;
-  --page: #D6DDD8;
-  --panel: #E6EBE7;
-  --well: #C7D0CA;
-  --ink: #0D1315;
-  --ink-quiet: #36423F;
-  --line: rgb(13 19 21 / 0.18);
-  --control: rgb(13 19 21 / 0.58);
-  --action: #F5B21F;
-  --action-hover: #FFC03A;
-  --action-edge: #6B4A00;
-  --on-action: #0D1315;
-  --strong: #0D1315;
-  --strong-hover: #2B3538;
-  --on-strong: #E6EBE7;
-  --rail: #A3AEA8;
-  --stop: #9C1C14;
-  --scrim: rgb(13 19 21 / 0.5);
-  --clear: #005E38;
+  --page: #E4E8EE;
+  --glow: #FFFFFF;
+  --panel: #F6F8FA;
+  --raised: #FFFFFF;
+  --well: #D9DFE7;
+  --ink: #12151B;
+  --ink-quiet: #4A5260;
+  --line: rgb(18 21 27 / 0.12);
+  --control: rgb(18 21 27 / 0.56);
+  --lit: rgb(255 255 255 / 1);
+  --action: #12151B;
+  --action-hover: #2F3642;
+  --action-edge: #12151B;
+  --on-action: #FFFFFF;
+  --strong: #12151B;
+  --strong-hover: #2F3642;
+  --on-strong: #FFFFFF;
+  --rail: #C2CAD5;
+  --stop: #B3154F;
+  --stop-glow: rgb(179 21 79 / 0.3);
+  --clear: #0A5CAB;
+  --clear-glow: rgb(10 92 171 / 0.3);
+  --on-clear: #FFFFFF;
+  --scrim: rgb(18 21 27 / 0.4);
 }
 
 .dark {
   color-scheme: dark;
-  --page: #05080A;
-  --panel: #0B1114;
-  --well: #141C20;
-  --ink: #E9F0EE;
-  --ink-quiet: #A3B0B3;
-  --line: rgb(200 225 225 / 0.13);
-  --control: rgb(200 225 225 / 0.42);
-  --action: #FFC53D;
-  --action-hover: #FFD36B;
-  --action-edge: #FFC53D;
-  --on-action: #05080A;
-  --strong: #E9F0EE;
+  --page: #101216;
+  --glow: #2A3240;
+  --panel: #1B1E24;
+  --raised: #2A2E36;
+  --well: #30353E;
+  --ink: #F4F6FA;
+  --ink-quiet: #A9B0BD;
+  --line: rgb(255 255 255 / 0.13);
+  --control: rgb(255 255 255 / 0.45);
+  --lit: rgb(255 255 255 / 0.16);
+  --action: #F4F6FA;
+  --action-hover: #FFFFFF;
+  --action-edge: #F4F6FA;
+  --on-action: #101216;
+  --strong: #F4F6FA;
   --strong-hover: #FFFFFF;
-  --on-strong: #05080A;
-  --rail: #263238;
-  --stop: #FF7A6B;
-  --scrim: rgb(0 0 0 / 0.7);
-  --clear: #4BE39A;
+  --on-strong: #101216;
+  --rail: #3A404B;
+  --stop: #FF8FB4;
+  --stop-glow: rgb(255 143 180 / 0.75);
+  --clear: #8CCBFF;
+  --clear-glow: rgb(140 203 255 / 0.7);
+  --on-clear: #101216;
+  --scrim: rgb(0 0 0 / 0.65);
 }

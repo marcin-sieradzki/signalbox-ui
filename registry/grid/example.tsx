@@ -7,10 +7,7 @@ export function Cards() {
   return (
     <Grid render={<ul />} columns={{ base: 1, sm: 2, lg: 3 }} gap={3} className="w-full">
       {stops.map((stop) => (
-        <li
-          key={stop}
-          className="rounded-panel border border-line bg-panel p-4 font-text text-sm font-semibold text-ink"
-        >
+        <li key={stop} className="rounded-panel border border-line bg-panel p-4 font-text text-sm font-medium text-ink">
           {stop}
         </li>
       ))}

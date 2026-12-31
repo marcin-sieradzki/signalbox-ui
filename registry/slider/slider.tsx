@@ -33,14 +33,14 @@ export function Slider({ children, help, error, className, ...props }: SliderPro
       <UiSdkSlider thumbAlignment="edge" {...props}>
         <span className="flex justify-between gap-4">
           <FieldName>{children}</FieldName>
-          <SliderValue className="font-code font-semibold" />
+          <SliderValue className="font-code font-medium" />
         </span>
         <SliderControl className="group/slider flex h-11 cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed">
-          <SliderTrack className="relative h-1 w-full rounded-full bg-control group-data-disabled/slider:bg-line">
-            <SliderIndicator className="h-full rounded-full bg-strong group-data-disabled/slider:bg-ink-quiet" />
+          <SliderTrack className="relative h-2 w-full rounded-full bg-rail group-data-disabled/slider:bg-line">
+            <SliderIndicator className="h-full rounded-full bg-clear group-data-disabled/slider:bg-ink-quiet" />
             <SliderThumb
               className={cn(
-                'size-5 rounded-full border-3 border-panel bg-strong outline-ink group-data-disabled/slider:bg-ink-quiet',
+                'size-6 rounded-full border-3 border-panel bg-strong outline-ink group-data-disabled/slider:bg-ink-quiet',
                 'transition-transform duration-150 ease-settle motion-reduce:transition-none data-dragging:scale-110',
                 'has-focus-visible:outline-2 has-focus-visible:outline-offset-1',
               )}

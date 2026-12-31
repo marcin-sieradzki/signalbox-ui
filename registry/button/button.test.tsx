@@ -82,5 +82,5 @@ test('is tall enough to press with a thumb', async () => {
 
 test('a class from outside replaces ours', async () => {
   await render(<Button className="rounded-panel">Hold</Button>)
-  await expect.element(button('Hold')).toHaveStyle({ borderRadius: '4px' })
+  await expect.element(button('Hold')).toHaveStyle({ borderRadius: '28px' })
 })

@@ -159,7 +159,7 @@ describe('every rule has a sample it finds and one it leaves alone', () => {
 test('names the right component', () => {
   expect(message('<input type="checkbox" />')).toContain('Use Checkbox.')
   expect(message('<input type="email" />')).toContain('Use Input.')
-  expect(message('<p style={{ color: "#05080A" }} />')).toContain('`page`')
+  expect(message('<p style={{ color: "#101216" }} />')).toContain('`page`')
 })
 
 test('leaves alone what it can not be sure of', () => {

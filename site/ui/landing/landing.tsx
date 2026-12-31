@@ -43,17 +43,12 @@ export function Landing() {
   }
   return (
     <>
-      <Board
-        runs={[runs.report, runs.trip, runs.refund]}
-        onPress={press}
-        label="Agents at work"
-        className="rounded-none border-x-0"
-      />
+      <Board runs={[runs.report, runs.trip, runs.refund]} onPress={press} label="Agents at work" className={wide} />
       <Stack
         direction={{ base: 'down', sm: 'across' }}
         gap={3}
         justify="between"
-        className={`border-b border-line py-3 sm:items-center text-sm ${wide}`}
+        className={`pt-10 text-sm sm:items-center ${wide}`}
       >
         <p className="max-w-xl text-ink-quiet">
           These agents follow a script, and no model is called. They read your limits and press buttons here through UI
@@ -74,13 +69,16 @@ export function Landing() {
               One run, on the board and in chat
             </h2>
             <p className="max-w-xl text-ink-quiet">
-              Approve here and the train above moves. The chat and the board are two views of the same run.
+              Approve here and the ring above moves on. The chat and the board are two views of the same run.
             </p>
             <p className="max-w-xl text-ink-quiet">
               Then ask the agent to approve its own booking. It presses the same button as you, and the page says no.
             </p>
           </Stack>
-          <Stack gap={4} className="min-w-0 rounded-panel border border-line bg-panel p-4 sm:p-6 lg:flex-2">
+          <Stack
+            gap={4}
+            className="min-w-0 rounded-panel border border-line bg-panel p-4 shadow-raised sm:p-6 lg:flex-2"
+          >
             <MessageList
               label="Chat about Team trip"
               className="h-auto"
@@ -101,7 +99,7 @@ export function Landing() {
       <section id="controls" aria-labelledby="controls-title" className={`pt-24 ${wide}`}>
         <Stack gap={8}>
           <h2 id="controls-title" className={heading}>
-            Controls with the feel of a good switch
+            Soft light, clear edges
           </h2>
           <Grid columns={{ base: 1, lg: 3 }} gap={6}>
             <Card title="Runs by day">

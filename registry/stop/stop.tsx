@@ -40,7 +40,7 @@ export function readStop(run: Run, stop: RunStop): { stop: RunStop; word: string
 export function Stop({ stop, word, hideName, className, ...props }: StopProps) {
   return (
     <span className={cn('block font-text text-sm text-ink', className)} {...props}>
-      {!hideName && <span className="block font-semibold">{stop.name}</span>}
+      {!hideName && <span className="block font-medium">{stop.name}</span>}
       <span className="inline-flex items-center gap-1.5 text-ink-quiet">
         <StatusShape status={stop.state} />
         {word ?? stateWords[stop.state]}

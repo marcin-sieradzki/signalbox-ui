@@ -58,8 +58,8 @@ export function ToolCall({
       )}
     >
       <Stack direction="across" gap={3} justify="between" wrap className="bg-well px-4 py-3">
-        <span className="font-code font-semibold wrap-anywhere">{name}</span>
-        <span className="inline-flex items-center gap-2 font-semibold">
+        <span className="font-code font-medium wrap-anywhere">{name}</span>
+        <span className="inline-flex items-center gap-2 font-medium">
           <StatusShape status={shown.stop.state} />
           {shown.word}
         </span>

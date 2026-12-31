@@ -47,7 +47,7 @@ export function Accordion({ label, sections, level = 3, className, ...props }: A
           <AccordionHeader render={<Heading />}>
             <AccordionTrigger
               className={cn(
-                'group/trigger flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 py-3 text-left font-semibold',
+                'group/trigger flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 py-3 text-left font-medium',
                 'rounded-control outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
                 'data-disabled:cursor-not-allowed data-disabled:text-ink-quiet',
               )}

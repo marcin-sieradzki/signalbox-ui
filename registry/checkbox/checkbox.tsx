@@ -25,10 +25,10 @@ export function Checkbox({ children, help, error, className, ...props }: Checkbo
       <UiSdkCheckbox
         className={cn(
           // The square is small, so what can be pressed reaches past it.
-          'relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-control border border-control bg-panel after:absolute after:-inset-3.5',
+          'relative flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-check border border-control bg-panel after:absolute after:-inset-3.5',
           'transition-colors duration-150 ease-settle motion-reduce:transition-none',
           'outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2',
-          'data-checked:border-strong data-checked:bg-strong data-indeterminate:border-strong data-indeterminate:bg-strong',
+          'data-checked:border-clear data-checked:bg-clear data-indeterminate:border-clear data-indeterminate:bg-clear',
           'data-invalid:border-stop',
           'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-well',
         )}
@@ -39,7 +39,7 @@ export function Checkbox({ children, help, error, className, ...props }: Checkbo
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <path
                 d={indeterminate ? 'M2.5 7H11.5' : 'M2.5 7.5L5.5 10.5L11.5 3.5'}
-                className={cn('fill-none stroke-2', disabled ? 'stroke-ink-quiet' : 'stroke-on-strong')}
+                className={cn('fill-none stroke-2', disabled ? 'stroke-ink-quiet' : 'stroke-on-clear')}
               />
             </svg>
           )}
