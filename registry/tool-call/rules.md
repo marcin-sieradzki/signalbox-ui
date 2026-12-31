@@ -1,6 +1,6 @@
 # Tool Call
 
-One thing the agent does with a tool, shown in a chat. It can share a Run with a Track.
+One thing the agent does with a tool, shown in a chat. It can share a Run with a Ring.
 
 ## Use it for
 
@@ -9,10 +9,10 @@ One thing the agent does with a tool, shown in a chat. It can share a Run with a
 
 ## Do
 
-- Keep the Run in one place, and give the same Run and the same `onPress` to the Tool Call and to the Signal beside the Track.
+- Keep the Run in one place, and give the same Run and the same `onPress` to the Tool Call and to the Approval beside the Ring.
   Id: tool-call/one-run-one-press
-  Why: An approval in the chat then moves the Track, and the other way round. Two copies would soon disagree.
-- Give it a Run when a person has to approve, even if the Run has one Stop.
+  Why: An approval in the chat then moves the Ring, and the other way round. Two copies would soon disagree.
+- Give it a Run when a person has to approve, even if the Run has one Step.
   Id: tool-call/run-for-approval
   Why: The approval then names the question it answers, and an agent is refused when it tries to press it.
 - Pass the whole `input`, as the tool gets it.
@@ -31,7 +31,7 @@ One thing the agent does with a tool, shown in a chat. It can share a Run with a
 - Don't put an Approve button of your own beside it.
   Id: tool-call/no-own-approve
   Instead: Give it a Run.
-  Why: A plain button can be pressed by an agent, and the Track would not know.
+  Why: A plain button can be pressed by an agent, and the Ring would not know.
 - Don't show every small step an agent takes.
   Id: tool-call/no-every-step
   Instead: Show those that change something. The rest belongs in a Log.

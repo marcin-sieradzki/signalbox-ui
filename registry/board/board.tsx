@@ -4,18 +4,18 @@ import { useState, type HTMLAttributes } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Log } from '@/components/ui/log'
-import { Signal, type SignalPress } from '@/components/ui/signal'
+import { Approval, type ApprovalPress } from '@/components/ui/approval'
 import { Stack } from '@/components/ui/stack'
-import { Stop } from '@/components/ui/stop'
-import { Ring, Track } from '@/components/ui/track'
+import { Step } from '@/components/ui/step'
+import { MiniRing, Ring } from '@/components/ui/ring'
 import { cn } from '@/lib/signalbox'
-import { runState, type Run, type RunState, type Stop as RunStop } from '@/lib/signalbox-run'
+import { runState, type Run, type RunState, type Step as RunStep } from '@/lib/signalbox-run'
 
 export type BoardProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className' | 'children' | 'onPress'> & {
   /** The Runs to show, in an order that stays the same while they move. */
   runs: Run[]
-  /** Gets each press and the Run it is for. As with Signal, return the reason if it is refused. */
-  onPress: (press: SignalPress, run: Run) => string | undefined | Promise<string | undefined>
+  /** Gets each press and the Run it is for. As with Approval, return the reason if it is refused. */
+  onPress: (press: ApprovalPress, run: Run) => string | undefined | Promise<string | undefined>
   /** What the Runs are, for a screen reader. */
   label?: string
   /** What the Log calls the person. */
@@ -55,7 +55,7 @@ export function Board({ runs, onPress, label = 'Runs', person, className, ...pro
                   )}
                 >
                   <span className="flex min-w-0 flex-col gap-3 @xl:flex-row @xl:items-center">
-                    <Ring run={one} className="size-12 shrink-0" />
+                    <MiniRing run={one} className="size-12 shrink-0" />
                     <RunLine run={one} />
                   </span>
                 </Button>
@@ -65,9 +65,9 @@ export function Board({ runs, onPress, label = 'Runs', person, className, ...pro
         </Stack>
         {run && (
           <>
-            <Track key={run.id} run={run}>
-              <Signal run={run} align="center" onPress={(press) => onPress(press, run)} />
-            </Track>
+            <Ring key={run.id} run={run}>
+              <Approval run={run} align="center" onPress={(press) => onPress(press, run)} />
+            </Ring>
             <Stack className="mx-auto w-full max-w-xl">
               <Log run={run} newest={4} person={person} />
             </Stack>
@@ -78,15 +78,15 @@ export function Board({ runs, onPress, label = 'Runs', person, className, ...pro
   )
 }
 
-const looks: Record<RunState, { state: RunStop['state']; word?: string }> = {
+const looks: Record<RunState, { state: RunStep['state']; word?: string }> = {
   running: { state: 'running' },
   waiting: { state: 'waiting' },
   held: { state: 'waiting', word: 'Held' },
-  arrived: { state: 'done', word: 'Arrived' },
+  finished: { state: 'done', word: 'Finished' },
   failed: { state: 'failed' },
 }
 
 function RunLine({ run }: { run: Run }) {
   const { state, word } = looks[runState(run)]
-  return <Stop stop={{ name: run.name, state }} word={word} className="min-w-0 wrap-anywhere" />
+  return <Step step={{ name: run.name, state }} word={word} className="min-w-0 wrap-anywhere" />
 }

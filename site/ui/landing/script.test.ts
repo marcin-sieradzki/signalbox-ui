@@ -1,7 +1,7 @@
 import * as fc from 'fast-check'
 import { expect, test } from 'vitest'
 
-import { act, currentStop, runState, stopsOnTheWay, waysToReroute, type Action, type Run } from '@/lib/signalbox-run'
+import { act, currentStep, runState, stepsOnTheWay, waysToSwitch, type Action, type Run } from '@/lib/signalbox-run'
 
 import { choose, hotels, newTrip, nextMove, opening, timeAfter, type Hotel, type Limits } from './script'
 
@@ -21,11 +21,11 @@ function work(run: Run, given: Limits): Run {
     if (!outcome.ok) throw new Error(`The agent was refused: ${outcome.reason}`)
     run = outcome.run
   }
-  throw new Error('The agent never stops')
+  throw new Error('The agent never steps')
 }
 
 test('whatever a person presses and whenever, the agent is never refused, and the trip can always arrive', () => {
-  const press = fc.constantFrom('approve', 'hold', 'release', 'reroute', 'work', 'step')
+  const press = fc.constantFrom('approve', 'hold', 'release', 'switch-way', 'work', 'step')
   fc.assert(
     fc.property(limits, fc.array(press, { maxLength: 30 }), (given, presses) => {
       let run = newTrip(given)
@@ -42,19 +42,19 @@ test('whatever a person presses and whenever, the agent is never refused, and th
             run = outcome.run
           }
         }
-        if (what === 'approve') person({ do: 'approve', ask: currentStop(run)?.ask?.number ?? 0 })
+        if (what === 'approve') person({ do: 'approve', ask: currentStep(run)?.ask?.number ?? 0 })
         if (what === 'hold') person({ do: 'hold' })
         if (what === 'release') person({ do: 'release', hold: run.hold?.number ?? 0 })
-        const [way] = waysToReroute(run)
-        if (what === 'reroute' && way) person({ do: 'reroute', to: way.id })
+        const [way] = waysToSwitch(run)
+        if (what === 'switch-way' && way) person({ do: 'switch-way', to: way.id })
       }
       if (run.hold) person({ do: 'release', hold: run.hold.number })
       run = work(run, given)
       if (runState(run) === 'waiting') {
-        person({ do: 'approve', ask: currentStop(run)!.ask!.number })
+        person({ do: 'approve', ask: currentStep(run)!.ask!.number })
         run = work(run, given)
       }
-      expect(runState(run)).toBe('arrived')
+      expect(runState(run)).toBe('finished')
     }),
   )
 })
@@ -64,8 +64,8 @@ test('left alone, it books within the budget, and asks first unless it may spend
     fc.property(limits, (given) => {
       const run = work(newTrip(given), given)
       expect(hotels[choose(given)].price).toBeLessThanOrEqual(given.budget)
-      expect(stopsOnTheWay(run)[2]?.id).toBe(choose(given))
-      expect(runState(run)).toBe(given.ask ? 'waiting' : 'arrived')
+      expect(stepsOnTheWay(run)[2]?.id).toBe(choose(given))
+      expect(runState(run)).toBe(given.ask ? 'waiting' : 'finished')
     }),
   )
 })
@@ -73,7 +73,7 @@ test('left alone, it books within the budget, and asks first unless it may spend
 test('opens as designed: one works, one asks and one is held', () => {
   const { report, trip, refund } = opening()
   expect([report, trip, refund].map(runState)).toEqual(['running', 'waiting', 'held'])
-  expect(currentStop(trip)?.ask?.question).toBe('Book Harbour Hotel for three nights?')
+  expect(currentStep(trip)?.ask?.question).toBe('Book Harbour Hotel for three nights?')
   expect(timeAfter(0)).toBe('10:43')
   expect(timeAfter(18 * 60_000)).toBe('11:01')
 })

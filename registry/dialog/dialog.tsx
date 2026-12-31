@@ -115,7 +115,7 @@ export function DialogClose({ kind, className, children, action, ...props }: Dia
 /** Why the work behind a closing button failed. It takes a line of its own, under the buttons. */
 export function CloseError({ error }: { error: unknown }) {
   return (
-    <p role="alert" className={cn(error ? 'order-last w-full text-stop' : 'sr-only')}>
+    <p role="alert" className={cn(error ? 'order-last w-full text-alert' : 'sr-only')}>
       {error ? (error instanceof Error && error.message) || 'That did not work. Try again.' : null}
     </p>
   )

@@ -219,7 +219,7 @@ function checkCode(program: Node, strict: boolean, report: Reporter) {
       if (toolCalls.has(node.name.name)) {
         const names = node.attributes.map(attributeName)
         const isSpread = node.attributes.some(({ type }) => type === 'JSXSpreadAttribute')
-        const missing = ['stop', 'onPress'].filter((name) => !names.includes(name))
+        const missing = ['step', 'onPress'].filter((name) => !names.includes(name))
         if (names.includes('run') && missing.length && !isSpread) {
           const props = missing.map((name) => `\`${name}\``).join(' and ')
           report(lineOf(node), 'half-run', `This ToolCall has a Run and no ${props}, so nobody can answer it here.`)

@@ -1,14 +1,14 @@
 import { Grid } from '@/components/ui/grid'
 
-const stops = ['Find dates', 'Compare hotels', 'Book hotel', 'Send invites', 'Collect answers']
+const steps = ['Find dates', 'Compare hotels', 'Book hotel', 'Send invites', 'Collect answers']
 
 /** One column on a phone, two from 640 px and three from 1024 px. */
 export function Cards() {
   return (
     <Grid render={<ul />} columns={{ base: 1, sm: 2, lg: 3 }} gap={3} className="w-full">
-      {stops.map((stop) => (
-        <li key={stop} className="rounded-panel border border-line bg-panel p-4 font-text text-sm font-medium text-ink">
-          {stop}
+      {steps.map((step) => (
+        <li key={step} className="rounded-panel border border-line bg-panel p-4 font-text text-sm font-medium text-ink">
+          {step}
         </li>
       ))}
     </Grid>

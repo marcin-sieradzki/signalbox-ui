@@ -60,8 +60,8 @@ const always: Sample[] = [
   {
     rule: 'half-run',
     what: 'a Tool call that nobody can answer',
-    bad: "import { ToolCall } from './ui/tool-call'; <ToolCall name='book' run={run} stop='hotel' />",
-    good: "import { ToolCall } from './ui/tool-call'; <><ToolCall name='book' run={run} stop='hotel' onPress={press} /><ToolCall name='find' state='done' /><ToolCall {...call} run={run} /></>",
+    bad: "import { ToolCall } from './ui/tool-call'; <ToolCall name='book' run={run} step='hotel' />",
+    good: "import { ToolCall } from './ui/tool-call'; <><ToolCall name='book' run={run} step='hotel' onPress={press} /><ToolCall name='find' state='done' /><ToolCall {...call} run={run} /></>",
   },
   {
     rule: 'unasked-person',
@@ -126,7 +126,7 @@ const inStrict: Sample[] = [
     rule: 'outside-tokens',
     what: "Tailwind's colours",
     bad: '<p className="hover:bg-red-500/50" />',
-    good: '<p className="hover:bg-stop/50" />',
+    good: '<p className="hover:bg-alert/50" />',
   },
   {
     rule: 'outside-tokens',

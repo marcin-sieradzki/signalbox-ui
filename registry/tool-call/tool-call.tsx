@@ -1,11 +1,11 @@
 'use client'
 
 import { StatusShape } from '@/components/ui/badge'
-import { Signal, useStay, type SignalProps } from '@/components/ui/signal'
+import { Approval, useStay, type ApprovalProps } from '@/components/ui/approval'
 import { Stack } from '@/components/ui/stack'
-import { readStop, stateWords } from '@/components/ui/stop'
+import { readStep, stateWords } from '@/components/ui/step'
 import { cn } from '@/lib/signalbox'
-import { currentStop, stopsOf, type Run, type Stop } from '@/lib/signalbox-run'
+import { currentStep, stepsOf, type Run, type Step } from '@/lib/signalbox-run'
 
 export type ToolCallProps = {
   /** The tool, as the agent calls it: "book_hotel". */
@@ -14,12 +14,12 @@ export type ToolCallProps = {
   input?: Record<string, unknown>
   /** The Run it belongs to. It then shows what the Run says, and a person can answer it here. */
   run?: Run
-  /** With a Run: the id of the Stop where the tool is used. */
-  stop?: string
-  /** With a Run: gets each press. Give it the same function as the Signal beside the Track. */
-  onPress?: SignalProps['onPress']
+  /** With a Run: the id of the Step where the tool is used. */
+  step?: string
+  /** With a Run: gets each press. Give it the same function as the Approval beside the Ring. */
+  onPress?: ApprovalProps['onPress']
   /** Without a Run: how far it is. */
-  state?: Stop['state']
+  state?: Step['state']
   /** Without a Run: one line about how it went, such as "14 messages". */
   note?: string
   /** Where it is, for the names of its buttons. */
@@ -33,7 +33,7 @@ export function ToolCall({
   name,
   input = {},
   run,
-  stop: id,
+  step: id,
   onPress,
   state = 'planned',
   note,
@@ -41,9 +41,9 @@ export function ToolCall({
   className,
 }: ToolCallProps) {
   // An agent can call the tool before its Run has been sent. It then reads as planned.
-  const stop = run && stopsOf(run).find((one) => one.id === id)
-  const shown = run && stop ? readStop(run, stop) : { stop: { state, note }, word: stateWords[state] }
-  const isCurrent = run && stop && stop === currentStop(run)
+  const step = run && stepsOf(run).find((one) => one.id === id)
+  const shown = run && step ? readStep(run, step) : { step: { state, note }, word: stateWords[state] }
+  const isCurrent = run && step && step === currentStep(run)
   const stay = useStay(!isCurrent)
   const entries = Object.entries(input)
   return (
@@ -60,11 +60,11 @@ export function ToolCall({
       <Stack direction="across" gap={3} justify="between" wrap className="bg-well px-4 py-3">
         <span className="font-code font-medium wrap-anywhere">{name}</span>
         <span className="inline-flex items-center gap-2 font-medium">
-          <StatusShape status={shown.stop.state} />
+          <StatusShape status={shown.step.state} />
           {shown.word}
         </span>
       </Stack>
-      {(entries.length > 0 || isCurrent || shown.stop.note) && (
+      {(entries.length > 0 || isCurrent || shown.step.note) && (
         <Stack gap={4} className="p-4">
           {entries.length > 0 && (
             <Stack render={<dl />} gap={1}>
@@ -79,9 +79,9 @@ export function ToolCall({
             </Stack>
           )}
           {isCurrent && onPress ? (
-            <Signal compact place={place} run={run} onPress={onPress} />
+            <Approval compact place={place} run={run} onPress={onPress} />
           ) : (
-            shown.stop.note && <p className="text-ink-quiet">{shown.stop.note}</p>
+            shown.step.note && <p className="text-ink-quiet">{shown.step.note}</p>
           )}
         </Stack>
       )}

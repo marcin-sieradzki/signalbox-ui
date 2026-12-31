@@ -51,10 +51,10 @@
       "@/components/ui/grid": ["../registry/grid/grid.tsx"],
       "@/lib/signalbox-run": ["../registry/run/run.ts"],
       "@/components/ui/log": ["../registry/log/log.tsx"],
-      "@/components/ui/signal": ["../registry/signal/signal.tsx"],
+      "@/components/ui/approval": ["../registry/approval/approval.tsx"],
       "@/components/ui/stack": ["../registry/stack/stack.tsx"],
-      "@/components/ui/stop": ["../registry/stop/stop.tsx"],
-      "@/components/ui/track": ["../registry/track/track.tsx"]
+      "@/components/ui/step": ["../registry/step/step.tsx"],
+      "@/components/ui/ring": ["../registry/ring/ring.tsx"]
     }
   },
   "include": ["next-env.d.ts", "app", "ui", "scripts", "generated", "next.config.ts", ".next/types/**/*.ts"],

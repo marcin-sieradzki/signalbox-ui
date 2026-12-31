@@ -1,8 +1,8 @@
 import * as fc from 'fast-check'
 import { describe, expect, test } from 'vitest'
 
-import { act, createRun, currentStop, isParting, runState, stopsOnTheWay, waysToReroute } from './run.ts'
-import type { Action, Run, Stop } from './run.ts'
+import { act, createRun, currentStep, isParting, runState, stepsOnTheWay, waysToSwitch } from './run.ts'
+import type { Action, Run, Step } from './run.ts'
 
 const at = '10:42'
 const trip = () =>
@@ -13,20 +13,20 @@ const trip = () =>
       { id: 'dates', name: 'Find dates' },
       {
         branches: [
-          { id: 'harbour', name: 'Harbour Hotel', stops: [{ id: 'book-h', name: 'Harbour Hotel', needsPerson: true }] },
-          { id: 'garden', name: 'Garden Hotel', stops: [{ id: 'book-g', name: 'Garden Hotel', needsPerson: true }] },
+          { id: 'harbour', name: 'Harbour Hotel', steps: [{ id: 'book-h', name: 'Harbour Hotel', needsPerson: true }] },
+          { id: 'garden', name: 'Garden Hotel', steps: [{ id: 'book-g', name: 'Garden Hotel', needsPerson: true }] },
         ],
       },
       { id: 'invites', name: 'Send invites' },
     ],
   })
 
-const agent = (what: 'start' | 'finish' | 'fail', stop: string): Action => ({ by: 'agent', do: what, stop, at })
-const ask = (stop: string, question = 'Book it?'): Action => ({ by: 'agent', do: 'ask', stop, question, at })
+const agent = (what: 'start' | 'finish' | 'fail', step: string): Action => ({ by: 'agent', do: what, step, at })
+const ask = (step: string, question = 'Book it?'): Action => ({ by: 'agent', do: 'ask', step, question, at })
 const approve = (number: number): Action => ({ by: 'person', do: 'approve', ask: number, at })
 const hold: Action = { by: 'person', do: 'hold', at }
 const release = (number: number): Action => ({ by: 'person', do: 'release', hold: number, at })
-const reroute = (to: string): Action => ({ by: 'person', do: 'reroute', to, at })
+const switchWay = (to: string): Action => ({ by: 'person', do: 'switch-way', to, at })
 
 /** Does all of it, and stops at the first refusal. */
 const after = (...actions: Action[]) =>
@@ -40,20 +40,23 @@ const reason = (run: Run, action: Action) => {
   if (!outcome.ok) expect(outcome.run).toBe(run)
   return outcome.ok ? undefined : outcome.reason
 }
-const allStops = (run: Run): Stop[] =>
-  run.path.flatMap((part) => (isParting(part) ? part.branches.flatMap(({ stops }) => stops) : part))
-const states = (run: Run) => Object.fromEntries(allStops(run).map(({ id, state }) => [id, state]))
+const allSteps = (run: Run): Step[] =>
+  run.path.flatMap((part) => (isParting(part) ? part.branches.flatMap(({ steps }) => steps) : part))
+const states = (run: Run) => Object.fromEntries(allSteps(run).map(({ id, state }) => [id, state]))
 
 const atHotel = [agent('start', 'dates'), agent('finish', 'dates'), ask('book-h')]
 
-test('a Run from start to arrival, with its Log', () => {
+test('a Run from start to the end, with its Log', () => {
   const waiting = after(...atHotel)
   expect(runState(waiting)).toBe('waiting')
   const run = after(...atHotel, approve(1), agent('start', 'book-h'), agent('finish', 'book-h'))
   expect(states(run)).toEqual({ dates: 'done', 'book-h': 'done', 'book-g': 'skipped', invites: 'planned' })
-  const arrived = [agent('start', 'invites'), agent('finish', 'invites')].reduce((now, next) => act(now, next).run, run)
-  expect(runState(arrived)).toBe('arrived')
-  expect(arrived.log.map(({ by, what }) => `${by}: ${what}`)).toEqual([
+  const finished = [agent('start', 'invites'), agent('finish', 'invites')].reduce(
+    (now, next) => act(now, next).run,
+    run,
+  )
+  expect(runState(finished)).toBe('finished')
+  expect(finished.log.map(({ by, what }) => `${by}: ${what}`)).toEqual([
     'agent: Started Find dates',
     'agent: Finished Find dates',
     'agent: Book it?',
@@ -63,7 +66,7 @@ test('a Run from start to arrival, with its Log', () => {
     'agent: Started Send invites',
     'agent: Finished Send invites',
   ])
-  expect(reason(arrived, hold)).toBe('The run has already arrived.')
+  expect(reason(finished, hold)).toBe('The run has already finished.')
 })
 
 test('an Approve answers one Ask, so a new price needs a new one', () => {
@@ -74,7 +77,7 @@ test('an Approve answers one Ask, so a new price needs a new one', () => {
   expect(reason(act(run, approve(2)).run, approve(2))).toBe('Harbour Hotel is already approved.')
 })
 
-test('a Hold lets running work finish, and stops the next Stop', () => {
+test('a Hold lets running work finish, and stops the next Step', () => {
   const run = after(agent('start', 'dates'), hold, agent('finish', 'dates'), ask('book-h'), approve(1))
   expect(runState(run)).toBe('held')
   expect(reason(run, agent('start', 'book-h'))).toBe('The run is held.')
@@ -86,29 +89,29 @@ test('a late Release does not end a Hold placed after it', () => {
   expect(reason(after(hold, release(1), hold), release(1))).toBe('The run was held again after this was shown.')
 })
 
-test('a Reroute drops the Approve, and can be taken back until work starts', () => {
-  const run = after(...atHotel, approve(1), reroute('garden'))
+test('a Switch way drops the Approve, and can be taken back until work starts', () => {
+  const run = after(...atHotel, approve(1), switchWay('garden'))
   expect(states(run)).toMatchObject({ 'book-h': 'skipped', 'book-g': 'planned' })
-  expect(reason(run, reroute('garden'))).toBe('The run already goes by Garden Hotel.')
-  const back = act(run, reroute('harbour')).run
+  expect(reason(run, switchWay('garden'))).toBe('The run already goes by Garden Hotel.')
+  const back = act(run, switchWay('harbour')).run
   expect(states(back)).toMatchObject({ 'book-h': 'planned', 'book-g': 'skipped' })
   expect(reason(back, agent('start', 'book-h'))).toBe('Harbour Hotel needs an approval first.')
 })
 
-test('a failed Stop leaves the other way open, and closes its own', () => {
+test('a failed Step leaves the other way open, and closes its own', () => {
   const failed = after(...atHotel, approve(1), agent('start', 'book-h'), agent('fail', 'book-h'))
   expect(runState(failed)).toBe('failed')
-  expect(waysToReroute(failed).map(({ id }) => id)).toEqual(['garden'])
-  const rerouted = act(failed, reroute('garden')).run
-  expect(runState(rerouted)).toBe('running')
-  expect(states(rerouted)).toMatchObject({ 'book-h': 'failed', 'book-g': 'planned' })
-  expect(reason(rerouted, reroute('harbour'))).toBe('Harbour Hotel has already failed.')
+  expect(waysToSwitch(failed).map(({ id }) => id)).toEqual(['garden'])
+  const switched = act(failed, switchWay('garden')).run
+  expect(runState(switched)).toBe('running')
+  expect(states(switched)).toMatchObject({ 'book-h': 'failed', 'book-g': 'planned' })
+  expect(reason(switched, switchWay('harbour'))).toBe('Harbour Hotel has already failed.')
 })
 
-test('a Reroute is refused once work on the way has started', () => {
+test('a Switch way is refused once work on the way has started', () => {
   const run = after(...atHotel, approve(1), agent('start', 'book-h'))
-  expect(waysToReroute(run)).toEqual([])
-  expect(reason(run, reroute('garden'))).toBe('Work on Harbour Hotel has already started.')
+  expect(waysToSwitch(run)).toEqual([])
+  expect(reason(run, switchWay('garden'))).toBe('Work on Harbour Hotel has already started.')
 })
 
 test('an id used twice is an error', () => {
@@ -125,14 +128,14 @@ describe('the checked rules hold for any Run', () => {
     })
     .map((parts) => {
       let count = 0
-      const stop = (needsPerson: boolean) => ({ id: `s${(count += 1)}`, name: `Stop ${count}`, needsPerson })
+      const step = (needsPerson: boolean) => ({ id: `s${(count += 1)}`, name: `Step ${count}`, needsPerson })
       return createRun({
         id: 'run',
         name: 'Run',
         path: parts.map((part, i) =>
           typeof part === 'boolean'
-            ? stop(part)
-            : { branches: part.map((stops, j) => ({ id: `b${i}${j}`, name: `Way ${i}${j}`, stops: stops.map(stop) })) },
+            ? step(part)
+            : { branches: part.map((steps, j) => ({ id: `b${i}${j}`, name: `Way ${i}${j}`, steps: steps.map(step) })) },
         ),
       })
     })
@@ -149,8 +152,8 @@ describe('the checked rules hold for any Run', () => {
         'approve',
         'hold',
         'release',
-        'reroute',
-        'reroute',
+        'switch-way',
+        'switch-way',
         'fail',
       ),
     ),
@@ -159,21 +162,21 @@ describe('the checked rules hold for any Run', () => {
     late: fc.boolean(),
   })
   const takesItOn = (run: Run): Move => {
-    const stop = currentStop(run)
-    const approved = !stop?.needsPerson || stop.ask?.approved
+    const step = currentStep(run)
+    const approved = !step?.needsPerson || step.ask?.approved
     const what =
-      stop?.state === 'waiting' ? 'approve' : stop?.state === 'running' ? 'finish' : approved ? 'start' : 'ask'
+      step?.state === 'waiting' ? 'approve' : step?.state === 'running' ? 'finish' : approved ? 'start' : 'ask'
     return { do: run.hold ? 'release' : what, by: 'person', pick: 0, late: false }
   }
   const toAction = (run: Run, move: Move): Action => {
     const { do: what, by, pick, late } = move.do === 'next' ? takesItOn(run) : move
-    const stop = late ? allStops(run)[pick % Math.max(1, allStops(run).length)]?.id : currentStop(run)?.id
+    const step = late ? allSteps(run)[pick % Math.max(1, allSteps(run).length)]?.id : currentStep(run)?.id
     const ways = run.path.flatMap((part) => (isParting(part) ? part.branches.map(({ id }) => id) : []))
     return {
       do: what,
       by: ['ask', 'start', 'finish', 'fail'].includes(what) && !late ? 'agent' : by,
       at,
-      stop: stop ?? 'none',
+      step: step ?? 'none',
       question: 'Go?',
       ask: late ? pick % (run.asks + 1) : run.asks,
       hold: late ? pick % (run.holds + 1) : run.holds,
@@ -189,7 +192,7 @@ describe('the checked rules hold for any Run', () => {
   }
 
   test('through every step', () => {
-    const seen = { approved: 0, rerouted: 0, arrived: 0, failed: 0 }
+    const seen = { approved: 0, switched: 0, finished: 0, failed: 0 }
     fc.assert(
       fc.property(plan, fc.array(move, { minLength: 10, maxLength: 40, size: 'max' }), (first, moves) => {
         let run = freeze(first)
@@ -208,57 +211,57 @@ describe('the checked rules hold for any Run', () => {
           expect(run.log).toHaveLength(before.log.length + 1)
           expect(run.log.at(-1)).toBe(outcome.entry)
 
-          // Only a person approves, releases and reroutes, and only the agent works.
-          if (['approve', 'release', 'reroute'].includes(action.do)) expect(action.by).toBe('person')
+          // Only a person approves, releases and switches, and only the agent works.
+          if (['approve', 'release', 'switch-way'].includes(action.do)) expect(action.by).toBe('person')
           else if (action.do !== 'hold') expect(action.by).toBe('agent')
           if (action.do === 'approve') {
             approved.add(action.ask)
             seen.approved += 1
           }
 
-          const old = new Map(allStops(before).map((stop) => [stop.id, stop]))
-          for (const stop of allStops(run)) {
-            const was = old.get(stop.id)!
-            if (stop.state !== 'running' || was.state === 'running') continue
+          const old = new Map(allSteps(before).map((step) => [step.id, step]))
+          for (const step of allSteps(run)) {
+            const was = old.get(step.id)!
+            if (step.state !== 'running' || was.state === 'running') continue
             // Nothing starts unapproved, while held, or twice.
             if (was.needsPerson || was.ask) expect(approved.has(was.ask?.number ?? 0)).toBe(true)
             expect(before.hold).toBeUndefined()
-            starts.set(stop.id, (starts.get(stop.id) ?? 0) + 1)
-            expect(starts.get(stop.id)).toBe(1)
+            starts.set(step.id, (starts.get(step.id) ?? 0) + 1)
+            expect(starts.get(step.id)).toBe(1)
           }
 
           // A Hold ends only with its own Release.
           if (before.hold && !run.hold) expect(action).toMatchObject({ do: 'release', hold: before.hold.number })
 
-          // A Reroute changes the way, and never onto one that failed.
-          if (action.do === 'reroute') {
-            seen.rerouted += 1
+          // A Switch way changes the way, and never onto one that failed.
+          if (action.do === 'switch-way') {
+            seen.switched += 1
             const branch = run.path
               .flatMap((part) => (isParting(part) ? part.branches : []))
               .find(({ id }) => id === action.to)
-            expect(stopsOnTheWay(run)).toEqual(expect.arrayContaining(branch!.stops))
-            for (const stop of branch!.stops) {
-              expect(stop.state).toBe('planned')
-              expect(old.get(stop.id)!.state).not.toBe('failed')
+            expect(stepsOnTheWay(run)).toEqual(expect.arrayContaining(branch!.steps))
+            for (const step of branch!.steps) {
+              expect(step.state).toBe('planned')
+              expect(old.get(step.id)!.state).not.toBe('failed')
             }
             expect(run.path).not.toEqual(before.path)
           }
 
           // No work is under way or finished on a way the Run has left.
-          const onTheWay = new Set(stopsOnTheWay(run).map(({ id }) => id))
-          for (const stop of allStops(run)) {
-            const right = onTheWay.has(stop.id)
-              ? stop.state !== 'skipped'
-              : ['planned', 'skipped', 'failed'].includes(stop.state)
-            const asks = Boolean(stop.ask && !stop.ask.approved)
-            // One expect for each Stop at each step takes seconds.
-            if (!right || asks !== (stop.state === 'waiting')) expect.fail(`${stop.name} is ${stop.state}`)
+          const onTheWay = new Set(stepsOnTheWay(run).map(({ id }) => id))
+          for (const step of allSteps(run)) {
+            const right = onTheWay.has(step.id)
+              ? step.state !== 'skipped'
+              : ['planned', 'skipped', 'failed'].includes(step.state)
+            const asks = Boolean(step.ask && !step.ask.approved)
+            // One expect for each Step at each step takes seconds.
+            if (!right || asks !== (step.state === 'waiting')) expect.fail(`${step.name} is ${step.state}`)
           }
 
           // A Run that hasn't ended has a way on.
           const state = runState(run)
-          if (state === 'running') expect(['planned', 'running']).toContain(currentStop(run)?.state)
-          if (state === 'arrived') seen.arrived += 1
+          if (state === 'running') expect(['planned', 'running']).toContain(currentStep(run)?.state)
+          if (state === 'finished') seen.finished += 1
           if (state === 'failed') seen.failed += 1
         }
       }),

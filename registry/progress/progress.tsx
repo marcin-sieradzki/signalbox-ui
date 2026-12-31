@@ -30,10 +30,10 @@ export function Progress({ children, value, className, ...props }: ProgressProps
         <ProgressLabel className="font-medium">{children}</ProgressLabel>
         {value !== null && <ProgressValue className="font-code font-medium" />}
       </span>
-      <ProgressTrack className="block h-2 overflow-hidden rounded-full bg-rail">
+      <ProgressTrack className="block h-2 overflow-hidden rounded-full bg-rest">
         <ProgressIndicator
           className={cn(
-            'block h-full rounded-full bg-clear transition-all duration-300 ease-settle motion-reduce:transition-none',
+            'block h-full rounded-full bg-live transition-all duration-300 ease-settle motion-reduce:transition-none',
             'data-indeterminate:w-1/3 data-indeterminate:animate-sweep',
             'motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:bg-control',
           )}

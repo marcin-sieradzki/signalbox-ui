@@ -18,9 +18,9 @@ A chat between a person and an agent, which follows new messages.
 - Keep a message's `id` while it grows.
   Id: message-list/keep-id
   Why: A new `id` is a new message, which appears and is read out again.
-- Keep messages plain, and show work on a Track.
-  Id: message-list/work-on-a-track
-  Why: A person can hold or reroute a Run there. A sentence about it can't be stopped.
+- Keep messages plain, and show work on a Ring.
+  Id: message-list/work-on-a-ring
+  Why: A person can hold a Run there or send it another way. A sentence about it can't be stopped.
 
 ## Don't
 

@@ -5,7 +5,7 @@ import { toast, Toasts } from '@/components/ui/toast'
 export function TwoMessages() {
   return (
     <>
-      <Button onClick={() => void toast({ title: 'Six invites sent', text: 'Team trip has arrived.' })}>
+      <Button onClick={() => void toast({ title: 'Six invites sent', text: 'Team trip has finished.' })}>
         Send invites
       </Button>
       <Button

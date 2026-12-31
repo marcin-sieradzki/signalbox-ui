@@ -19,8 +19,8 @@ How far work has come, when it can be counted.
 
 - Don't use it for a Run.
   Id: progress/no-run
-  Instead: Use Track.
-  Why: A person wants to know which Stop it is at, not a percentage.
+  Instead: Use Ring.
+  Why: A person wants to know which Step it is at, not a percentage.
 - Don't use it for a level, such as storage in use.
   Id: progress/no-level
   Instead: Write the number: "4 of 10 GB".

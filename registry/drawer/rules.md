@@ -4,7 +4,7 @@ More about one thing, at the side of the page.
 
 ## Use it for
 
-- The details of a row, a Stop or a result, while the list stays in sight.
+- The details of a row, a Step or a result, while the list stays in sight.
 - Filters and settings that change what is behind it.
 
 ## Do

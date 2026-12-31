@@ -29,4 +29,4 @@ One thing a person can say yes to, sent with the rest of a form.
 
 ## Stop and say so
 
-If a check lets an agent do something that needs a person's yes, say so and ask. That is a Stop, not a Checkbox.
+If a check lets an agent do something that needs a person's yes, say so and ask. That is a Step, not a Checkbox.

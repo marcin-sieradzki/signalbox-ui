@@ -9,17 +9,17 @@ import { fileURLToPath } from 'node:url'
 
 /** Each guard in the model, and the rules that may break first without it. */
 const GUARDS = {
-  'names-its-way': ['aRerouteChangesTheWay'],
+  'names-its-way': ['aSwitchChangesTheWay'],
   'not-while-running': ['oneWayOnly'],
   'not-after-done': ['oneWayOnly'],
   'not-onto-failed': ['neverOntoAFailedWay'],
   'new-ask-needs-new-approve': ['nothingStartsUnapproved'],
-  'hold-stops-start': ['holdStopsTheNextStop'],
+  'hold-stops-start': ['holdStopsTheNextStep'],
   'approve-before-start': ['nothingStartsUnapproved'],
-  'agent-may-only-hold': ['nothingStartsUnapproved', 'onlyItsOwnReleaseEndsAHold', 'onlyAPersonReroutes'],
+  'agent-may-only-hold': ['nothingStartsUnapproved', 'onlyItsOwnReleaseEndsAHold', 'onlyAPersonSwitches'],
   'approve-names-its-ask': ['nothingStartsUnapproved'],
   'release-names-its-hold': ['onlyItsOwnReleaseEndsAHold'],
-  'reroute-drops-approve': ['nothingStartsUnapproved'],
+  'switch-drops-approve': ['nothingStartsUnapproved'],
 }
 
 const here = dirname(fileURLToPath(import.meta.url))

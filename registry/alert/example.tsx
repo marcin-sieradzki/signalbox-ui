@@ -13,7 +13,7 @@ export function Problem() {
 /** Good news stays quiet. */
 export function Done() {
   return (
-    <Alert kind="done" title="Arrived">
+    <Alert kind="done" title="Finished">
       Six invites sent.
     </Alert>
   )

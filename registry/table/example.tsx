@@ -19,7 +19,7 @@ export function NumbersAtTheEnd() {
       rowKey={(run) => run.id}
       columns={[
         { title: 'Run', cell: (run) => run.name },
-        { title: 'Next stop', cell: (run) => run.next },
+        { title: 'Next step', cell: (run) => run.next },
         { title: 'Status', cell: (run) => <Badge status={run.status}>{run.word}</Badge> },
         { title: 'Cost', cell: (run) => run.cost, align: 'end' },
       ]}
@@ -38,7 +38,7 @@ export function AnActionInEachRow() {
         rowKey={(run) => run.id}
         columns={[
           { title: 'Run', cell: (run) => run.name },
-          { title: 'Next stop', cell: (run) => run.next },
+          { title: 'Next step', cell: (run) => run.next },
           {
             title: 'Action',
             align: 'end',

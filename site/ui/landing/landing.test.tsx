@@ -20,16 +20,16 @@ const chat = () => page.getByRole('group', { name: 'book_hotel, Team trip' })
 /** What the chat says. Each message starts with who wrote it, for a screen reader. */
 const says = (text: string, timeout = 3000) =>
   expect.poll(() => document.querySelector('#chat')?.textContent, { timeout }).toContain(`Agent: ${text}`)
-const signal = () => page.getByRole('group', { name: 'Signal for Team trip', exact: true })
+const approval = () => page.getByRole('group', { name: 'Approval for Team trip', exact: true })
 const board = () => page.getByRole('region', { name: 'Agents at work' })
 
 test('approved in the chat, it goes on to the end on the Board', async () => {
   await button('Approve Harbour Hotel, Team trip, in the chat').click()
-  await expect.element(signal().getByText('Team trip has arrived'), { timeout: 9000 }).toBeVisible()
+  await expect.element(approval().getByText('Team trip has finished'), { timeout: 9000 }).toBeVisible()
   await says('Harbour Hotel is booked and the invites are sent.')
 }, 12_000)
 
-test('rerouted on the Board, the chat asks about the other hotel', async () => {
+test('switched on the Board, the chat asks about the other hotel', async () => {
   await button('Use Garden Hotel, Team trip').click()
   await expect.element(chat().getByText('Book Garden Hotel for three nights?')).toBeVisible()
   await expect.element(chat().getByText('€164 a night, 12 minutes further by metro')).toBeVisible()
@@ -38,9 +38,9 @@ test('rerouted on the Board, the chat asks about the other hotel', async () => {
 test('the agent can hold the trip, only a person can release it', async () => {
   await button('Hold the trip').click()
   await says('I pressed Hold, so nothing new starts. Only you can release it.')
-  await expect.element(signal().getByText('Held before Harbour Hotel')).toBeVisible()
+  await expect.element(approval().getByText('Held before Harbour Hotel')).toBeVisible()
   await button('Release Harbour Hotel, Team trip').click()
-  await expect.element(signal().getByText('Held before Harbour Hotel')).not.toBeInTheDocument()
+  await expect.element(approval().getByText('Held before Harbour Hotel')).not.toBeInTheDocument()
 })
 
 test('the agent is refused when it presses Approve', async () => {
@@ -60,7 +60,7 @@ test('run again, the agent reads its limits from the page and books without aski
 }, 20_000)
 
 test('nothing moves by itself for someone who asked for less motion, until they play it', async () => {
-  // The Board draws the Stops of the Run that is chosen.
+  // The Board draws the Steps of the Run that is chosen.
   await board()
     .getByRole('button', { name: /^Weekly report/ })
     .click()

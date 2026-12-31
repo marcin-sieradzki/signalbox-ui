@@ -14,7 +14,7 @@ export function Everything() {
   return <Log run={run} />
 }
 
-/** Only the latest few, beside a Track. */
+/** Only the latest few, beside a Ring. */
 export function Newest() {
   return <Log run={run} newest={2} person="Anna" />
 }

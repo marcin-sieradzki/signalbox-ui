@@ -66,11 +66,11 @@ test('does nothing when it is disabled', async () => {
   const run = vi.fn()
   await render(
     <Button disabled focusableWhenDisabled onClick={() => run()}>
-      Reroute
+      Switch way
     </Button>,
   )
   await userEvent.tab()
-  await expect.element(button('Reroute')).toHaveFocus()
+  await expect.element(button('Switch way')).toHaveFocus()
   await userEvent.keyboard('{Enter}')
   expect(run).not.toHaveBeenCalled()
 })

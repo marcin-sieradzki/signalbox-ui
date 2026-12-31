@@ -30,7 +30,7 @@ Says that something was done, and goes away.
   Why: A person has then read the same thing twice.
 - Don't ask for approval in it.
   Id: toast/no-approval
-  Instead: Use Signal or Alert Dialog.
+  Instead: Use Approval or Alert Dialog.
   Why: It is easy to miss, and an agent may press its button.
 
 ## Stop and say so

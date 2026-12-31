@@ -87,7 +87,7 @@ export function DatePicker({
         className={cn(
           controlLook,
           'flex items-center px-0 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2',
-          'has-data-invalid:border-stop has-disabled:border-line has-disabled:bg-transparent has-disabled:text-ink-quiet',
+          'has-data-invalid:border-alert has-disabled:border-line has-disabled:bg-transparent has-disabled:text-ink-quiet',
           className,
         )}
       >
@@ -95,7 +95,7 @@ export function DatePicker({
         {range && (
           <>
             <svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true" className="shrink-0">
-              <path d="M0 4H16" strokeDasharray="7 2" className="stroke-rail stroke-3" />
+              <path d="M0 4H16" strokeDasharray="7 2" className="stroke-rest stroke-3" />
             </svg>
             <DatePickerInput end aria-label={names?.[1]} placeholder={names?.[1]} className={input} />
           </>

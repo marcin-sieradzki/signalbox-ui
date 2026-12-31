@@ -13,7 +13,7 @@ export function FindACommand() {
         onAction={setDid}
         items={[
           { value: 'hold', label: 'Hold run', keywords: ['stop', 'pause'], shortcut: 'mod+shift+h' },
-          { value: 'reroute', label: 'Reroute' },
+          { value: 'switch-way', label: 'Switch way' },
           { value: 'log', label: 'Open log', shortcut: 'mod+shift+l' },
           { value: 'delete', label: 'Delete run', keywords: ['remove'], confirm: 'Deletes Team trip' },
         ]}

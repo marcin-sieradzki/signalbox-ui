@@ -51,10 +51,10 @@ test('every space is a real one', async () => {
 
 test('keeps the element it is given, with its own attributes and classes', async () => {
   await render(
-    <Stack render={<ul aria-label="Stops" className="bg-panel" />} data-testid="box" className="p-4">
+    <Stack render={<ul aria-label="Steps" className="bg-panel" />} data-testid="box" className="p-4">
       <li>Book hotel</li>
     </Stack>,
   )
-  await expect.element(page.getByRole('list', { name: 'Stops' })).toHaveClass('flex', 'bg-panel', 'p-4')
+  await expect.element(page.getByRole('list', { name: 'Steps' })).toHaveClass('flex', 'bg-panel', 'p-4')
   await expect.element(box()).toHaveTextContent('Book hotel')
 })

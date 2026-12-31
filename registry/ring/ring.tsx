@@ -1,22 +1,22 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import { readStop, Stop } from '@/components/ui/stop'
+import { readStep, Step } from '@/components/ui/step'
 import { cn } from '@/lib/signalbox'
 import {
-  currentStop,
+  currentStep,
   isParting,
   runState,
-  stopsOnTheWay,
-  waysToReroute,
+  stepsOnTheWay,
+  waysToSwitch,
   type Parting,
   type Run,
-  type Stop as RunStop,
+  type Step as RunStep,
 } from '@/lib/signalbox-run'
 
-export type TrackProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className' | 'children'> & {
-  /** The Run to draw. The Track keeps no copy, so it always shows what the Run says. */
+export type RingProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className' | 'children'> & {
+  /** The Run to draw. The Ring keeps no copy, so it always shows what the Run says. */
   run: Run
-  /** What stands in the middle of the ring, and makes the ring large: usually `<Signal align="center" />`. */
+  /** What stands in the middle of the ring, and makes the ring large: usually `<Approval align="center" />`. */
   children?: ReactNode
   /** Classes to add. */
   className?: string
@@ -26,17 +26,17 @@ const outcome = {
   running: '',
   waiting: 'The run needs you.',
   held: 'The run is held.',
-  arrived: 'The run has arrived.',
+  finished: 'The run has finished.',
   failed: 'The run has stopped.',
 }
 
-/** Up to this many, the Stops stand around a large ring, each beside its own piece. */
+/** Up to this many, the Steps stand around a large ring, each beside its own piece. */
 const AROUND = 6
 
-/** One Run drawn as a ring with a piece for each Stop, and the same Stops as a list. */
-export function Track({ run, children, className, ...props }: TrackProps) {
+/** One Run drawn as a ring with a piece for each Step, and the same Steps as a list. */
+export function Ring({ run, children, className, ...props }: RingProps) {
   const last = run.log.at(-1)
-  const way = stopsOnTheWay(run)
+  const way = stepsOnTheWay(run)
   const large = children !== undefined
   const words = large ? 'text-base @5xl:text-lg' : undefined
   const around = large && run.path.length <= AROUND
@@ -61,12 +61,12 @@ export function Track({ run, children, className, ...props }: TrackProps) {
             large && (around ? '@5xl:col-span-2 @5xl:col-start-2 @5xl:row-start-1' : '@5xl:col-span-3'),
           )}
         >
-          <Ring run={run} large className="absolute inset-0" />
+          <MiniRing run={run} large className="absolute inset-0" />
           <span className={cn('relative text-center', large ? 'w-2/3 @xl:w-3/5' : 'w-1/2')}>
             {children ?? (
               <span aria-hidden="true">
                 <span className="block font-display text-2xl font-medium tracking-display">
-                  {way.filter((stop) => stop.state === 'done').length} of {way.length}
+                  {way.filter((step) => step.state === 'done').length} of {way.length}
                 </span>
                 <span className="block text-ink-quiet">done</span>
               </span>
@@ -96,7 +96,7 @@ export function Track({ run, children, className, ...props }: TrackProps) {
                 {isParting(part) ? (
                   <Ways run={run} parting={part} words={words} />
                 ) : (
-                  <Stop data-stop={part.id} {...readStop(run, part)} className={words} />
+                  <Step data-step={part.id} {...readStep(run, part)} className={words} />
                 )}
               </li>
             )
@@ -110,21 +110,21 @@ export function Track({ run, children, className, ...props }: TrackProps) {
   )
 }
 
-/** The Branches of a parting, each with its Stops. */
+/** The Branches of a parting, each with its Steps. */
 function Ways({ run, parting, words }: { run: Run; parting: Parting; words?: string }) {
-  const open = waysToReroute(run).map((branch) => branch.id)
+  const open = waysToSwitch(run).map((branch) => branch.id)
   return (
     <ul role="list" aria-label={`One of ${parting.branches.length} ways`} className="grid gap-3">
       {parting.branches.map((branch) => (
         <li key={branch.id}>
           <span className="sr-only">{branch.id === parting.taken ? 'The way taken' : 'Another way'}</span>
           <ol role="list" aria-label={branch.name} className="grid gap-3">
-            {branch.stops.map((stop) => (
-              <li key={stop.id}>
-                <Stop data-stop={stop.id} {...readStop(run, stop)} className={words} />
+            {branch.steps.map((step) => (
+              <li key={step.id}>
+                <Step data-step={step.id} {...readStep(run, step)} className={words} />
               </li>
             ))}
-            {!branch.stops.length && (
+            {!branch.steps.length && (
               <li className={words}>
                 <span className="block font-medium">{branch.name}</span>
                 {open.includes(branch.id) && <span className="block text-ink-quiet">Another way</span>}
@@ -139,31 +139,31 @@ function Ways({ run, parting, words }: { run: Run; parting: Parting; words?: str
 
 /** How many pieces of the ring come before this part of the path, and how many it has. */
 function piecesOf(run: Run, index: number) {
-  const count = (path: Run['path']) => stopsOnTheWay({ ...run, path }).length
+  const count = (path: Run['path']) => stepsOnTheWay({ ...run, path }).length
   return { before: count(run.path.slice(0, index)), own: count(run.path.slice(index, index + 1)) }
 }
 
 /** Where the words for a part of the path stand: on which side of the ring, and how far down, in percent. */
 function beside(run: Run, index: number) {
   const { before, own } = piecesOf(run, index)
-  const middle = (before + own / 2) / Math.max(1, stopsOnTheWay(run).length)
+  const middle = (before + own / 2) / Math.max(1, stepsOnTheWay(run).length)
   const top = 50 - 50 * Math.cos(middle * 2 * Math.PI)
   return { right: middle <= 0.5, top: Math.min(86, Math.max(14, top)) }
 }
 
-type Look = RunStop['state'] | 'held'
+type Look = RunStep['state'] | 'held'
 
 const looks: Record<Look, string> = {
-  planned: 'stroke-rail',
-  skipped: 'stroke-rail',
-  running: 'stroke-clear animate-breathe motion-reduce:animate-none',
-  waiting: 'stroke-stop',
-  held: 'stroke-stop',
-  failed: 'stroke-stop',
+  planned: 'stroke-rest',
+  skipped: 'stroke-rest',
+  running: 'stroke-live animate-breathe motion-reduce:animate-none',
+  waiting: 'stroke-alert',
+  held: 'stroke-alert',
+  failed: 'stroke-alert',
   done: 'stroke-strong',
 }
 
-export type RingProps = {
+export type MiniRingProps = {
   /** The Run to draw. */
   run: Run
   /** A thinner line with light around it, for 10 rem and more. */
@@ -173,11 +173,11 @@ export type RingProps = {
 }
 
 /** Only the ring, for a small place. Say what it shows in words beside it: a screen reader skips it. */
-export function Ring({ run, large = false, className }: RingProps) {
-  const stops = stopsOnTheWay(run)
-  const current = currentStop(run)
+export function MiniRing({ run, large = false, className }: MiniRingProps) {
+  const steps = stepsOnTheWay(run)
+  const current = currentStep(run)
   const [radius, line] = large ? [43, 5.6] : [42, 12]
-  const share = 360 / Math.max(1, stops.length)
+  const share = 360 / Math.max(1, steps.length)
   // A round end reaches past its piece by half the line, and then there is a little air.
   const round = ((line / 2 / radius) * 180) / Math.PI + (large ? 2 : 4)
   const crowded = share < round * 2 + 4
@@ -189,9 +189,9 @@ export function Ring({ run, large = false, className }: RingProps) {
       data-ring={runState(run)}
       className={cn('size-full overflow-visible', className)}
     >
-      {stops.map((stop, index) => {
-        const isHeld = run.hold && stop === current && (stop.state === 'planned' || stop.state === 'waiting')
-        const look: Look = isHeld ? 'held' : stop.state
+      {steps.map((step, index) => {
+        const isHeld = run.hold && step === current && (step.state === 'planned' || step.state === 'waiting')
+        const look: Look = isHeld ? 'held' : step.state
         const lit = look !== 'planned' && look !== 'skipped'
         const [from, to] = [index * share + gap, (index + 1) * share - gap]
         const path = arc(radius, from, to)
@@ -199,14 +199,14 @@ export function Ring({ run, large = false, className }: RingProps) {
         const middle = at(radius, (from + to) / 2)
         const cross = line / 4
         return (
-          <g key={stop.id} data-piece={stop.id} data-look={look}>
+          <g key={step.id} data-piece={step.id} data-look={look}>
             <path
               d={path}
               strokeWidth={line}
               strokeLinecap={crowded ? 'butt' : 'round'}
-              className="fill-none stroke-rail"
+              className="fill-none stroke-rest"
             />
-            {/* It runs along its piece when the Stop starts, and glides into its next colour. */}
+            {/* It runs along its piece when the Step starts, and glides into its next colour. */}
             <path
               d={path}
               pathLength={100}
@@ -218,8 +218,8 @@ export function Ring({ run, large = false, className }: RingProps) {
                 'fill-none transition-all duration-700 ease-settle motion-reduce:transition-none',
                 looks[look],
                 (!lit || isHeld) && 'opacity-0',
-                large && look === 'waiting' && 'drop-shadow-stop',
-                large && look === 'running' && 'drop-shadow-clear',
+                large && look === 'waiting' && 'drop-shadow-alert',
+                large && look === 'running' && 'drop-shadow-live',
               )}
             />
             {isHeld && (
@@ -229,7 +229,7 @@ export function Ring({ run, large = false, className }: RingProps) {
                 strokeWidth={line}
                 strokeLinecap="round"
                 strokeDasharray="0.001 0.999"
-                className="fill-none stroke-stop"
+                className="fill-none stroke-alert"
               />
             )}
             {look === 'failed' && (
@@ -243,13 +243,13 @@ export function Ring({ run, large = false, className }: RingProps) {
           </g>
         )
       })}
-      {large && run.path.flatMap((part, index) => (isParting(part) ? otherWays(run, part, index, share, gap) : []))}
+      {large && run.path.flatMap((part, index) => (isParting(part) ? drawOtherWays(run, part, index, share, gap) : []))}
     </svg>
   )
 }
 
 /** A thin line outside the ring for each way that isn't taken. */
-function otherWays(run: Run, parting: Parting, index: number, share: number, gap: number) {
+function drawOtherWays(run: Run, parting: Parting, index: number, share: number, gap: number) {
   const { before, own } = piecesOf(run, index)
   if (!own) return []
   return parting.branches

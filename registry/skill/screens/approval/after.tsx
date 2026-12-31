@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-import { Signal, type SignalPress } from '@/components/ui/signal'
+import { Approval, type ApprovalPress } from '@/components/ui/approval'
 import { Stack } from '@/components/ui/stack'
-import { Track } from '@/components/ui/track'
+import { Ring } from '@/components/ui/ring'
 import { act, createRun, type Run } from '@/lib/signalbox-run'
 
 const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -17,14 +17,14 @@ const planned = createRun({
     { id: 'pay', name: 'Pay the refund', note: '€40', needsPerson: true },
   ],
 })
-const waiting = (['order', 'reason'] as const).reduce<Run>((run, stop) => {
-  const started = act(run, { by: 'agent', do: 'start', stop, at: now() }).run
-  return act(started, { by: 'agent', do: 'finish', stop, at: now() }).run
+const waiting = (['order', 'reason'] as const).reduce<Run>((run, step) => {
+  const started = act(run, { by: 'agent', do: 'start', step, at: now() }).run
+  return act(started, { by: 'agent', do: 'finish', step, at: now() }).run
 }, planned)
 const asking = act(waiting, {
   by: 'agent',
   do: 'ask',
-  stop: 'pay',
+  step: 'pay',
   question: 'Pay €40 back to Anna Berg?',
   note: "The order came two weeks late. A refund can't be taken back.",
   at: now(),
@@ -32,7 +32,7 @@ const asking = act(waiting, {
 
 export function Refund() {
   const [run, setRun] = useState(asking)
-  const press = (what: SignalPress) => {
+  const press = (what: ApprovalPress) => {
     const outcome = act(run, { ...what, at: now() })
     setRun(outcome.run)
     return outcome.ok ? undefined : outcome.reason
@@ -40,9 +40,9 @@ export function Refund() {
   return (
     <Stack render={<main />} gap={6} className="bg-page p-6 font-text text-ink">
       <h1 className="text-2xl">Refund for Anna Berg</h1>
-      <Track run={run}>
-        <Signal run={run} align="center" onPress={press} />
-      </Track>
+      <Ring run={run}>
+        <Approval run={run} align="center" onPress={press} />
+      </Ring>
     </Stack>
   )
 }

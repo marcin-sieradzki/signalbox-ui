@@ -13,14 +13,14 @@ Where something stands, as a shape and a word.
   Why: People learn the words, and so do agents that read the page.
 - Choose the status by what it means: `waiting` is for what needs a person.
   Id: badge/status-by-meaning
-  Why: The shapes are the ones a Track uses, so they have to mean the same.
+  Why: The shapes are the ones a Ring uses, so they have to mean the same.
 
 ## Don't
 
-- Don't use it for a Stop in a Run.
-  Id: badge/no-run-stop
-  Instead: Use Stop.
-  Why: Stop takes the state and its word from the Run itself.
+- Don't use it for a Step in a Run.
+  Id: badge/no-run-step
+  Instead: Use Step.
+  Why: Step takes the state and its word from the Run itself.
 - Don't use a colour of your own on it.
   Id: badge/no-own-colour
   Instead: Choose another status.

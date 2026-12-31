@@ -3,14 +3,14 @@
 import { useState } from 'react'
 
 import { Board } from '@/components/ui/board'
-import type { SignalPress } from '@/components/ui/signal'
+import type { ApprovalPress } from '@/components/ui/approval'
 import { act, createRun, type Action, type Run } from '@/lib/signalbox-run'
 
 const doing = (run: Run, ...actions: object[]) =>
   actions.reduce<Run>((now, action) => act(now, { by: 'agent', at: '10:40', ...action } as Action).run, run)
-const done = (stop: string, say: string) => [
-  { do: 'start', stop },
-  { do: 'finish', stop, say },
+const done = (step: string, say: string) => [
+  { do: 'start', step },
+  { do: 'finish', step, say },
 ]
 
 const report = createRun({
@@ -32,12 +32,12 @@ const trip = createRun({
         {
           id: 'harbour',
           name: 'Harbour Hotel',
-          stops: [{ id: 'harbour', name: 'Harbour Hotel', note: '€182 a night', needsPerson: true }],
+          steps: [{ id: 'harbour', name: 'Harbour Hotel', note: '€182 a night', needsPerson: true }],
         },
         {
           id: 'garden',
           name: 'Garden Hotel',
-          stops: [{ id: 'garden', name: 'Garden Hotel', note: '€164 a night', needsPerson: true }],
+          steps: [{ id: 'garden', name: 'Garden Hotel', note: '€164 a night', needsPerson: true }],
         },
       ],
     },
@@ -54,10 +54,10 @@ const refund = createRun({
 })
 
 const start = [
-  doing(report, { do: 'start', stop: 'read' }),
+  doing(report, { do: 'start', step: 'read' }),
   doing(trip, ...done('dates', 'Found dates that suit all six people'), ...done('compare', 'Compared three hotels'), {
     do: 'ask',
-    stop: 'harbour',
+    step: 'harbour',
     question: 'Book Harbour Hotel for three nights?',
     note: 'Free cancellation until 4 March',
   }),
@@ -67,14 +67,14 @@ const start = [
 /** Three agents at work. The Board opens at the one that needs a person. */
 export function ThreeRuns() {
   const [runs, setRuns] = useState(start)
-  const press = (what: SignalPress, run: Run) => {
+  const press = (what: ApprovalPress, run: Run) => {
     const outcome = act(run, { ...what, at: '10:43' })
     let next = outcome.run
-    // After a Reroute this agent asks about the other hotel.
-    if (outcome.ok && what.do === 'reroute') {
+    // After a Switch way this agent asks about the other hotel.
+    if (outcome.ok && what.do === 'switch-way') {
       next = doing(next, {
         do: 'ask',
-        stop: what.to,
+        step: what.to,
         question: `Book ${what.to === 'garden' ? 'Garden' : 'Harbour'} Hotel for three nights?`,
       })
     }

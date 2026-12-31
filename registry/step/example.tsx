@@ -1,5 +1,5 @@
 import { Grid } from '@/components/ui/grid'
-import { Stop } from '@/components/ui/stop'
+import { Step } from '@/components/ui/step'
 
 /** Each state has its own shape and word, so none depends on its colour. */
 export function EveryState() {
@@ -14,16 +14,16 @@ export function EveryState() {
           { name: 'Garden Hotel', state: 'skipped' },
           { name: 'Pay the refund', state: 'failed', note: 'The bank said no' },
         ] as const
-      ).map((stop) => (
-        <li key={stop.name}>
-          <Stop stop={stop} />
+      ).map((step) => (
+        <li key={step.name}>
+          <Step step={step} />
         </li>
       ))}
     </Grid>
   )
 }
 
-/** A more exact word, for a Stop the Run is held before. */
+/** A more exact word, for a Step the Run is held before. */
 export function OwnWord() {
-  return <Stop stop={{ name: 'Pay the refund', state: 'planned' }} word="Held by you since 10:12" />
+  return <Step step={{ name: 'Pay the refund', state: 'planned' }} word="Held by you since 10:12" />
 }

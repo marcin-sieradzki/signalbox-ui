@@ -21,7 +21,7 @@ afterEach(async () => {
 
 const items = [
   { value: 'hold', label: 'Hold run', keywords: ['stop'], shortcut: 'mod+shift+h' },
-  { value: 'off', label: 'Reroute', disabled: true },
+  { value: 'off', label: 'Switch way', disabled: true },
   {
     label: 'For everyone',
     items: [{ value: 'delete', label: 'Delete run', confirm: 'Deletes Team trip', shortcut: 'mod+shift+d' }],
@@ -57,7 +57,7 @@ describe.each(both)('$name', ({ role, ref, safe, Shown, open }) => {
     const did = vi.fn()
     await render(<Shown onAction={did} />)
     await open()
-    await item(/Reroute/).click({ force: true })
+    await item(/Switch way/).click({ force: true })
     expect(did).not.toHaveBeenCalled()
     await item(/Hold run/).click()
     expect(did.mock.calls).toEqual([['hold']])

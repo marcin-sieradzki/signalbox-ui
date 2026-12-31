@@ -112,12 +112,12 @@ test('a problem is read out at once, and good news waits', async () => {
   await render(
     <>
       <Alert kind="problem" title="Stopped" />
-      <Alert kind="done" title="Arrived" />
+      <Alert kind="done" title="Finished" />
     </>,
   )
   const roleOf = (text: string) => page.getByText(text).element().closest('[role]')?.getAttribute('role')
   expect(roleOf('Stopped')).toBe('alert')
-  expect(roleOf('Arrived')).toBe('status')
+  expect(roleOf('Finished')).toBe('status')
 })
 
 test.each([

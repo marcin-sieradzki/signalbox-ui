@@ -1,15 +1,15 @@
 # Signalbox UI
 
-**The agent-first design system.** Agents build with it, agents operate it, and people stay in control. An agent's work shows as a Run on a Track, and a person can hold it, approve it or send it another way. Built on Vercel's UI SDK. Made by [Marcin Sieradzki](https://www.marcinsieradzki.com).
+**The agent-first design system.** Agents build with it, agents operate it, and people stay in control. An agent's work shows as a Run on a Ring, and a person can hold it, approve it or send it another way. Built on Vercel's UI SDK. Made by [Marcin Sieradzki](https://www.marcinsieradzki.com).
 
-**Status: early.** Button, Stack, Grid, Track, Stop, Log, Signal, Board, Tabs, Segmented Control, Accordion, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Command, Badge, Alert, Avatar, Card, Progress, Skeleton, Table, Empty State, Toast, Message List, Composer, Reasoning View, Tool Call and the form components (Field, Input, Textarea, Checkbox, Radio Group, Switch, Slider, Select, Combobox and Date Picker) are built. The landing page and its Scripted agent are in `site/ui/landing`. It lives at [signalbox.marcinsieradzki.com](https://signalbox.marcinsieradzki.com). Until launch every page there asks search engines not to list it: `X-Robots-Tag` in `site/vercel.json`, to be removed on the day.
+**Status: early.** Button, Stack, Grid, Ring, Step, Log, Approval, Board, Tabs, Segmented Control, Accordion, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Command, Badge, Alert, Avatar, Card, Progress, Skeleton, Table, Empty State, Toast, Message List, Composer, Reasoning View, Tool Call and the form components (Field, Input, Textarea, Checkbox, Radio Group, Switch, Slider, Select, Combobox and Date Picker) are built. The landing page and its Scripted agent are in `site/ui/landing`. It lives at [signalbox.marcinsieradzki.com](https://signalbox.marcinsieradzki.com). Until launch every page there asks search engines not to list it: `X-Robots-Tag` in `site/vercel.json`, to be removed on the day.
 
 ## What it will hold
 
-- **The Track set:** Board, Track, Stop, Signal, Branch and Log.
+- **The Ring set:** Board, Ring, Step, Approval, Branch and Log.
 - **Core components:** 30 everyday pieces, from Button to Date Picker.
 - **Layout:** Stack and Grid, with fixed spacing choices.
-- **Chat:** message list, composer, tool call and reasoning view, sharing a Run with the Track.
+- **Chat:** message list, composer, tool call and reasoning view, sharing a Run with the Ring.
 - **The agent kit:** usage rules and tested examples beside every component, a misuse check, a skill, an MCP server and a public before-and-after test.
 
 Install is through the shadcn CLI, so the styled source lands in your app and is yours to change. UI SDK stays an npm dependency at an exact version.
