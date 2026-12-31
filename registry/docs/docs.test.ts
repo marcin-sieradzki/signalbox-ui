@@ -1,15 +1,19 @@
 import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 
-import { afterAll, beforeAll, expect, test } from 'vitest'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 
 import button from '../button/entry.ts'
 import { readDocs, toLlmsTxt } from './docs.ts'
-import { toMarkdown } from './markdown.ts'
+import { toMarkdown, type Docs } from './markdown.ts'
 
 const root = resolve(import.meta.dirname, '../..')
 const url = 'https://signalbox.example'
 let copy: string
+let docs: Docs[]
+
+// Each reading compiles the component with TypeScript, which takes seconds while the browser tests use the same cores.
+vi.setConfig({ testTimeout: 60_000 })
 
 // A copy of what the docs are read from, to break without touching the real one.
 beforeAll(async () => {
@@ -20,7 +24,8 @@ beforeAll(async () => {
     ),
     symlink(join(root, 'node_modules'), join(copy, 'node_modules')),
   ])
-})
+  docs = await read()
+}, 60_000)
 afterAll(() => rm(copy, { recursive: true, force: true }))
 
 const read = () => readDocs(join(copy, 'registry'), [button], url)
@@ -37,17 +42,16 @@ async function broken(file: string, from: string, to: string) {
   }
 }
 
-test('props come from the types, ours first and without what every element takes', async () => {
-  const [docs] = await read()
-  expect(docs?.props[0]).toMatchObject({ name: 'kind', type: "'action' | 'strong' | 'line'", default: 'line' })
-  const names = docs?.props.map(({ name }) => name)
+test('props come from the types, ours first and without what every element takes', () => {
+  const [page] = docs
+  expect(page?.props[0]).toMatchObject({ name: 'kind', type: "'action' | 'strong' | 'line'", default: 'line' })
+  const names = page?.props.map(({ name }) => name)
   expect(names).toContain('pendingAnnouncement')
   expect(names).not.toContain('onMouseEnter')
   expect(names).not.toContain('style')
 })
 
-test('the Markdown page and llms.txt say the same as the page', async () => {
-  const docs = await read()
+test('the Markdown page and llms.txt say the same as the page', () => {
   const markdown = toMarkdown(docs[0]!)
   expect(markdown).toContain(`npx shadcn@latest add ${url}/r/button.json`)
   expect(markdown).toContain('<Button kind="action">Approve</Button>')
