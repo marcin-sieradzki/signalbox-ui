@@ -53,7 +53,7 @@ export function FieldBox({
 }
 
 export function FieldName({ className, children }: { className?: string; children: ReactNode }) {
-  return <FieldLabel className={cn('font-semibold data-disabled:text-ink-quiet', className)}>{children}</FieldLabel>
+  return <FieldLabel className={cn('font-medium data-disabled:text-ink-quiet', className)}>{children}</FieldLabel>
 }
 
 /** The help, and under it the error while there is one. */
@@ -63,7 +63,7 @@ export function FieldWords({ help, error }: Words) {
       {help && <FieldDescription className="text-ink-quiet">{help}</FieldDescription>}
       <FieldError
         match={error ? true : undefined}
-        className="font-semibold text-stop"
+        className="font-medium text-stop"
         render={(props, { message }) => (
           <div {...props}>
             <span className="flex gap-2">

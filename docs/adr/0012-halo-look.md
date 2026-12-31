@@ -1,0 +1,7 @@
+# Halo: soft light, and a Run as a ring
+
+The look is `design/`, chosen by Marcin on 2026-12-31. It replaces the control room of 0005, which looked too much like Perron and like a railway. Dark first: neutral greys, Geist, round buttons and panels, a little light on upper edges and behind the one thing that matters. The main action has the colour of the text. Blue means at work or switched on, pink means a person is needed, and both also stand in words and shapes.
+
+A Run is a ring with a piece for each Stop, clockwise from the top. A line of Stops needed two layouts, a marker that travelled and joints for side lines; a ring needs one, fits a phone and a wide screen, and leaves room in its middle for the question a person has to answer. The names of the Stops stand in a list around, beside or under it, because a ring alone says nothing to a screen reader. More than about twelve Stops are too small to tell apart, and then the list carries it.
+
+The motion of 0005 stays: things start fast, land softly and don't bounce, and every move has a reduced-motion version.

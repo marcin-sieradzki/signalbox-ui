@@ -8,10 +8,13 @@ export type Status = 'planned' | 'running' | 'waiting' | 'done' | 'skipped' | 'f
 /** Six shapes that differ without their colour. */
 const shapes: Record<Status, { path: string; className: string; dash?: string }> = {
   planned: { path: 'M8 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11', className: 'stroke-ink-quiet', dash: '2 2.3' },
-  running: { path: 'M4.5 3L12 8L4.5 13Z', className: 'fill-action stroke-action-edge' },
-  waiting: { path: 'M2.5 6H13.5V10H2.5Z', className: 'fill-stop stroke-stop' },
-  done: { path: 'M8 3.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9', className: 'stroke-clear stroke-3' },
-  skipped: { path: 'M2.5 11C4 3.5 12 3.5 13.5 11', className: 'stroke-ink-quiet stroke-2' },
+  running: { path: 'M8 2.5A5.5 5.5 0 1 1 2.5 8', className: 'stroke-clear stroke-3' },
+  waiting: {
+    path: 'M8 2a6 6 0 1 1 0 12a6 6 0 1 1 0-12M8 4.5V8.5M8 10.5V11.5',
+    className: 'fill-stop stroke-page stroke-2',
+  },
+  done: { path: 'M2.5 8.5L6.5 12.5L13.5 4', className: 'stroke-ink stroke-2' },
+  skipped: { path: 'M3 8H13', className: 'stroke-ink-quiet stroke-2' },
   failed: { path: 'M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5', className: 'stroke-stop stroke-3' },
 }
 

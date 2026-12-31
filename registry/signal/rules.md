@@ -24,7 +24,7 @@ Where a person lets a Run go on, stops it or sends it another way.
 - Return the reason when a press is refused.
   Id: signal/return-refusal
   Why: Otherwise the person thinks that the button is broken.
-- Show it beside its Track.
+- Show it with its Track: in the middle of the ring with `align="center"`, or beside it.
   Id: signal/beside-its-track
   Why: The Track tells a screen reader what changed. A Signal alone is silent.
 

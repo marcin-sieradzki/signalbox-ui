@@ -12,8 +12,8 @@ const links = [
 
 export function Header() {
   return (
-    <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 lg:px-11">
-      <NavLink href="/" className="gap-3 font-display text-xl font-bold">
+    <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-11">
+      <NavLink href="/" className="gap-3 font-display text-xl font-medium">
         <Mark />
         Signalbox UI
       </NavLink>
@@ -32,13 +32,21 @@ export function Header() {
   )
 }
 
-/** A signal with its lamp lit. */
+/** A ring with one piece at work. */
 function Mark() {
   return (
-    <svg width="18" height="30" viewBox="0 0 18 30" aria-hidden="true">
-      <rect x="1" y="1" width="16" height="28" rx="2" className="fill-none stroke-ink" strokeWidth="2" />
-      <rect x="5" y="7" width="8" height="4" className="fill-ink" />
-      <circle cx="9" cy="21" r="4" className="fill-action stroke-ink" strokeWidth="1.5" />
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 26 26"
+      aria-hidden="true"
+      className="fill-none"
+      strokeWidth="4"
+      strokeLinecap="round"
+    >
+      <path d="M16.2 3.5A10 10 0 0 1 22.5 16.2" className="stroke-clear" />
+      <path d="M19 21A10 10 0 0 1 7 21" className="stroke-ink" />
+      <path d="M3.5 16.2A10 10 0 0 1 9.8 3.5" className="stroke-ink" />
     </svg>
   )
 }

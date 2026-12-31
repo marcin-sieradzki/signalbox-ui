@@ -72,7 +72,7 @@ export function Composer({
         gap={2}
         align="end"
         className={cn(
-          'rounded-control border border-control bg-panel p-1',
+          'rounded-panel border border-control bg-panel p-1.5',
           'transition-colors duration-150 ease-settle hover:border-ink motion-reduce:transition-none',
           'outline-ink has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2',
           error && 'border-stop',
@@ -107,7 +107,7 @@ export function Composer({
           </Button>
         )}
       </Stack>
-      <p role="alert" className={cn(error ? 'pt-2 text-sm font-semibold text-stop' : 'sr-only')}>
+      <p role="alert" className={cn(error ? 'pt-2 text-sm font-medium text-stop' : 'sr-only')}>
         {error}
       </p>
     </div>

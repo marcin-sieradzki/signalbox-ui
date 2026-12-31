@@ -31,16 +31,16 @@ export function Switch({ children, help, error, className, ...props }: SwitchPro
           'group/switch relative my-2 flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-control border border-control bg-panel px-1 after:absolute after:-inset-2',
           'transition-colors duration-150 ease-settle motion-reduce:transition-none',
           'outline-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2',
-          'data-checked:border-strong data-checked:bg-strong',
+          'data-checked:border-clear data-checked:bg-clear data-checked:shadow-clear',
           'data-invalid:border-stop',
-          'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-well',
+          'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-well data-disabled:shadow-none',
         )}
         {...props}
       >
         <SwitchThumb
           className={cn(
             'block size-5 rounded-control bg-ink-quiet transition-transform duration-300 ease-settle motion-reduce:transition-none',
-            'data-checked:translate-x-6 data-checked:bg-on-strong data-disabled:bg-control rtl:data-checked:-translate-x-6',
+            'data-checked:translate-x-6 data-checked:bg-on-clear data-disabled:bg-control rtl:data-checked:-translate-x-6',
           )}
         />
       </UiSdkSwitch>

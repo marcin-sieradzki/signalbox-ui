@@ -47,18 +47,18 @@ export default async function Page({ params }: Props) {
   const { name, title, group, install, rules, props, examples } = await find(params)
   const [first, ...more] = examples
   return (
-      <Stack direction={{ base: 'down', lg: 'across' }} gap={{ base: 0, lg: 16 }} className="lg:px-11 lg:pt-12 lg:pb-24">
+      <Stack direction={{ base: 'down', lg: 'across' }} gap={{ base: 0, lg: 16 }} className="mx-auto max-w-7xl lg:px-11 lg:pt-12 lg:pb-24">
         <ComponentsNav pages={pages} current={name} />
         <main id="content" className="flex min-w-0 flex-1 flex-col gap-12 px-5 pt-8 pb-16 lg:gap-14 lg:p-0">
           <Stack gap={3}>
             <p className="text-sm text-ink-quiet">{group}</p>
-            <h1 className="font-display text-4xl font-bold tracking-tight lg:text-5xl">{title}</h1>
+            <h1 className="font-display text-4xl font-medium tracking-display lg:text-5xl">{title}</h1>
             <p className="max-w-xl text-lg text-ink-quiet">{rules.summary}</p>
           </Stack>
           {first && <Example component={name} {...first} />}
 
           <Section id="install">
-            <Stack direction="across" gap={3} align="center" className="rounded-control bg-well py-1.5 pr-1.5 pl-4">
+            <Stack direction="across" gap={3} align="center" className="rounded-panel border border-line bg-panel py-2 pr-2 pl-5">
               <code className="min-w-0 flex-1 font-code text-sm wrap-anywhere">{install}</code>
               <CopyButton text={install} label="Copy" what="the install command" />
             </Stack>
@@ -97,7 +97,7 @@ export default async function Page({ params }: Props) {
             <Stack gap={10}>
             {more.map((example) => (
               <Stack key={example.name} gap={3}>
-                <h3 className="text-lg font-semibold">{example.title}</h3>
+                <h3 className="text-lg font-medium">{example.title}</h3>
                 <p className="max-w-xl text-ink-quiet">{example.description}</p>
                 <Example component={name} {...example} />
               </Stack>
@@ -111,7 +111,7 @@ export default async function Page({ params }: Props) {
               {props.map((prop) => (
                 <Stack key={prop.name} direction={{ base: 'down', lg: 'across' }} gap={{ base: 1, lg: 6 }} className="border-b border-line py-4">
                   <dt className="flex flex-col gap-1 lg:w-56 lg:shrink-0">
-                    <code className="font-code text-sm font-semibold">{prop.name}</code>
+                    <code className="font-code text-sm font-medium">{prop.name}</code>
                     <code className="font-code text-sm wrap-anywhere text-ink-quiet">{prop.type}</code>
                   </dt>
                   <dd>
@@ -136,7 +136,7 @@ export default async function Page({ params }: Props) {
             <Stack direction="across" gap={3} wrap>
               <NavLink
                 href={`/docs/${name}.md`}
-                className="border border-control px-4 text-sm font-semibold hover:border-ink hover:bg-well"
+                className="border border-line bg-raised px-5 text-sm font-medium shadow-raised hover:bg-well"
               >
                 Open as Markdown
               </NavLink>
@@ -152,7 +152,7 @@ export default async function Page({ params }: Props) {
 function Section({ id, children }: { id: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
-      <h2 id={id} className="scroll-mt-8 font-display text-2xl font-bold tracking-tight">
+      <h2 id={id} className="scroll-mt-8 font-display text-2xl font-medium tracking-display">
         {sections.find((section) => section.id === id)?.title}
       </h2>
       {children}
@@ -165,7 +165,7 @@ function Rule({ id, rule, children }: { id: string; rule: string; children: Reac
   return (
     <li id={id.split('/')[1]} className="flex scroll-mt-8 flex-col gap-1 border-b border-line py-4 lg:flex-row lg:gap-6">
       <div className="flex-1">
-        <p className="font-semibold">
+        <p className="font-medium">
           <Prose>{rule}</Prose>
         </p>
         <p className="mt-1 font-code text-xs text-ink-quiet">{id}</p>

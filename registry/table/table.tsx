@@ -55,7 +55,7 @@ export function Table<Row>({ label, columns, rows, rowKey, className }: TablePro
                     scope={index === 0 ? 'row' : undefined}
                     className={cn(
                       'py-3 pe-4 last:pe-0',
-                      index === 0 && 'font-semibold',
+                      index === 0 && 'font-medium',
                       align === 'end' && 'font-code tabular-nums',
                       place(align),
                     )}

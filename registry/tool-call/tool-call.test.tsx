@@ -91,7 +91,7 @@ test('an agent can hold from the chat, and is refused when it tries to approve, 
   const press = async (verb: string) =>
     (await agent.act({ steps: [{ ref: `${verb}, Team trip, in the chat`, action: 'press' }] })).ok
   expect(await press('Approve Harbour Hotel')).toBe(false)
-  expect(await press('Reroute to Garden Hotel')).toBe(false)
+  expect(await press('Use Garden Hotel')).toBe(false)
   expect(now()).toEqual(waiting)
   expect(await press('Hold Harbour Hotel')).toBe(true)
   await expect.poll(() => both('book-harbour')).toEqual(['Held', 'Held'])

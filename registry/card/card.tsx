@@ -23,10 +23,13 @@ export function Card({ title, level = 3, children, actions, className }: CardPro
     // An agent hears the name of the card for every control in it.
     <section
       aria-label={title}
-      className={cn('min-w-0 rounded-panel border border-line bg-panel p-6 font-text text-sm text-ink', className)}
+      className={cn(
+        'min-w-0 rounded-panel border border-line bg-panel p-6 shadow-raised font-text text-sm text-ink',
+        className,
+      )}
     >
       <Stack gap={4}>
-        <Heading className="text-base font-semibold wrap-anywhere">{title}</Heading>
+        <Heading className="text-base font-medium wrap-anywhere">{title}</Heading>
         {children}
         {actions && (
           <Stack direction="across" gap={2} wrap>

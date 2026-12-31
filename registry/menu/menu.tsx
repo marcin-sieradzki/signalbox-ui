@@ -83,7 +83,7 @@ export function Menu({
             <Fragment key={item.label}>
               {index > 0 && <MenuSeparator className="my-1 h-0.5 bg-line" />}
               <MenuGroup>
-                <MenuGroupLabel className="px-3 py-2 text-xs font-semibold text-ink-quiet">{item.label}</MenuGroupLabel>
+                <MenuGroupLabel className="px-3 py-2 text-xs font-medium text-ink-quiet">{item.label}</MenuGroupLabel>
                 {item.items.map((one) => (
                   <Action key={one.value} {...one} />
                 ))}

@@ -27,24 +27,29 @@ export type SignalProps = Omit<HTMLAttributes<HTMLElement>, 'style' | 'className
    * buttons, so that no two share one.
    */
   place?: string
-  /** Leaves out the lamps and the word beside them, where the state already stands above it. */
+  /** `center` is for the middle of a Track's ring, which shows the state as well. */
+  align?: 'start' | 'center'
+  /** Leaves out the light and the word beside them, where the state already stands above it. */
   compact?: boolean
   /** Classes to add. */
   className?: string
 }
 
 /** Where a person lets a Run go on, stops it or sends it another way. */
-export function Signal({ run, onPress, place, compact, className, ...props }: SignalProps) {
+export function Signal({ run, onPress, place, align = 'start', compact, className, ...props }: SignalProps) {
   const [refused, setRefused] = useState<string>()
   const { state, word, title, note } = says(run)
   const stop = currentStop(run)
   // One that failed is closed for good. The others stay in sight, and say why once it is too late.
   const ways = waysFrom(run)
   const tooLate = ways.find((way) => way.why)?.why
+  const centred = align === 'center'
   const over = state === 'arrived' || state === 'failed'
-  const buttons = !over || ways.length > 0
+  // In the ring there is only room for what can still be done.
+  const offered = centred ? ways.filter((way) => !way.why) : ways
+  const buttons = !over || offered.length > 0
   const reason = useId()
-  const stay = useStay(over)
+  const stay = useStay(`${over} ${offered.length}`)
 
   const press = async (what: SignalPress) => {
     setRefused(undefined)
@@ -67,21 +72,36 @@ export function Signal({ run, onPress, place, compact, className, ...props }: Si
       {...props}
     >
       {/* The buttons go under the question where there is no room beside it, however wide the screen is. */}
-      <Stack direction="across" gap={{ base: 4, sm: 6 }} justify="between" wrap>
-        <Stack direction="across" gap={4} className="min-w-0 flex-1 basis-56">
-          {!compact && <Lamps state={state} />}
-          <Stack gap={1} className="min-w-0">
-            {!compact && (
-              <p className={cn('font-bold', state === 'running' || state === 'arrived' ? 'text-clear' : 'text-stop')}>
-                {word}
-              </p>
+      <Stack
+        direction={centred ? 'down' : 'across'}
+        gap={centred ? { base: 3, sm: 6 } : { base: 4, sm: 6 }}
+        align={centred ? 'center' : 'start'}
+        justify="between"
+        wrap={!centred}
+      >
+        <Stack
+          gap={centred ? { base: 1, sm: 2 } : 1}
+          className={cn('min-w-0', centred ? 'text-center' : 'flex-1 basis-56')}
+        >
+          {!compact && (
+            <Stack direction="across" gap={2} align="center" justify={centred ? 'center' : 'start'}>
+              <Light state={state} />
+              <p className={cn('font-medium', looks[state].text)}>{word}</p>
+            </Stack>
+          )}
+          <p
+            className={cn(
+              'font-medium wrap-anywhere text-balance',
+              compact ? 'text-base' : 'font-display text-xl tracking-display',
+              centred && 'text-xl @xl:text-4xl',
             )}
-            <p className={cn('font-semibold wrap-anywhere', compact ? 'text-base' : 'font-display text-xl')}>{title}</p>
-            {note && <p className="text-ink-quiet">{note}</p>}
-          </Stack>
+          >
+            {title}
+          </p>
+          {note && <p className="text-balance text-ink-quiet">{note}</p>}
         </Stack>
         {buttons && (
-          <Stack direction="across" gap={3} align="start" wrap>
+          <Stack direction="across" gap={centred ? 2 : 3} align="start" justify={centred ? 'center' : 'start'} wrap>
             {!over && (
               <Button
                 key="approve"
@@ -111,11 +131,11 @@ export function Signal({ run, onPress, place, compact, className, ...props }: Si
                 {hold ? 'Release' : 'Hold'}
               </Button>
             )}
-            {ways.map((way, index) => (
+            {offered.map((way, index) => (
               <Button
                 key={index}
                 kind={state === 'failed' && index === 0 ? 'action' : 'line'}
-                aria-label={`Reroute to ${way.name}, ${suffix}`}
+                aria-label={`Use ${way.name}, ${suffix}`}
                 aria-describedby={way.why ? reason : undefined}
                 data-agent-confirm={`Sends ${run.name} by ${way.name} instead`}
                 disabled={Boolean(way.why)}
@@ -126,18 +146,18 @@ export function Signal({ run, onPress, place, compact, className, ...props }: Si
                   return press({ by: 'person', do: 'reroute', to: way.id })
                 }}
               >
-                Reroute to {way.name}
+                Use {way.name}
               </Button>
             ))}
           </Stack>
         )}
       </Stack>
-      {tooLate && (
+      {tooLate && !centred && (
         <p id={reason} className="mt-3 text-ink-quiet">
           The run can no longer change its way. {tooLate}
         </p>
       )}
-      <p role="alert" className={cn(refused && 'mt-3 text-stop')}>
+      <p role="alert" className={cn(refused && 'mt-3 text-stop', centred && 'text-center')}>
         {refused}
       </p>
     </div>
@@ -148,7 +168,7 @@ export function Signal({ run, onPress, place, compact, className, ...props }: Si
  * For a box whose buttons can go away: once `gone` changes, a person who was on one stays at the box, not at
  * the top of the page. Spread it on the box.
  */
-export function useStay(gone: boolean) {
+export function useStay(gone: boolean | string) {
   const ref = useRef<HTMLDivElement>(null)
   const inside = useRef(false)
   useLayoutEffect(() => {
@@ -197,22 +217,23 @@ function says(run: Run) {
   return { state, word: 'Clear', title: `${stop.name} is next`, note: stop.ask?.approved ? 'Approved.' : undefined }
 }
 
-/** A bar for stop and a ring for go: they differ in shape and in place, not only in colour. */
-function Lamps({ state }: { state: ReturnType<typeof runState> }) {
-  const go = state === 'running' || state === 'arrived'
+const looks: Record<ReturnType<typeof runState>, { text: string; light: string }> = {
+  running: { text: 'text-clear', light: 'stroke-clear' },
+  waiting: { text: 'text-stop', light: 'fill-stop stroke-stop' },
+  held: { text: 'text-stop', light: 'stroke-stop' },
+  arrived: { text: 'text-ink', light: 'fill-ink stroke-ink' },
+  failed: { text: 'text-stop', light: 'stroke-stop' },
+}
+
+/** A small ring in the state's own shape: open at work, full when it asks, in dots while held, crossed out if it failed. */
+function Light({ state }: { state: ReturnType<typeof runState> }) {
   return (
-    <svg width="22" height="44" viewBox="0 0 22 44" aria-hidden="true" className="shrink-0">
-      <path d="M1 1H21V43H1Z" className="fill-panel stroke-ink stroke-2" />
-      {state === 'failed' ? (
-        <path d="M6 7.5L16 17.5M16 7.5L6 17.5" className="stroke-stop stroke-3" />
-      ) : (
-        <path d="M5 10H17V15H5Z" className={cn('transition-colors duration-300', go ? 'fill-rail' : 'fill-stop')} />
-      )}
-      <circle
-        cx="11"
-        cy="31"
-        r="5"
-        className={cn('fill-none stroke-3 transition-colors duration-300', go ? 'stroke-clear' : 'stroke-rail')}
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
+      <path
+        d={state === 'failed' ? 'M2 2L12 12M12 2L2 12' : 'M7 2A5 5 0 1 1 7 12A5 5 0 1 1 7 2'}
+        strokeDasharray={state === 'held' ? '0.1 5.13' : undefined}
+        strokeLinecap="round"
+        className={cn('fill-none stroke-3 transition-colors duration-300', looks[state].light)}
       />
     </svg>
   )

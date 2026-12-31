@@ -23,8 +23,8 @@ export function Avatar({ name, src, nameIsBeside, className }: AvatarProps) {
       aria-label={nameIsBeside ? undefined : name}
       aria-hidden={nameIsBeside}
       className={cn(
-        'inline-grid size-9 shrink-0 place-items-center overflow-hidden rounded-control border border-line bg-well',
-        'font-code text-xs font-semibold text-ink select-none',
+        'inline-grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-well',
+        'font-code text-xs font-medium text-ink select-none',
         className,
       )}
     >

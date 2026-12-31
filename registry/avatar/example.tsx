@@ -16,7 +16,7 @@ export function People() {
       {people.map(({ name, status, word }) => (
         <Stack key={name} direction="across" gap={3} align="center">
           <Avatar name={name} nameIsBeside />
-          <span className="flex-1 font-semibold">{name}</span>
+          <span className="flex-1 font-medium">{name}</span>
           <Badge status={status}>{word}</Badge>
         </Stack>
       ))}

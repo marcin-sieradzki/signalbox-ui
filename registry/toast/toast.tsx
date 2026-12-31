@@ -59,7 +59,7 @@ export function Toasts({ label = 'Messages', className }: ToastsProps) {
       {({ title, data }) => (
         <UiSdkToast
           className={cn(
-            'absolute inset-x-0 bottom-0 flex items-center gap-3.5 rounded-panel border border-line bg-panel p-2 ps-4 shadow-panel select-none',
+            'absolute inset-x-0 bottom-0 flex items-center gap-3.5 rounded-panel border border-line bg-raised p-2 ps-5 shadow-panel select-none',
             'font-text text-sm text-ink outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
             'transition-all duration-300 ease-settle motion-reduce:transition-none data-swiping:transition-none',
             'data-ending-style:opacity-0 data-starting-style:-bottom-4 data-starting-style:opacity-0',
@@ -71,7 +71,7 @@ export function Toasts({ label = 'Messages', className }: ToastsProps) {
         >
           <StatusShape status={(data as Status | undefined) ?? 'done'} />
           <span className="min-w-0 flex-1 py-1.5">
-            <ToastTitle className="font-semibold" />
+            <ToastTitle className="font-medium" />
             <ToastDescription className="text-ink-quiet" />
           </span>
           <ToastAction

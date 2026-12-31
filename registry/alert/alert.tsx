@@ -29,13 +29,13 @@ export function Alert({ kind, title, children, action, className }: AlertProps) 
   return (
     <div
       role={kind === 'problem' ? 'alert' : 'status'}
-      className={cn('w-full rounded-control border bg-panel p-4 font-text text-sm text-ink', edge, className)}
+      className={cn('w-full rounded-panel border bg-panel p-5 font-text text-sm text-ink', edge, className)}
     >
       <Stack direction="across" gap={3} align="start">
         {status && <StatusShape status={status} className="mt-0.5" />}
         <Stack gap={3} align="start" className="min-w-0 flex-1">
           <div>
-            <p className={cn('font-bold', look)}>{title}</p>
+            <p className={cn('font-medium', look)}>{title}</p>
             {children && <div>{children}</div>}
           </div>
           {action}

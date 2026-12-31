@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box;min-width:0}
+.root{container-type:inline-size;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--text);min-height:100%;-webkit-font-smoothing:antialiased}
+.wrap{padding-left:max(20px,calc((100% - 1200px)/2),4cqw);padding-right:max(20px,calc((100% - 1200px)/2),4cqw)}
+.root h1,.root h2,.root h3,.root p{margin:0}h1,h2{text-wrap:balance}
+.root button,.root input{font:inherit;color:inherit}.root button{cursor:pointer}.root button:disabled{cursor:not-allowed}
+.root a{color:inherit}.root :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.nb{white-space:nowrap}.root .c-act h3:not(:first-child){margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}.top nav{display:flex;align-items:center;gap:26px;font-size:16px}.top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;position:relative;white-space:nowrap}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.line{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}
+.f{display:flex;flex-direction:column;gap:7px}.f em{font-style:normal;font-size:15px}
+.root table{width:100%;border-collapse:collapse;text-align:left}.root .n{text-align:right;font-variant-numeric:tabular-nums}
+.root pre{margin:0;overflow-x:auto;font:500 16px/1.7 var(--code)}.root code{font-family:var(--code)}
+.send{display:flex;gap:10px}.send input{flex:1}
+.sw{padding:0;border:0;flex:none}.ck{padding:0;flex:none;display:grid;place-items:center}.ck svg{width:20px;height:20px;fill:none;stroke-width:3;stroke:currentColor}.ck[aria-checked=false] svg{visibility:hidden}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;padding:0;border:0}
+.grid{display:grid}.card{display:flex;flex-direction:column}
+.agents{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}.foot a{min-height:44px;display:flex;align-items:center;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){.root *{animation:none!important;transition:none!important}}
+@container (max-width:760px){.top nav a{display:none}.agents{grid-template-columns:1fr}}
+
+.root{--bg:#101216;--ink:#f4f6fa;--soft:#a7aebb;--glass:#ffffff0f;--glass2:#ffffff1a;--edge:#ffffff24;--lit:#ffffff40;--ctl:#ffffff73;--main:#f4f6fa;--onmain:#101216;--done:#f4f6fa;--work:#8ccbff;--ask:#ff8fb4;--off:#ffffff1f;--bad:#ff9d9d;--focus:#8ccbff;--glow:#2a3240;--text:'Geist',system-ui,sans-serif;--code:'Geist Mono',monospace;background:radial-gradient(900px 760px at 50% 760px,var(--glow),transparent) no-repeat,var(--bg)}
+.root[data-theme=light]{--bg:#e4e8ee;--ink:#12151b;--soft:#4d5563;--glass:#ffffffa6;--glass2:#ffffff;--edge:#ffffff;--lit:#fff;--ctl:#12151b80;--main:#12151b;--onmain:#fff;--done:#12151b;--work:#0a6ac2;--ask:#c2185b;--off:#12151b1f;--bad:#b3161b;--focus:#0a6ac2;--glow:#fff}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.01em}.seg0{fill:none;stroke:var(--off);stroke-width:8;stroke-linecap:round}.seg0.on{stroke:var(--done)}.seg0.work{stroke:var(--work)}.seg0.held{stroke:var(--ask)}
+.root h1{font:500 clamp(46px,7cqw,88px)/1 var(--text);letter-spacing:-.055em;max-width:9.5em}.root h2{font:500 clamp(34px,4.6cqw,58px)/1.04 var(--text);letter-spacing:-.045em}.root h3{font:500 18px/1.3 var(--text);color:var(--soft)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding-top:44px;padding-bottom:36px}.lead{font-size:21px;color:var(--soft)}.cta{justify-content:center;margin-top:6px}
+.b{min-height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--edge);background:var(--glass);font-weight:500!important;box-shadow:inset 0 1px 0 var(--lit);transition:background .25s,box-shadow .25s}.b:hover:not(:disabled){background:var(--glass2)}.b.main{background:var(--main);color:var(--onmain)!important;border-color:transparent;box-shadow:0 8px 30px -8px var(--main)}.b.main:hover:not(:disabled){background:var(--main);box-shadow:0 10px 40px -4px var(--main)}.b.strong{background:var(--glass2)}.b.big{min-height:52px;border-radius:26px}.b.small{min-height:44px}
+.b:disabled{color:var(--soft)!important;box-shadow:none;background:transparent}
+[data-theme=light] .b:not(.main){box-shadow:0 1px 2px #12151b26,0 6px 16px -8px #12151b40}
+.stage{display:grid;grid-template-columns:1fr minmax(0,660px) 1fr;grid-template-areas:"d d d";position:relative}.dial{grid-column:2;grid-row:1/3;position:relative;aspect-ratio:1;display:grid;place-items:center}.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.a{fill:none;stroke-width:34;stroke-linecap:round;stroke:var(--off);transition:stroke .6s}.a.done{stroke:var(--done)}.a.ask,.a.held{stroke:var(--ask)}.a.ask{filter:drop-shadow(0 0 22px var(--ask))}.a.held{stroke-dasharray:1 46}.a.work{stroke:var(--work);filter:drop-shadow(0 0 18px var(--work));animation:br 1.6s ease-in-out infinite}@keyframes br{50%{stroke-opacity:.45}}
+[data-theme=light] .a{filter:drop-shadow(0 6px 10px #12151b30)!important}
+.mid{position:relative;width:61%;text-align:center;display:flex;flex-direction:column;align-items:center}.q{font-size:clamp(27px,3.3cqw,42px);line-height:1.06;letter-spacing:-.04em;font-weight:500;text-wrap:balance}.why{color:var(--soft);margin-top:14px!important;text-wrap:balance}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}.acts .main{padding:0 34px}
+.lab{display:contents;list-style:none}.lab li{list-style:none;display:flex;flex-direction:column;gap:2px}.lab b{font-weight:500;font-size:21px;letter-spacing:-.02em}.l1,.l2{grid-column:3;padding-left:0}.l3,.l4{grid-column:1;text-align:right}.l1,.l4{grid-row:1;align-self:start;padding-top:92px}.l2,.l3{grid-row:2;align-self:end;padding-bottom:92px}
+.st{color:var(--soft)}.st.ask,.st.held{color:var(--ask);font-weight:500}.st.work{color:var(--work);font-weight:500}
+.say{grid-column:1/4;text-align:center;color:var(--soft);margin-top:18px!important}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:44px}.others div{display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:32px}.others div,.card,.cmd,.agents pre{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lit)}[data-theme=light] .others div,[data-theme=light] .card,[data-theme=light] .agents pre{box-shadow:0 20px 40px -24px #12151b59}.others svg{width:56px;height:56px;flex:none}.others span{color:var(--soft);display:flex;flex-direction:column}.others b{font-weight:500;color:var(--ink);font-size:19px}
+.parts{padding-top:128px}.parts h2{text-align:center}.grid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}.card{border-radius:36px;padding:28px;gap:18px}.c-list{grid-column:span 2}
+.seg{display:flex;padding:5px;border-radius:29px;background:var(--off)}.seg button{flex:1;min-height:46px;border:0;border-radius:24px;background:none;font-weight:500!important}.seg button[aria-pressed=true]{background:var(--main);color:var(--onmain)!important}
+.sw{width:68px;height:44px;background:none;position:relative}.sw::before{content:"";position:absolute;inset:5px 0;border-radius:20px;background:var(--off);box-shadow:inset 0 0 0 1.5px var(--ctl);transition:background .3s}.sw i{position:absolute;left:5px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.sw[aria-checked=true]::before{background:var(--work);box-shadow:0 0 22px -4px var(--work)}.sw[aria-checked=true] i{transform:translateX(34px);background:var(--bg)}
+.ck{width:44px;height:44px;background:none;border:0;position:relative}.ck::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px solid var(--ctl)}.ck svg{position:relative;width:16px;height:16px;stroke-width:3.4}.ck[aria-checked=true]{color:var(--bg)!important}.ck[aria-checked=true]::before{background:var(--work);border-color:var(--work)}
+.f span{color:var(--soft)}.f input[type=text],.send input{height:50px;border-radius:25px;border:1px solid var(--ctl);background:transparent;padding:0 20px}.send input::placeholder{color:var(--soft);opacity:1}.f.bad input{border-color:var(--bad)}.f em{color:var(--bad)}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--work) var(--p),var(--off) var(--p))}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--main);border:0;box-shadow:0 0 0 7px var(--glass2)}
+.c-chat .me{align-self:flex-end;background:var(--main);color:var(--onmain);border-radius:24px;padding:11px 18px;max-width:86%}.tool{display:flex;flex-direction:column;border-radius:22px;background:var(--off);padding:12px 18px;color:var(--soft)}.tool b{font-weight:500;color:var(--ink)}.send{margin-top:auto}
+.root th,.root td{padding:13px 0;border-top:1px solid var(--off);font-weight:400}.root thead th{border:0;padding-top:0;color:var(--soft)}.root tbody th{font-weight:500}
+.c-dlg{justify-content:center;text-align:center;align-items:center;background:var(--glass2)}.root .c-dlg h3{color:var(--ink);font-size:31px;letter-spacing:-.04em}.c-dlg p{color:var(--soft)}.c-dlg .row{justify-content:center;margin-top:8px}
+.agents{padding-top:128px;padding-bottom:112px;gap:40px 64px}.agents p{color:var(--soft);font-size:20px;margin-top:18px}.cmd{margin-top:26px;border-radius:26px;padding:14px 24px;font-size:16px}.agents pre{border-radius:36px;padding:34px;font-size:18px}
+.foot{padding-top:20px;padding-bottom:30px;color:var(--soft)}
+@container (max-width:1060px){.stage{display:flex;flex-direction:column;align-items:center}.dial{width:100%;max-width:660px}.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin:22px 0 0;padding:0}.lab li{grid-column:auto!important;grid-row:auto!important;padding:0!important;text-align:left!important}.grid,.others{grid-template-columns:1fr}.c-list{grid-column:auto}}
+@container (max-width:760px){.dial{width:calc(100% + 24px)}.a{stroke-width:26}.mid{width:72%}.q{font-size:24px}.why{font-size:15px;line-height:1.35;margin-top:8px!important}.acts{gap:8px;margin-top:12px}.acts .b{padding:0 16px;font-size:15px;min-height:44px}.acts .main{padding:0 26px}.parts,.agents{padding-top:84px}.card{padding:22px}.cmd{font-size:14px;padding:14px 20px}}
+</style>
+</helmet>
+<div class="root" id="top" data-theme="{{theme}}"><header class="wrap top"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(-84 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(6 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(96 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 " stroke-dasharray="31.8 163.4" transform="rotate(186 32 32)"></circle></svg><span>Signalbox UI</span></a><nav aria-label="Main"><a href="#components">Components</a><a href="#top">Docs</a><a href="#top">GitHub</a><button class="b small" type="button" onClick="{{flip}}">{{themeLabel}}</button></nav></header><main><section class="wrap hero"><h1>The <span class="nb">agent-first</span> design system.</h1><p class="lead">Agents build with it, agents operate it, and people stay in control.</p><div class="row cta"><button class="b main" type="button" onClick="{{copy}}">{{copyLabel}}</button><a class="b" href="#components">See components</a></div></section>
+<section class="wrap stage" aria-label="A run you can try"><div class="dial"><svg class="ring" viewBox="0 0 560 560" aria-hidden="true"><path d="M306.3 49.5 A232 232 0 0 1 510.5 253.7" class="a done"></path><path d="M510.5 306.3 A232 232 0 0 1 306.3 510.5" class="a done"></path><path d="M253.7 510.5 A232 232 0 0 1 49.5 306.3" class="a {{book.k}}"></path><path d="M49.5 253.7 A232 232 0 0 1 253.7 49.5" class="a {{invite.k}}"></path></svg><div class="mid"><sc-if value="{{open}}" hint-placeholder-val="{{true}}"><p class="q">Book {{hotel.name}} for three nights?</p><p class="why">{{hotel.note}}</p></sc-if><sc-if value="{{working}}" hint-placeholder-val="{{false}}"><p class="q">Booking {{hotel.name}}</p></sc-if><sc-if value="{{sending}}" hint-placeholder-val="{{false}}"><p class="q">Sending six invites</p></sc-if><sc-if value="{{done}}" hint-placeholder-val="{{false}}"><p class="q">Everyone is invited</p></sc-if><div class="acts"><sc-if value="{{open}}" hint-placeholder-val="{{true}}"><button class="b main big" type="button" onClick="{{approve}}" disabled="{{approveOff}}">Approve</button><button class="b big" type="button" onClick="{{hold}}" disabled="{{closed}}">{{holdLabel}}</button><button class="b big" type="button" onClick="{{swap}}" disabled="{{closed}}">{{other}}</button></sc-if><sc-if value="{{done}}" hint-placeholder-val="{{false}}"><button class="b big" type="button" onClick="{{again}}">Run it again</button></sc-if></div></div></div>
+<ol class="lab"><li class="l1"><b>Find dates</b><span class="st done">12 to 15 March</span></li><li class="l2"><b>Compare hotels</b><span class="st done">3 with six free rooms</span></li><li class="l3"><b>Book a hotel</b><span class="st {{book.k}}">{{book.w}}</span></li><li class="l4"><b>Send invites</b><span class="st {{invite.k}}">{{invite.w}}</span></li></ol><p class="say" role="status">{{say}}</p></section>
+<section class="wrap others" aria-label="Other runs"><div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(-84 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 work" stroke-dasharray="31.8 163.4" transform="rotate(6 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 " stroke-dasharray="31.8 163.4" transform="rotate(96 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 " stroke-dasharray="31.8 163.4" transform="rotate(186 32 32)"></circle></svg><span><b>Weekly report</b>Reading 4 sources</span></div><div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(-84 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(6 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 held" stroke-dasharray="31.8 163.4" transform="rotate(96 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 " stroke-dasharray="31.8 163.4" transform="rotate(186 32 32)"></circle></svg><span><b>Refund check</b>Held by you since 10:12</span></div><div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(-84 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(6 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(96 32 32)"></circle><circle cx="32" cy="32" r="26" class="seg0 on" stroke-dasharray="31.8 163.4" transform="rotate(186 32 32)"></circle></svg><span><b>Inbox</b>12 replies written</span></div></section><section class="wrap parts" id="components"><h2>Soft light, clear edges</h2><div class="grid">
+<div class="card c-act"><h3>Buttons</h3><div class="row"><button class="b main" type="button" onClick="{{send}}" aria-busy="{{busy}}"><span>Send invites</span><sc-if value="{{busy}}" hint-placeholder-val="{{false}}"><i class="spin" aria-hidden="true"></i></sc-if></button><button class="b strong" type="button">Save</button><button class="b" type="button">Cancel</button></div>
+<h3>Show</h3><div class="seg" role="group" aria-label="Which runs to show"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.name}}</button></sc-for></div>
+<div class="line"><span id="ha-sw">Ask me before paying</span><button type="button" class="sw" role="switch" aria-checked="{{on}}" aria-labelledby="ha-sw" onClick="{{toggle}}"><i></i></button></div>
+<div class="line"><span id="ha-ck">Breakfast for everyone</span><button type="button" class="ck" role="checkbox" aria-checked="{{ck}}" aria-labelledby="ha-ck" onClick="{{tick}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5"></path></svg></button></div></div>
+<div class="card c-form"><h3>Form</h3><label class="f"><span>Where to</span><input type="text" value="Copenhagen"></label><label class="f bad"><span>People</span><input type="text" value="0" aria-invalid="true" aria-describedby="ha-e"><em id="ha-e">Enter at least one person.</em></label>
+<label class="f"><span>Most a night: €{{bud}}</span><input type="range" min="100" max="300" value="{{bud}}" onInput="{{slide}}" onChange="{{slide}}" style="--p: {{pct}}"></label></div>
+<div class="card c-chat"><h3>Chat</h3><p class="me">Find us a hotel near the harbour.</p><p class="it">Three have six free rooms. Harbour Hotel is closest, and you can still cancel it.</p><div class="tool"><b>Compared hotels</b><span>3 found, 2 within budget</span></div><div class="send"><input type="text" aria-label="Message to the agent" placeholder="Write to the agent"><button class="b main" type="button">Send</button></div></div>
+<div class="card c-list"><h3>All runs</h3><table><thead><tr><th scope="col">Run</th><th scope="col">State</th><th scope="col" class="n">Cost</th></tr></thead><tbody><tr><th scope="row">Team trip</th><td><span class="st {{book.k}}">{{book.w}}</span></td><td class="n">€0.42</td></tr><tr><th scope="row">Weekly report</th><td><span class="st work">Reading</span></td><td class="n">€0.18</td></tr><tr><th scope="row">Refund check</th><td><span class="st held">Held by you</span></td><td class="n">€0.07</td></tr><tr><th scope="row">Inbox</th><td><span class="st done">Done</span></td><td class="n">€0.31</td></tr></tbody></table></div>
+<div class="card c-dlg" role="group" aria-label="Example of a dialog"><h3>Stop this run?</h3><p>The hotel stays booked. No more invites go out.</p><div class="row"><button class="b main" type="button">Stop the run</button><button class="b" type="button">Keep it going</button></div></div>
+</div></section><section class="wrap agents"><div><h2>Written so agents get it right</h2><p>Each component comes with its own rules, tested examples and a check that fails on misuse. An agent can never approve its own work.</p><div class="cmd"><code>npx shadcn add @signalbox/button</code></div></div><pre tabindex="0" aria-label="Example code"><code>&lt;Button
+  kind="action"
+  onClick={bookHotel}
+&gt;
+  Book hotel
+&lt;/Button&gt;</code></pre></section></main><footer class="wrap foot"><a href="https://www.marcinsieradzki.com">marcinsieradzki.com</a><span>Built on Vercel’s UI SDK</span></footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["light", "dark"], "default": "dark"}, "$preview": {"width": 1280, "height": 3011}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 'ask', garden: false, tab: 0, on: true, ck: true, bud: 200, busy: false, copied: false }; this.timers = []; }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  later(f, ms) { this.timers.push(setTimeout(f, ms)); }
+  renderVals() {
+    const S = this.state, set = (x) => this.setState(x), s = S.s;
+    const theme = S.theme ?? this.props.theme ?? 'dark';
+    const hotel = S.garden ? { name: 'Garden Hotel', price: 164, note: '€164 a night. Twelve minutes further by metro.' } : { name: 'Harbour Hotel', price: 182, note: '€182 a night. Free cancellation until 4 March.' };
+    const booked = s === 'send' || s === 'done';
+    const st = (k, w) => ({ k, w });
+    const book = { ask: st('ask', 'Needs you'), held: st('held', 'Held by you'), book: st('work', 'Booking now'), send: st('done', 'Booked'), done: st('done', 'Booked') }[s];
+    const invite = s === 'send' ? st('work', 'Sending now') : s === 'done' ? st('done', 'Sent') : st('next', s === 'held' ? 'Waits' : 'Next');
+    const open = s === 'ask' || s === 'held';
+    return {
+      theme, themeLabel: theme === 'dark' ? 'Light' : 'Dark', flip: () => set({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      hotel, book, invite, open, ask: s === 'ask', held: s === 'held', working: s === 'book', booked, sending: s === 'send', done: s === 'done', notDone: s !== 'done', closed: !open,
+      other: S.garden ? 'Use Harbour Hotel' : 'Use Garden Hotel', holdLabel: s === 'held' ? 'Release' : 'Hold',
+      say: s === 'held' ? 'Held. Nothing happens until you release it.' : s === 'book' ? 'Approved. The agent is booking it.' : s === 'send' ? 'Booked. Six invites are going out.' : s === 'done' ? 'Done. Six people have their invite.' : 'The agent waits for you.',
+      approve: () => { if (s !== 'ask') return; set({ s: 'book' }); this.later(() => { set({ s: 'send' }); this.later(() => set({ s: 'done' }), 2200); }, 2200); },
+      hold: () => open && set({ s: s === 'held' ? 'ask' : 'held' }), swap: () => open && set({ garden: !S.garden }), again: () => set({ s: 'ask', garden: false }),
+      approveOff: s !== 'ask',
+      copy: () => { set({ copied: true }); this.later(() => set({ copied: false }), 1600); }, copyLabel: S.copied ? 'Copied' : 'Copy prompt',
+      tabs: ['Now', 'Done', 'All'].map((name, i) => ({ name, on: S.tab === i, pick: () => set({ tab: i }) })),
+      on: S.on, toggle: () => set({ on: !S.on }), onWord: S.on ? 'On' : 'Off', ck: S.ck, tick: () => set({ ck: !S.ck }),
+      bud: S.bud, slide: (e) => set({ bud: Number(e.target.value) }), pct: (S.bud - 100) / 2 + '%',
+      busy: S.busy, idle: !S.busy, send: () => { set({ busy: true }); this.later(() => set({ busy: false }), 1800); },
+    };
+  }
+}
+</script>
+</body>
+</html>

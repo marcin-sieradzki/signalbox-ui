@@ -5,9 +5,12 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const merge = extendTailwindMerge({
   extend: {
     theme: {
-      radius: ['control', 'panel'],
+      radius: ['check', 'control', 'panel'],
+      shadow: ['raised', 'panel', 'action', 'clear'],
       font: ['text', 'display', 'code'],
       ease: ['settle'],
+      tracking: ['display'],
+      'drop-shadow': ['stop', 'clear'],
     },
   },
 })

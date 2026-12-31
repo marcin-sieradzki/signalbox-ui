@@ -40,8 +40,9 @@ export function Refund() {
   return (
     <Stack render={<main />} gap={6} className="bg-page p-6 font-text text-ink">
       <h1 className="text-2xl">Refund for Anna Berg</h1>
-      <Track run={run} direction={{ base: 'down', sm: 'across' }} />
-      <Signal run={run} onPress={press} />
+      <Track run={run}>
+        <Signal run={run} align="center" onPress={press} />
+      </Track>
     </Stack>
   )
 }

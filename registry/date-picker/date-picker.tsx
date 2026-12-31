@@ -116,13 +116,13 @@ export function DatePicker({
       >
         <span className="flex items-center justify-between gap-2 pb-2">
           <CalendarPrevious render={<Button className="size-11 px-0" children={<Arrow way="back" />} />} />
-          <CalendarHeading className="font-semibold" />
+          <CalendarHeading className="font-medium" />
           <CalendarNext render={<Button className="size-11 px-0" children={<Arrow way="on" />} />} />
         </span>
         <CalendarGrid className="w-full border-separate border-spacing-0">
           <CalendarWeekdays>
             {(index) => (
-              <CalendarWeekday index={index} className="h-8 text-center text-xs font-semibold text-ink-quiet" />
+              <CalendarWeekday index={index} className="h-8 text-center text-xs font-medium text-ink-quiet" />
             )}
           </CalendarWeekdays>
           <CalendarWeeks>{(cell) => <CalendarDay value={cell.date} className={dayLook} />}</CalendarWeeks>
@@ -137,7 +137,7 @@ const dayLook = cn(
   'size-10 cursor-pointer rounded-control text-center align-middle font-medium outline-ink select-none',
   'hover:bg-well focus-visible:outline-2 focus-visible:-outline-offset-2',
   // Today has a line under it, so it is not told by colour alone.
-  'data-today:font-bold data-today:underline data-today:decoration-2 data-today:underline-offset-4',
+  'data-today:font-medium data-today:underline data-today:decoration-2 data-today:underline-offset-4',
   'not-data-range-middle:data-selected:bg-strong not-data-range-middle:data-selected:text-on-strong',
   'data-range-middle:rounded-none data-range-middle:bg-well',
   'data-preview:bg-well data-preview:text-ink',

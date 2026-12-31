@@ -17,7 +17,7 @@ export function Textarea({ className, ...props }: TextareaProps) {
     <UiSdkTextarea
       autoResize
       className={cn(
-        'min-h-24 resize-y py-2.5 w-full min-w-0 rounded-control border border-control bg-panel px-3 font-text text-sm font-medium text-ink',
+        'min-h-24 resize-y py-2.5 w-full min-w-0 rounded-control border border-control bg-panel px-4 font-text text-sm font-medium text-ink',
         'placeholder:text-ink-quiet hover:border-ink',
         'transition-colors duration-150 ease-settle motion-reduce:transition-none',
         'outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',

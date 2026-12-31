@@ -37,7 +37,7 @@ const asking = act(
   },
 ).run
 
-/** One Run in two places. Approve, hold or reroute it in the chat or under the Track, and both follow. */
+/** One Run in two places. Approve, hold or reroute it in the chat or in the ring, and both follow. */
 export function OneRunTwoViews() {
   const [run, setRun] = useState(asking)
   const press = (what: SignalPress) => {
@@ -47,10 +47,9 @@ export function OneRunTwoViews() {
   }
   return (
     <Stack gap={8} className="w-full">
-      <Stack gap={6}>
-        <Track run={run} direction={{ base: 'down', sm: 'across' }} />
-        <Signal run={run} onPress={press} />
-      </Stack>
+      <Track run={run}>
+        <Signal run={run} align="center" onPress={press} />
+      </Track>
       <MessageList
         label="Chat about Team trip"
         className="h-auto border-t border-line"

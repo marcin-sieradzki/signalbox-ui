@@ -58,14 +58,14 @@ export function Drawer({
       <DrawerBackdrop className="bg-scrim" />
       <DrawerContent
         className={cn(
-          'flex h-full w-full max-w-sm flex-col gap-4 bg-panel p-6 font-text text-sm text-ink',
+          'flex h-full w-full max-w-sm flex-col gap-4 bg-raised p-6 font-text text-sm text-ink',
           'outline-ink focus-visible:outline-2 focus-visible:-outline-offset-2',
           side === 'end' ? 'border-s border-line' : 'border-e border-line',
           className,
         )}
       >
         <Stack direction="across" gap={4} align="start" justify="between">
-          <DrawerTitle className="min-w-0 py-2 font-display text-xl font-semibold wrap-anywhere">{title}</DrawerTitle>
+          <DrawerTitle className="min-w-0 py-2 font-display text-xl font-medium wrap-anywhere">{title}</DrawerTitle>
           <UiSdkDrawerClose
             render={
               <Button aria-label="Close" className="size-11 shrink-0 px-0">

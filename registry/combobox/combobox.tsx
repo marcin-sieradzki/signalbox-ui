@@ -84,7 +84,7 @@ export function Combobox({
           {items.map((item) =>
             'items' in item ? (
               <ComboboxGroup key={item.label}>
-                <ComboboxGroupLabel className="px-3 py-2 text-xs font-semibold text-ink-quiet">
+                <ComboboxGroupLabel className="px-3 py-2 text-xs font-medium text-ink-quiet">
                   {item.label}
                 </ComboboxGroupLabel>
                 {item.items.map((one) => (

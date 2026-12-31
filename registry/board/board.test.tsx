@@ -63,35 +63,30 @@ test('never changes the Run under a finger', async () => {
   await expect.element(signal()).toHaveAccessibleName('Signal for Team trip')
 })
 
-test('on a phone the controls are above the Track, and only the chosen Run is drawn', async () => {
+test('draws only the chosen Run, with its controls in the ring and the Stops under it on a phone', async () => {
   await page.viewport(390, 900)
   await render(<ThreeRuns />)
   await expect.element(signal()).toBeVisible()
   expect(seen('Send invites')).toHaveLength(1)
   expect(seen('Write report')).toHaveLength(0)
-  expect(signal().element().getBoundingClientRect().bottom).toBeLessThan(
-    seen('Find dates')[0]!.getBoundingClientRect().top,
-  )
-})
-
-test('between a phone and a wide screen the Tracks scroll inside the Board', async () => {
-  await page.viewport(700, 900)
-  await render(<ThreeRuns />)
-  const list = page.getByRole('region', { name: 'Agents at work' }).element().querySelector('ul')!
-  expect(list.scrollWidth).toBeGreaterThan(list.clientWidth)
+  const box = (element: Element) => element.getBoundingClientRect()
+  const ring = box(document.querySelectorAll('[data-ring]')[3]!)
+  expect(box(signal().element()).top).toBeGreaterThan(ring.top)
+  expect(box(signal().element()).bottom).toBeLessThan(ring.bottom)
+  expect(box(seen('Find dates')[0]!).top).toBeGreaterThan(ring.bottom)
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth)
 })
 
-test('in a narrow place on a wide screen, the buttons go under the question', async () => {
+test('goes by the room it has, not by the screen', async () => {
   await page.viewport(1200, 900)
   await render(
     <Stack className="w-3xl">
       <ThreeRuns />
     </Stack>,
   )
-  const question = signal().getByText('Book Harbour Hotel for three nights?')
-  await expect.element(question).toBeVisible()
-  expect(question.element().getBoundingClientRect().width).toBeGreaterThan(200)
+  await expect.element(signal()).toBeVisible()
+  const ring = document.querySelectorAll('[data-ring]')[3]!.getBoundingClientRect()
+  expect(seen('Find dates')[0]!.getBoundingClientRect().top).toBeGreaterThan(ring.bottom)
 })
 
 test.each([

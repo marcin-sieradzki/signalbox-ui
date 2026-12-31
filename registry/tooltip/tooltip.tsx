@@ -34,7 +34,7 @@ export function Tooltip({ label, children, side = 'top', className, ...props }: 
         sideOffset={8}
         collisionPadding={8}
         className={cn(
-          'rounded-control bg-strong px-2.5 py-1.5 font-text text-xs font-semibold text-on-strong',
+          'rounded-control bg-strong px-2.5 py-1.5 font-text text-xs font-medium text-on-strong',
           'transition-all duration-150 ease-settle motion-reduce:transition-none data-instant:transition-none',
           'data-ending-style:opacity-0 data-starting-style:opacity-0',
           'data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1',

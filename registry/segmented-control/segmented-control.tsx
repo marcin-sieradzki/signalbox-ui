@@ -11,7 +11,7 @@ import {
 
 import { cn } from '@/lib/signalbox'
 
-const row = 'relative flex w-full rounded-control bg-well p-1 font-text text-sm font-semibold text-ink'
+const row = 'relative flex w-full rounded-control bg-well p-1 font-text text-sm font-medium text-ink'
 const item = 'flex min-h-9 min-w-0 flex-1 items-center justify-center rounded-control px-3 whitespace-nowrap'
 
 export type SegmentedControlProps = Omit<SegmentedControlOptions<string>, 'orientation' | 'onValueChange'> & {

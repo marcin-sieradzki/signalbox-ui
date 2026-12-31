@@ -25,7 +25,7 @@ One step of a Run: its name, and its state as a shape and a word.
 - Don't place Stops in a row to draw a Run.
   Id: stop/no-hand-made-track
   Instead: Use Track.
-  Why: Track draws the line, the Branches and the Train, and tells a screen reader what changed.
+  Why: Track draws the ring and the Branches, and tells a screen reader what changed.
 - Don't change the shapes or show one without its word.
   Id: stop/no-shape-alone
   Instead: Use `word` when the usual word isn't exact enough.

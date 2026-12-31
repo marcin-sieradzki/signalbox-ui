@@ -7,9 +7,9 @@ import { Button as UiSdkButton, type ButtonProps as UiSdkButtonProps } from '@ui
 import { cn } from '@/lib/signalbox'
 
 const kinds = {
-  action: 'border-action-edge bg-action text-on-action hover:bg-action-hover',
-  strong: 'border-strong bg-strong text-on-strong hover:border-strong-hover hover:bg-strong-hover',
-  line: 'border-control bg-transparent text-ink hover:border-ink hover:bg-well',
+  action: 'border-action-edge bg-action text-on-action shadow-action hover:bg-action-hover',
+  strong: 'border-ink bg-raised text-ink shadow-raised hover:bg-well',
+  line: 'border-line bg-raised text-ink shadow-raised hover:bg-well',
 }
 
 export type ButtonProps = Omit<UiSdkButtonProps, 'className' | 'children' | 'render' | 'style'> & {
@@ -31,13 +31,13 @@ export function Button({ kind = 'line', className, children, ...props }: ButtonP
   return (
     <UiSdkButton
       className={cn(
-        'group/button relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border px-4',
-        'font-text text-sm font-semibold whitespace-nowrap select-none',
-        'transition-colors duration-150 ease-settle motion-reduce:transition-none',
+        'group/button relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border px-5',
+        'font-text text-sm font-medium whitespace-nowrap select-none',
+        'transition-all duration-150 ease-settle motion-reduce:transition-none',
         'outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
         kinds[kind],
         'data-pending:cursor-progress',
-        'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-transparent data-disabled:text-ink-quiet',
+        'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-transparent data-disabled:text-ink-quiet data-disabled:shadow-none',
         className,
       )}
       {...props}

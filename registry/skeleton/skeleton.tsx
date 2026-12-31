@@ -20,7 +20,7 @@ export function Skeleton({ label, shape = 'rows', count = 3, className }: Skelet
   return (
     <div role="status" aria-busy="true" className={cn('w-full', shape === 'block' && 'h-24', className)}>
       <span className="sr-only">{label}</span>
-      {shape === 'block' && <Piece className="size-full rounded-control" />}
+      {shape === 'block' && <Piece className="size-full rounded-panel" />}
       {shape === 'text' &&
         each.map((index) => (
           <Piece key={index} className={cn('my-2 h-3', index === count - 1 && index > 0 ? 'w-3/5' : 'w-full')} />

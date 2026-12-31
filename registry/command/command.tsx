@@ -50,14 +50,14 @@ export function Command({
       onAction={(value) => onAction(value)}
       className={cn('group/command flex w-full min-w-0 flex-col gap-2 font-text text-sm text-ink', className)}
     >
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className="font-medium">
         {label}
       </label>
       <CommandInput
         id={id}
         placeholder={placeholder}
         className={cn(
-          'min-h-11 w-full min-w-0 rounded-control border border-control bg-panel px-3 font-medium',
+          'min-h-11 w-full min-w-0 rounded-control border border-control bg-panel px-4 font-medium',
           'placeholder:text-ink-quiet hover:border-ink',
           'outline-ink focus-visible:outline-2 focus-visible:outline-offset-2',
         )}
@@ -67,7 +67,7 @@ export function Command({
         {items.map((item) =>
           'items' in item ? (
             <CommandGroup key={item.label}>
-              <CommandGroupLabel className="px-3 py-2 text-xs font-semibold text-ink-quiet">
+              <CommandGroupLabel className="px-3 py-2 text-xs font-medium text-ink-quiet">
                 {item.label}
               </CommandGroupLabel>
               {item.items.map((one) => (
