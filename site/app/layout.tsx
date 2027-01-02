@@ -7,9 +7,9 @@ import { Header } from '../ui/header'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://signalbox.marcinsieradzki.com'),
-  title: { default: 'Signalbox UI, the agent-first design system', template: '%s, Signalbox UI' },
+  title: { default: 'Signalbox UI, a design system for people and agents', template: '%s, Signalbox UI' },
   description:
-    'The agent-first design system, for React. Agents build with it, agents operate it, and people stay in control.',
+    'A React design system written for people and agents. Everyday components, light and dark, that install as source you can change.',
 }
 export const viewport: Viewport = { colorScheme: 'dark light' }
 

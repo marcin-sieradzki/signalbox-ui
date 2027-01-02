@@ -5,9 +5,9 @@ import { NavLink } from './nav-link'
 import { ThemeButton } from './theme-button'
 
 const links = [
-  { href: '/#chat', label: 'Chat' },
   { href: '/docs/button', label: 'Components' },
-  { href: '/#agents', label: 'For agents' },
+  { href: '/#install', label: 'Install' },
+  { href: '/#agents', label: 'Agents' },
 ]
 
 export function Header() {
