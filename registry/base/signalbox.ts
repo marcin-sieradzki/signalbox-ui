@@ -6,11 +6,11 @@ const merge = extendTailwindMerge({
   extend: {
     theme: {
       radius: ['check', 'control', 'panel'],
-      shadow: ['raised', 'panel', 'action', 'live'],
+      shadow: ['raised', 'panel'],
       font: ['text', 'display', 'code'],
       ease: ['settle'],
       tracking: ['display'],
-      'drop-shadow': ['alert', 'live'],
+      'drop-shadow': ['alert'],
     },
   },
 })

@@ -7,7 +7,7 @@ import { Button as UiSdkButton, type ButtonProps as UiSdkButtonProps } from '@ui
 import { cn } from '@/lib/signalbox'
 
 const kinds = {
-  action: 'border-action-edge bg-action text-on-action shadow-action hover:bg-action-hover',
+  action: 'border-action-edge bg-action text-on-action hover:bg-action-hover',
   strong: 'border-ink bg-raised text-ink shadow-raised hover:bg-well',
   line: 'border-line bg-raised text-ink shadow-raised hover:bg-well',
 }

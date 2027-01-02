@@ -1,6 +1,6 @@
 # Signalbox UI
 
-The agent-first design system: agents build with it, agents operate it, and people stay in control.
+A design system written for people and agents: both read its rules and work the same controls.
 
 ## Runs
 

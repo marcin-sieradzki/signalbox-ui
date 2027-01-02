@@ -20,12 +20,11 @@ import { ToolCall } from '@/components/ui/tool-call'
 import { currentStep, isParting, type Run } from '@/lib/signalbox-run'
 
 import { answer, readLimits } from './agent'
-import { DotChart } from './dot-chart'
 import { hotels, whyChosen, type Hotel } from './script'
 import { heading, wide } from './styles'
 import { useRuns } from './use-runs'
 
-/** The parts of the landing page that share the Runs: the Board, the chat and the controls. */
+/** What agents do, on the landing page. The Board, the chat and the controls share the Runs. */
 export function Landing() {
   const [said, setSaid] = useState<Message[]>([])
   const add = (from: Message['from'], content: string) =>
@@ -42,7 +41,17 @@ export function Landing() {
     add('agent', await answer(text))
   }
   return (
-    <>
+    <section id="agents" aria-labelledby="agents-title" className="pt-24">
+      <Stack gap={4} className={`pb-10 ${wide}`}>
+        <h2 id="agents-title" className={heading}>
+          When an agent does the work
+        </h2>
+        <p className="max-w-xl text-ink-quiet">
+          Some apps have agents that book, pay or send. A ring shows each step, and a person can approve it, hold it or
+          choose another way.
+        </p>
+      </Stack>
+
       <Board runs={[runs.report, runs.trip, runs.refund]} onPress={press} label="Agents at work" className={wide} />
       <Stack
         direction={{ base: 'down', sm: 'across' }}
@@ -62,12 +71,10 @@ export function Landing() {
         </Stack>
       </Stack>
 
-      <section id="chat" aria-labelledby="chat-title" className={`pt-24 ${wide}`}>
+      <div id="chat" className={`pt-16 ${wide}`}>
         <Stack direction={{ base: 'down', lg: 'across' }} gap={{ base: 6, lg: 16 }}>
           <Stack gap={4} className="min-w-0 lg:flex-1">
-            <h2 id="chat-title" className={heading}>
-              One run, on the board and in chat
-            </h2>
+            <h3 className="font-display text-2xl font-medium tracking-display">The same run, in a chat</h3>
             <p className="max-w-xl text-ink-quiet">
               Approve here and the ring above moves on. The chat and the board are two views of the same run.
             </p>
@@ -94,27 +101,17 @@ export function Landing() {
             <Composer label="Message the agent" onSend={say} />
           </Stack>
         </Stack>
-      </section>
+      </div>
 
-      <section id="controls" aria-labelledby="controls-title" className={`pt-24 ${wide}`}>
-        <Stack gap={8}>
-          <h2 id="controls-title" className={heading}>
-            Soft light, clear edges
-          </h2>
-          <Grid columns={{ base: 1, lg: 3 }} gap={6}>
-            <Card title="Runs by day">
-              <DotChart />
-            </Card>
-            <Card title="What the agent may do">
-              <LimitControls />
-            </Card>
-            <Card title="Agent log">
-              <TripLog run={runs.trip} />
-            </Card>
-          </Grid>
-        </Stack>
-      </section>
-    </>
+      <Grid columns={{ base: 1, lg: 2 }} gap={6} className={`pt-6 ${wide}`}>
+        <Card title="What the agent may do">
+          <LimitControls />
+        </Card>
+        <Card title="Agent log">
+          <TripLog run={runs.trip} />
+        </Card>
+      </Grid>
+    </section>
   )
 }
 

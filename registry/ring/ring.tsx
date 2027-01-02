@@ -219,7 +219,6 @@ export function MiniRing({ run, large = false, className }: MiniRingProps) {
                 looks[look],
                 (!lit || isHeld) && 'opacity-0',
                 large && look === 'waiting' && 'drop-shadow-alert',
-                large && look === 'running' && 'drop-shadow-live',
               )}
             />
             {isHeld && (

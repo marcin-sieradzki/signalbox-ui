@@ -3,7 +3,7 @@ export const colors = {
   /** Behind everything. */
   page: { light: '#E4E8EE', dark: '#101216' },
   /** Light behind the one thing on a page that matters most. Fades out into the page. */
-  glow: { light: '#FFFFFF', dark: '#2A3240' },
+  glow: { light: '#EDF0F4', dark: '#191D25' },
   /** Cards and fields. */
   panel: { light: '#F6F8FA', dark: '#1B1E24' },
   /** What can be pressed, and what floats: buttons, menus and dialogs. */
@@ -17,7 +17,7 @@ export const colors = {
   /** The edge of a field. */
   control: { light: 'rgb(18 21 27 / 0.56)', dark: 'rgb(255 255 255 / 0.45)' },
   /** Light on the upper edge of what is raised. */
-  lit: { light: 'rgb(255 255 255 / 1)', dark: 'rgb(255 255 255 / 0.16)' },
+  lit: { light: 'rgb(255 255 255 / 1)', dark: 'rgb(255 255 255 / 0.07)' },
   /** The one thing on a screen a person should do. */
   action: { light: '#12151B', dark: '#F4F6FA' },
   'action-hover': { light: '#2F3642', dark: '#FFFFFF' },
@@ -31,10 +31,9 @@ export const colors = {
   rest: { light: '#C2CAD5', dark: '#3A404B' },
   /** What needs a person, and errors. */
   alert: { light: '#B3154F', dark: '#FF8FB4' },
-  'alert-glow': { light: 'rgb(179 21 79 / 0.3)', dark: 'rgb(255 143 180 / 0.75)' },
+  'alert-glow': { light: 'rgb(179 21 79 / 0.18)', dark: 'rgb(255 143 180 / 0.3)' },
   /** What is at work, switched on or went well. */
   live: { light: '#0A5CAB', dark: '#8CCBFF' },
-  'live-glow': { light: 'rgb(10 92 171 / 0.3)', dark: 'rgb(140 203 255 / 0.7)' },
   'on-live': { light: '#FFFFFF', dark: '#101216' },
   /** Dims the page behind a dialog. */
   scrim: { light: 'rgb(18 21 27 / 0.4)', dark: 'rgb(0 0 0 / 0.65)' },
@@ -48,22 +47,17 @@ export const shared = {
   /** Half the height of a button, so that its ends are round. */
   'radius-control': '22px',
   'radius-panel': '28px',
-  /** On what is raised: light above, a soft shadow below. */
-  'shadow-raised': 'inset 0 1px 0 var(--lit), 0 8px 20px -14px rgb(0 0 0 / 0.5)',
+  /** On what is raised: a little light above, and almost no shadow. The line around it is its edge. */
+  'shadow-raised': 'inset 0 1px 0 var(--lit), 0 1px 2px rgb(0 0 0 / 0.05)',
   /** Under anything that floats over the page. Its edge is still a line. */
-  'shadow-panel': 'inset 0 1px 0 var(--lit), 0 24px 56px -16px rgb(0 0 0 / 0.45)',
-  /** Light around the main action. */
-  'shadow-action': '0 8px 28px -10px var(--action)',
-  /** Light around what is switched on. */
-  'shadow-live': '0 0 20px -4px var(--live-glow)',
+  'shadow-panel': 'inset 0 1px 0 var(--lit), 0 12px 32px -16px rgb(0 0 0 / 0.25)',
   'font-text': "'Geist Variable', system-ui, sans-serif",
   'font-display': "'Geist Variable', system-ui, sans-serif",
   'font-code': "'Geist Mono Variable', ui-monospace, monospace",
   /** Large titles are set tight. */
   'tracking-display': '-0.045em',
-  /** Light around a piece of the ring. */
-  'drop-shadow-alert': '0 0 14px var(--alert-glow)',
-  'drop-shadow-live': '0 0 14px var(--live-glow)',
+  /** The one glow there is: around the piece of the ring that waits for a person. */
+  'drop-shadow-alert': '0 0 12px var(--alert-glow)',
   /** A piece of the ring that is at work. The keyframes are in tokens-css.ts and entry.ts. */
   'animate-breathe': 'breathe 1.8s ease-in-out infinite',
   /** Light that passes over something while it loads. */

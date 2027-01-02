@@ -64,16 +64,13 @@
   --radius-check: 7px;
   --radius-control: 22px;
   --radius-panel: 28px;
-  --shadow-raised: inset 0 1px 0 var(--lit), 0 8px 20px -14px rgb(0 0 0 / 0.5);
-  --shadow-panel: inset 0 1px 0 var(--lit), 0 24px 56px -16px rgb(0 0 0 / 0.45);
-  --shadow-action: 0 8px 28px -10px var(--action);
-  --shadow-live: 0 0 20px -4px var(--live-glow);
+  --shadow-raised: inset 0 1px 0 var(--lit), 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-panel: inset 0 1px 0 var(--lit), 0 12px 32px -16px rgb(0 0 0 / 0.25);
   --font-text: 'Geist Variable', system-ui, sans-serif;
   --font-display: 'Geist Variable', system-ui, sans-serif;
   --font-code: 'Geist Mono Variable', ui-monospace, monospace;
   --tracking-display: -0.045em;
-  --drop-shadow-alert: 0 0 14px var(--alert-glow);
-  --drop-shadow-live: 0 0 14px var(--live-glow);
+  --drop-shadow-alert: 0 0 12px var(--alert-glow);
   --animate-breathe: breathe 1.8s ease-in-out infinite;
   --animate-sweep: sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -120,7 +117,6 @@
   --color-alert: var(--alert);
   --color-alert-glow: var(--alert-glow);
   --color-live: var(--live);
-  --color-live-glow: var(--live-glow);
   --color-on-live: var(--on-live);
   --color-scrim: var(--scrim);
 }
@@ -128,7 +124,7 @@
 :root {
   color-scheme: light;
   --page: #E4E8EE;
-  --glow: #FFFFFF;
+  --glow: #EDF0F4;
   --panel: #F6F8FA;
   --raised: #FFFFFF;
   --well: #D9DFE7;
@@ -146,9 +142,8 @@
   --on-strong: #FFFFFF;
   --rest: #C2CAD5;
   --alert: #B3154F;
-  --alert-glow: rgb(179 21 79 / 0.3);
+  --alert-glow: rgb(179 21 79 / 0.18);
   --live: #0A5CAB;
-  --live-glow: rgb(10 92 171 / 0.3);
   --on-live: #FFFFFF;
   --scrim: rgb(18 21 27 / 0.4);
 }
@@ -156,7 +151,7 @@
 .dark {
   color-scheme: dark;
   --page: #101216;
-  --glow: #2A3240;
+  --glow: #191D25;
   --panel: #1B1E24;
   --raised: #2A2E36;
   --well: #30353E;
@@ -164,7 +159,7 @@
   --ink-quiet: #A9B0BD;
   --line: rgb(255 255 255 / 0.13);
   --control: rgb(255 255 255 / 0.45);
-  --lit: rgb(255 255 255 / 0.16);
+  --lit: rgb(255 255 255 / 0.07);
   --action: #F4F6FA;
   --action-hover: #FFFFFF;
   --action-edge: #F4F6FA;
@@ -174,9 +169,8 @@
   --on-strong: #101216;
   --rest: #3A404B;
   --alert: #FF8FB4;
-  --alert-glow: rgb(255 143 180 / 0.75);
+  --alert-glow: rgb(255 143 180 / 0.3);
   --live: #8CCBFF;
-  --live-glow: rgb(140 203 255 / 0.7);
   --on-live: #101216;
   --scrim: rgb(0 0 0 / 0.65);
 }

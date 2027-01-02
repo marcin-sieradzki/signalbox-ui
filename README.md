@@ -1,6 +1,6 @@
 # Signalbox UI
 
-**The agent-first design system.** Agents build with it, agents operate it, and people stay in control. An agent's work shows as a Run on a Ring, and a person can hold it, approve it or send it another way. Built on Vercel's UI SDK. Made by [Marcin Sieradzki](https://www.marcinsieradzki.com).
+**A design system written for people and agents.** Everyday React components in light and dark, with their rules beside them, that install as source you can change. Where an agent does the work, it shows as a Run on a Ring, and a person can hold it, approve it or send it another way. Built on Vercel's UI SDK. Made by [Marcin Sieradzki](https://www.marcinsieradzki.com).
 
 **Status: early.** Button, Stack, Grid, Ring, Step, Log, Approval, Board, Tabs, Segmented Control, Accordion, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Command, Badge, Alert, Avatar, Card, Progress, Skeleton, Table, Empty State, Toast, Message List, Composer, Reasoning View, Tool Call and the form components (Field, Input, Textarea, Checkbox, Radio Group, Switch, Slider, Select, Combobox and Date Picker) are built. The landing page and its Scripted agent are in `site/ui/landing`. It lives at [signalbox.marcinsieradzki.com](https://signalbox.marcinsieradzki.com). Until launch every page there asks search engines not to list it: `X-Robots-Tag` in `site/vercel.json`, to be removed on the day.
 

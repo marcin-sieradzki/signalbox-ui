@@ -49,7 +49,7 @@ export async function readDocs(root: string, entries: Entry[], url: string): Pro
 export function toLlmsTxt(docs: Docs[], url: string) {
   return `# Signalbox UI
 
-> The agent-first design system, for React and on Vercel's UI SDK. Agents build with it, agents operate it, and people stay in control. Components install as source with the shadcn CLI.
+> A design system written for people and agents, for React and on Vercel's UI SDK. Components install as source with the shadcn CLI.
 
 Each component installs with its usage rules beside it. Read those first: they match the version in the app.
 
